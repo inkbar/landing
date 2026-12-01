@@ -428,7 +428,7 @@ suggestions.batch(() => {
 
 To list something that is not a record set, build a source with `recordsSource` or `searchSource` from `@inkbar/core/dom`, or write one of your own. In the framework packages, pass it as `source` in place of `records`; in plain DOM use `createRecordListController(source)`. It gets the same cards, keys and selection. `card`, `where` and `sort` do not apply to a `source`. With both `source` and `records` given, `source` wins and a development build warns.
 
-To render your own cards, pass a source to `createRecordListController(source)`. Its `rows` give each item, its card and whether it is selected, and `count` and `announcement` give the count and the live-region text. Render each row as an element with `data-ink-record` set to the item's id, call `attach(element)` on the element holding them, and call `act(id, label)` from each action button. `choose(id)` selects and reveals an item from code. Call `destroy()` when you are done.
+To render your own cards, pass a source to `createRecordListController(source)`. Its `rows` give each item, its card and whether it is selected, and `count` and `announcement` give the count and the live-region text. Render each row as an element with `data-ink-record` set to the item's id, call `attach(element)` on the element holding them, and call `act(id, key)` from each action button, with the action's key: its name, or its index as a string (`'0'`, `'1'`) when the card lists its actions as an array. `choose(id)` selects and reveals an item from code. Call `destroy()` when you are done.
 
 ## Theming
 

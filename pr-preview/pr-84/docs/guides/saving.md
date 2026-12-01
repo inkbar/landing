@@ -83,7 +83,6 @@ The page draws a locked mark as the other program left it, and the apply skips i
 - A loupe in the saved file magnifies the page's content only. It leaves out the annotations and form fields under it.
 - Form fields look as the engine draws them, which can differ from how Inkbar draws them on screen.
 - Another viewer may redraw an annotation its user edits there.
-- The file grows a little each time it is saved and opened again: about 1.5 KB for a file with eighteen annotations. Saving several times in one session does not add to it.
 
 XFA forms are not supported.
 

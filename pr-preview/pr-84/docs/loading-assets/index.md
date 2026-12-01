@@ -61,7 +61,7 @@ const assets = {
 ```
 
 - `engine` is the URL of `inkbar-pdfium.wasm`.
-- `worker` is the URL of `worker.mjs`. A browser starts a worker only from the page's own origin, so serve `worker.mjs` from the page's origin even when the other files come from elsewhere, such as a CDN.
+- `worker` is the URL of `worker.mjs`. It can be on another origin than the page, such as a CDN, when that origin sends CORS headers (`Access-Control-Allow-Origin`) for it.
 - `fonts` is the URL of the directory holding the five fonts. Pass one URL per font instead, as `{ default, japanese, 'simplified-chinese', 'traditional-chinese', korean }`, to name each file yourself or to leave some out. Pass `false` for no fallback fonts: Latin text in the standard fonts still draws, but Chinese, Japanese, Korean, Cyrillic or Greek text in a font the file does not embed draws wrong or not at all. Each Chinese, Japanese or Korean font is 4 to 8 MB.
 - `sandbox` is the URL of the directory holding `quickjs-eval.js` and `quickjs-eval.wasm`.
 
@@ -72,7 +72,7 @@ const assets = {
 - A font that cannot be fetched is reported with `console.warn`, and its text draws with a substitute.
 - When the sandbox cannot be loaded, the form stays fillable and its scripts do not run. Your error handler hears a `FormScriptError`.
 
-In Node, `engine` may be a file path or a `file:` URL, and `worker` is ignored, since the engine runs in the calling thread. Form scripts do not run in Node.
+In Node (22.3 or later), `engine` may be a file path or a `file:` URL, and `worker` is not used, since the engine runs in the calling thread; it must still be a non-empty string. Form scripts do not run in Node.
 
 ## Licences
 

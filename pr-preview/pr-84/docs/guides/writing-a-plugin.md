@@ -195,7 +195,7 @@ The returned link's `add(record)` adds the annotation and stores the link in it 
 
 ## Text and geometry
 
-- `doc.pageText(page)` resolves to the page's text items joined with single spaces. Most plugins that look for something start there.
+- `doc.pageText(page)` resolves to the page's text as search sees it: its items joined the way the page reads. Most plugins that look for something start there.
 - `quadsFromRect(rect)` from `@inkbar/core` returns the quads covering a rect, which text markup such as `redact` takes. `rectFromQuads(quads)` returns the box around them, where a mark goes.
 
 ## Going further
@@ -379,7 +379,7 @@ The host places it with a tool button (`tool="review.box"`), which shows the too
 
 ### Publishing a plugin
 
-A plugin you publish lists `@inkbar/core` under `peerDependencies`, so the app and every plugin share one copy. Add it under `devDependencies` too, for your own build and tests. Never list it under `dependencies`: a second copy would give your plugin its own `InkError` and `Readable` classes.
+A plugin you publish lists `@inkbar/core` under `peerDependencies`, so the app and every plugin share one copy. Add it under `devDependencies` too, for your own build and tests. Never list it under `dependencies`: a second copy would give your plugin its own `InkError` class.
 
 ```json
 {
@@ -387,10 +387,10 @@ A plugin you publish lists `@inkbar/core` under `peerDependencies`, so the app a
   "version": "1.0.0",
   "type": "module",
   "peerDependencies": {
-    "@inkbar/core": "^0.14.0"
+    "@inkbar/core": "^0.19.0"
   },
   "devDependencies": {
-    "@inkbar/core": "^0.14.0"
+    "@inkbar/core": "^0.19.0"
   }
 }
 ```

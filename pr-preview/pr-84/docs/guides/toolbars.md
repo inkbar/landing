@@ -165,7 +165,7 @@ import { allTools } from '@inkbar/core/dom'
 const tools = allTools()
 ```
 
-A button for a tool you did not pass renders disabled and hidden. `InkHighlightMenu`, `InkShapeMenu` and `InkSignatureMenu` render nothing without their tool. Each logs an `InkError('UnknownTool')` to the console once. If the active tool leaves `tools`, the viewer switches to `select-text` and reports it through `onToolChange` (`update:tool` in Vue). A [plugin's](https://inkbar.dev/pr-preview/pr-84/docs/guides/plugins.md) tools join the viewer's on their own.
+A button for a tool you did not pass renders disabled, with no name, and hidden from assistive technology. `InkHighlightMenu`, `InkShapeMenu` and `InkSignatureMenu` render nothing without their tool. Each logs an `InkError('UnknownTool')` to the console once. If the active tool leaves `tools`, the viewer switches to `select-text` and reports it through `onToolChange` (`update:tool` in Vue). A [plugin's](https://inkbar.dev/pr-preview/pr-84/docs/guides/plugins.md) tools join the viewer's on their own.
 
 ## Your own buttons
 
