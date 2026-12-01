@@ -3,4 +3,7 @@ allowBuilds:
   sharp: true
   unrs-resolver: true
 minimumReleaseAgeExclude:
-  - '@inkbar/icons@0.10.0 || 0.14.0'
+  - '@inkbar/icons@0.10.0 || 0.14.0 || 0.19.0'
+  - '@inkbar/core@0.19.0'
+  - '@inkbar/engine@0.19.0'
+  - '@inkbar/theme@0.19.0'
