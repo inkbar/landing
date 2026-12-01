@@ -287,7 +287,7 @@ Closing the document stops a running scan too, with an `AbortError`. Plugin comm
 
 Each quad follows where the page draws each glyph, and spans the font's full height, so it covers ascenders and descenders. You can pass `quads` straight to a text markup annotation, such as a highlight or a redaction mark.
 
-`exact` is `false` when Inkbar could not match some of the text to the page's glyphs. Right-to-left and vertical text cause this, as do some unusual files. Inkbar then cuts that quad at estimated widths, which can fall short of the glyphs. Pad those quads before you use them to cover text, as you would for a redaction.
+`exact` is `true` when every quad is cut where the page draws its glyphs. Inkbar's engine gives glyph positions for all text it reads, right-to-left and vertical text included, so `exact` is `true` on every hit.
 
 `page` and `start` together identify a hit. The same query on the same document gives the same pair, so use them as a key, for example as a record id.
 

@@ -11,7 +11,7 @@ export const iconEntries = [
   ['SpellCheck2', 'Highlight menu, for squiggly'],
   ['Square', 'Mark for redaction tool, and the rectangle shape'],
   ['MessageSquare', 'Add note tool'],
-  ['MessageSquareText', 'Note icon on the page'],
+  ['MessageSquareText', 'Marker on text markup that has a comment'],
   ['Shapes', 'Shape tool'],
   ['Slash', 'Line shape'],
   ['MoveUpRight', 'Arrow shape'],
