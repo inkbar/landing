@@ -46,7 +46,7 @@ Start with the [Introduction](https://inkbar.dev/pr-preview/pr-84/docs.md) and t
 
 - [Gloss format](https://inkbar.dev/pr-preview/pr-84/docs/reference/gloss.md): Inkbar exports and imports annotations as Gloss, an open JSON format for PDF annotations. What Inkbar adds, what it leaves out, and how to validate an export.
 - [Theme tokens](https://inkbar.dev/pr-preview/pr-84/docs/reference/theme-tokens.md): The shadcn-compatible tokens and the annotation colour variables that Inkbar's stylesheet reads.
-- [Icons](https://inkbar.dev/pr-preview/pr-84/docs/reference/icons.md): The 52 icons the toolbar controls show, which control shows each one, and how to use them on your own buttons.
+- [Icons](https://inkbar.dev/pr-preview/pr-84/docs/reference/icons.md): The 57 icons the toolbar controls show, which control shows each one, and how to use them on your own buttons.
 
 ## Documentation Sets
 
