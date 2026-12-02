@@ -194,7 +194,7 @@ To refuse a change, leave it out of the list you push back. Undo and redo do not
 
 ## Files Inkbar saved
 
-When a file holds annotations that Inkbar [saved into it](https://inkbar.dev/docs/guides/saving.md#opening-a-saved-file), Inkbar proposes them once after the document opens: your list with the saved annotations added, with the reason `'file'`. Apply that proposal as you apply any other. Until your list holds them, the viewer does not show them, and each save still keeps them in the file.
+When a file holds annotations that Inkbar [saved into it](https://inkbar.dev/docs/guides/saving.md#opening-a-saved-file), Inkbar proposes them once after the document opens: your list with the saved annotations added, with the reason `'file'`. Apply that proposal as you apply any other. Until you pass a list back, the viewer does not show them, and each save still keeps them in the file. After that, a save writes the list you passed, so a list without them removes them from the saved file.
 
 ## Form fields
 

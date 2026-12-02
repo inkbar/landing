@@ -4,7 +4,7 @@
 
 > What Inkbar does today, what comes next, which packages it ships and where to start.
 
-Inkbar is a PDF viewer and editor for the browser, with form filling, annotations and redaction. It is written in TypeScript, built on PDF.js and released under the MIT licence.
+Inkbar is a PDF viewer and editor for the browser, with form filling, annotations and redaction. It is written in TypeScript, reads and writes files with PDFium compiled to WebAssembly, and is released under the MIT licence.
 
 To see it before you install anything, open the [sandbox](https://sandbox.inkbar.dev). It runs the Vue, React, Svelte and plain DOM viewers on a sample document, and you can drop in your own PDF. The file stays in your browser.
 
@@ -20,12 +20,12 @@ To see it before you install anything, open the [sandbox](https://sandbox.inkbar
 | Signatures        | Draw, type or upload a signature, save it and place it on any page or in a signature field. See [Signatures](/docs/guides/signatures/)                                                                                                                                                       |
 | Markup            | Highlights, underlines, strikeouts and squiggly underlines from a text selection                                                                                                                                                                                                             |
 | Notes             | Notes with reply threads                                                                                                                                                                                                                                                                     |
-| Redaction         | Text and area redaction marks. With `@inkbar/engine`, applying them removes the content under them and the file’s metadata, attached files and scripts, then checks the result. See [Redaction](/docs/guides/redaction/)                                                                     |
+| Redaction         | Text and area redaction marks. Applying them removes the content under them and the file’s metadata, attached files and scripts, then checks the result. See [Redaction](/docs/guides/redaction/)                                                                                            |
 | Drawing           | Freehand ink, shapes, lines, arrows, speech bubbles, loupes, masks and text boxes, with colour and line style menus. See [Drawing](/docs/guides/drawing/)                                                                                                                                    |
 | Annotations       | JSON export and import, and annotations from other programs shown as locked. Their unapplied redaction marks open as editable marks                                                                                                                                                          |
 | History           | Undo and redo with grouped steps, from the toolbar or Ctrl/Cmd+Z, whether Inkbar or your app holds the annotations. Field edits undo too                                                                                                                                                     |
 | Files             | Download and print the open PDF, from a button or Ctrl/Cmd+S and +P                                                                                                                                                                                                                          |
-| Saving            | With `@inkbar/engine`, annotations and form values are written into the PDF, and come back editable when the file is reopened. See [Saving](/docs/guides/saving/)                                                                                                                            |
+| Saving            | Annotations and form values are written into the PDF, and come back editable when the file is reopened. See [Saving](/docs/guides/saving/)                                                                                                                                                   |
 | Locked files      | A password dialog for encrypted PDFs, or your own flow. See [Locked files](/docs/guides/locked-files/)                                                                                                                                                                                       |
 | Toolbars          | Composable controls for tools, undo and redo, pages and zoom, with icons you can swap for your own                                                                                                                                                                                           |
 | Keyboard          | Zoom, page and annotation shortcuts, and `Enter` to apply the active tool. See [Tools and keyboard](/docs/guides/annotations/#tools-and-keyboard)                                                                                                                                            |
@@ -41,17 +41,17 @@ You build the toolbars from Inkbar’s controls and place them where they fit yo
 
 ## Packages
 
-| Package          | Purpose                                                                            |
-| ---------------- | ---------------------------------------------------------------------------------- |
-| `@inkbar/core`   | Document model, rendering, annotations and tools, with no framework dependency.    |
-| `@inkbar/vue`    | Vue 3 components and composables to build your viewer.                             |
-| `@inkbar/react`  | React 19 components and hooks to build your viewer.                                |
-| `@inkbar/svelte` | Svelte 5 components and hooks to build your viewer.                                |
-| `@inkbar/theme`  | Default stylesheet. Zero specificity, compatible with shadcn token names.          |
-| `@inkbar/icons`  | The icons the toolbar controls show, as data, for use on your own buttons.         |
-| `@inkbar/engine` | Optional. Writes annotations and form values into the PDF, and applies redactions. |
+| Package          | Purpose                                                                             |
+| ---------------- | ----------------------------------------------------------------------------------- |
+| `@inkbar/core`   | Document model, rendering, annotations and tools, with no framework dependency.     |
+| `@inkbar/vue`    | Vue 3 components and composables to build your viewer.                              |
+| `@inkbar/react`  | React 19 components and hooks to build your viewer.                                 |
+| `@inkbar/svelte` | Svelte 5 components and hooks to build your viewer.                                 |
+| `@inkbar/theme`  | Default stylesheet. Zero specificity, compatible with shadcn token names.           |
+| `@inkbar/icons`  | The icons the toolbar controls show, as data, for use on your own buttons.          |
+| `@inkbar/engine` | PDFium compiled to WebAssembly. Core reads, draws, saves and redacts files with it. |
 
-The packages are released together and share one version number. The framework packages take `@inkbar/core` as a peer dependency, so your app installs one copy of it.
+The packages are released together and share one version number. The framework packages take `@inkbar/core` as a peer dependency, so your app installs one copy of it. `@inkbar/core` depends on `@inkbar/engine`, so you do not install the engine yourself.
 
 ## Where to start
 
@@ -87,7 +87,7 @@ You need the core, the theme and the package for your framework. The packages sh
 
 ## 2. Add the Vite plugin
 
-PDF.js loads a worker, fonts and decoders at runtime. The plugin serves those files in development and copies them into your build. It works with Vite 6 or later.
+Inkbar reads each file with its engine, and loads the engine’s binary and worker, fallback fonts and form script sandbox at runtime. The plugin serves those files in development and copies them into your build. It works with Vite 6 or later.
 
 vite.config.ts
 
@@ -294,9 +294,11 @@ Inkbar keeps the annotations itself here, with undo and redo. To hold them in yo
 
 # Loading assets
 
-> Serve the PDF.js worker, fonts and decoders with the Vite plugin or from your own server.
+> Serve Inkbar's engine, fallback fonts and form script sandbox with the Vite plugin or from your own server.
 
-PDF.js needs a worker script plus directories of CMaps, standard fonts, WebAssembly decoders and ICC profiles. Inkbar loads them from URLs you pass as the `assets` option. The option has no default, because the right URLs depend on how you deploy your app.
+Inkbar loads its own files at runtime: the engine’s binary and worker, which read and draw every file, fallback fonts for text a file does not embed, and the sandbox that runs a form’s scripts. It loads them from URLs you pass as the `assets` option. The option has no default, because the right URLs depend on how you deploy your app.
+
+Opening a file loads about 735 KB of JavaScript (240 KB gzipped), the engine’s worker included, and the engine’s 7.1 MB binary (3.0 MB gzipped). A font is fetched only when a page needs it, and the sandbox only when a file has scripts.
 
 ## With Vite
 
@@ -320,7 +322,7 @@ Then import the URLs from the virtual module:
 import { assets } from 'virtual:inkbar-assets'
 ```
 
-In development the plugin serves the files from `node_modules`. In a build it copies them into `<outDir>/inkbar/`. The URLs respect your `base`. With a relative `base` such as `./`, the plugin resolves the URLs at runtime from the location of your bundle, so the build works from any path. Pass `inkbar({ assetsDir: 'pdf' })` to use a different directory name.
+In development the plugin serves the files from `node_modules`. In a build it copies them into `<outDir>/inkbar/<version>/`, where `<version>` is the installed `@inkbar/core` version, so a file a browser has cached is never served for a later release. The URLs respect your `base`. With a relative `base` such as `./`, the plugin resolves the URLs at runtime from the location of your bundle, so the build works from any path. Pass `inkbar({ assetsDir: 'pdf' })` to use a different directory name in place of `inkbar`.
 
 For TypeScript, reference the module declaration once, for example in `env.d.ts`:
 
@@ -330,27 +332,46 @@ For TypeScript, reference the module declaration once, for example in `env.d.ts`
 
 ## Without Vite
 
-Copy these from the installed `pdfjs-dist` package to a path your server exposes:
+Copy these files to a path your server exposes. Take each from the package `@inkbar/core` depends on, at the version it installs. A package manager that does not hoist dependencies, such as pnpm, keeps those packages beside `@inkbar/core` rather than at the top of `node_modules`.
 
-* `build/pdf.worker.min.mjs`
-* `cmaps/`
-* `standard_fonts/`
-* `wasm/`
-* `iccs/` (optional)
+| File                                                                                                                                                         | From             | Copy to    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------- | ---------- |
+| `dist/inkbar-pdfium.wasm`                                                                                                                                    | `@inkbar/engine` | `./`       |
+| `dist/worker.mjs`                                                                                                                                            | `@inkbar/engine` | `./`       |
+| `files/NotoSans-Regular.ttf`, `files/NotoSansJP-Regular.otf`, `files/NotoSansKR-Regular.otf`, `files/NotoSansSC-Regular.otf`, `files/NotoSansTC-Regular.otf` | `@inkbar/fonts`  | `fonts/`   |
+| `wasm/quickjs-eval.js`, `wasm/quickjs-eval.wasm`                                                                                                             | `pdfjs-dist`     | `sandbox/` |
 
-Pass their URLs. Directory URLs end in `/`:
+Put them under a directory named for the installed `@inkbar/core` version, as the plugin does, so a cached file is never stale after an upgrade. Then pass their URLs:
 
 ```ts
+const base = '/inkbar/<version>/' // the installed @inkbar/core version
+
+
 const assets = {
-  worker: '/pdfjs/pdf.worker.min.mjs',
-  cMaps: '/pdfjs/cmaps/',
-  standardFonts: '/pdfjs/standard_fonts/',
-  wasm: '/pdfjs/wasm/',
-  icc: '/pdfjs/iccs/',
+  engine: `${base}inkbar-pdfium.wasm`,
+  worker: `${base}worker.mjs`,
+  fonts: `${base}fonts/`,
+  sandbox: `${base}sandbox/`,
 }
 ```
 
-Use the `pdfjs-dist` version that `@inkbar/core` depends on, so the worker matches the library.
+* `engine` is the URL of `inkbar-pdfium.wasm`.
+* `worker` is the URL of `worker.mjs`. It can be on another origin than the page, such as a CDN, when that origin sends CORS headers (`Access-Control-Allow-Origin`) for it.
+* `fonts` is the URL of the directory holding the five fonts. Pass one URL per font instead, as `{ default, japanese, 'simplified-chinese', 'traditional-chinese', korean }`, to name each file yourself or to leave some out. Pass `false` for no fallback fonts: Latin text in the standard fonts still draws, but Chinese, Japanese, Korean, Cyrillic or Greek text in a font the file does not embed draws wrong or not at all. Each Chinese, Japanese or Korean font is 4 to 8 MB.
+* `sandbox` is the URL of the directory holding `quickjs-eval.js` and `quickjs-eval.wasm`.
+
+## When a file cannot load
+
+* A key that is missing or of the wrong type fails the open with `AssetConfigMissing`, and `details.key` names it.
+* When the engine’s binary or worker cannot be fetched or started, the open fails with `AssetLoadFailed`.
+* A font that cannot be fetched is reported with `console.warn`, and its text draws with a substitute.
+* When the sandbox cannot be loaded, the form stays fillable and its scripts do not run. Your error handler hears a `FormScriptError`.
+
+In Node (22.3 or later), `engine` may be a file path or a `file:` URL, and `worker` is not used, since the engine runs in the calling thread; it must still be a non-empty string. Form scripts do not run in Node.
+
+## Licences
+
+Each file keeps the licence of its package. The engine’s binary is PDFium and the libraries linked into it, listed in `dist/THIRD-PARTY-NOTICES` of `@inkbar/engine`. The fonts are under the SIL Open Font License, in `OFL.txt` of `@inkbar/fonts`. The sandbox files come with `pdfjs-dist` under the Apache License 2.0, in its `LICENSE`.
 
 # Toolbars
 
@@ -360,31 +381,31 @@ Inkbar has no fixed toolbar. You put `InkToolbar` wherever it fits your layout, 
 
 ## Controls
 
-| Component                    | What it does                                                                                                            |
-| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `InkToolbar`                 | Groups its buttons into one Tab stop, with arrow keys between them. `label` names it                                    |
-| `InkToolButton`              | Sets the tool given as `tool`, pressed while that tool is active                                                        |
-| `InkToolbarSeparator`        | Divides groups of controls in a toolbar                                                                                 |
-| `InkToolbarButton`           | Your own button, in the toolbar’s arrow-key order. See [Your own buttons](#your-own-buttons)                            |
-| `InkUndo`, `InkRedo`         | Undo and redo, disabled when there is nothing to undo or redo                                                           |
-| `InkDownloadButton`          | Downloads the open PDF, with the session’s changes when [saving](/docs/guides/saving/) is on. `filename` names the file |
-| `InkPrintButton`             | Prints the open PDF with the browser’s print dialog                                                                     |
-| `InkApplyRedactions`         | Applies the redaction marks after a confirmation. Needs `engine`. See [Redaction](/docs/guides/redaction/)              |
-| `InkPrevPage`, `InkNextPage` | Previous and next page, disabled on the first and last page                                                             |
-| `InkPageInput`               | The current page number, which the user can type into                                                                   |
-| `InkPageCount`               | “of N”, the page count                                                                                                  |
-| `InkZoomIn`, `InkZoomOut`    | Zoom in or out a step                                                                                                   |
-| `InkZoomSelect`              | Fit width, fit page, and zoom levels from 50% to 400%                                                                   |
-| `InkSearchButton`            | Opens the find bar, pressed while it is open                                                                            |
-| `InkFindBar`                 | The find bar itself. Place it inside `InkRoot`. See [Search](/docs/guides/search/)                                      |
-| `InkHighlightMenu`           | Turns on the `highlight` tool, and picks highlight, underline, strikethrough or squiggly and the markup colour          |
-| `InkShapeMenu`               | Turns on the `shape` tool, and picks the kind. See [Drawing](/docs/guides/drawing/)                                     |
-| `InkLineStyleMenu`           | Line weight, solid or dashed, and arrowheads for the active tool or the selection                                       |
-| `InkColorMenu`               | The `border`, `fill` or `textColor` colour, given as `property`                                                         |
-| `InkTextStyleMenu`           | A text box’s font, size, colour, bold, italic, underline and alignment                                                  |
-| `InkSignatureMenu`           | Sign with the chosen signature, or pick or create one. See [Signatures](/docs/guides/signatures/)                       |
-| `InkCommand`                 | Runs a [plugin](/docs/guides/plugins/) command given as `id`                                                            |
-| `InkIcon`                    | Draws an icon from `@inkbar/icons`, for your own buttons                                                                |
+| Component                    | What it does                                                                                                                 |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `InkToolbar`                 | Groups its buttons into one Tab stop, with arrow keys between them. `label` names it                                         |
+| `InkToolButton`              | Sets the tool given as `tool`, pressed while that tool is active                                                             |
+| `InkToolbarSeparator`        | Divides groups of controls in a toolbar                                                                                      |
+| `InkToolbarButton`           | Your own button, in the toolbar’s arrow-key order. See [Your own buttons](#your-own-buttons)                                 |
+| `InkUndo`, `InkRedo`         | Undo and redo, disabled when there is nothing to undo or redo                                                                |
+| `InkDownloadButton`          | Downloads the open PDF with the session’s changes written in (see [Saving](/docs/guides/saving/)). `filename` names the file |
+| `InkPrintButton`             | Prints the open PDF with the browser’s print dialog                                                                          |
+| `InkApplyRedactions`         | Applies the redaction marks after a confirmation. See [Redaction](/docs/guides/redaction/)                                   |
+| `InkPrevPage`, `InkNextPage` | Previous and next page, disabled on the first and last page                                                                  |
+| `InkPageInput`               | The current page number, which the user can type into                                                                        |
+| `InkPageCount`               | “of N”, the page count                                                                                                       |
+| `InkZoomIn`, `InkZoomOut`    | Zoom in or out a step                                                                                                        |
+| `InkZoomSelect`              | Fit width, fit page, and zoom levels from 50% to 400%                                                                        |
+| `InkSearchButton`            | Opens the find bar, pressed while it is open                                                                                 |
+| `InkFindBar`                 | The find bar itself. Place it inside `InkRoot`. See [Search](/docs/guides/search/)                                           |
+| `InkHighlightMenu`           | Turns on the `highlight` tool, and picks highlight, underline, strikethrough or squiggly and the markup colour               |
+| `InkShapeMenu`               | Turns on the `shape` tool, and picks the kind. See [Drawing](/docs/guides/drawing/)                                          |
+| `InkLineStyleMenu`           | Line weight, solid or dashed, and arrowheads for the active tool or the selection                                            |
+| `InkColorMenu`               | The `border`, `fill` or `textColor` colour, given as `property`                                                              |
+| `InkTextStyleMenu`           | A text box’s font, size, colour, bold, italic, underline and alignment                                                       |
+| `InkSignatureMenu`           | Sign with the chosen signature, or pick or create one. See [Signatures](/docs/guides/signatures/)                            |
+| `InkCommand`                 | Runs a [plugin](/docs/guides/plugins/) command given as `id`                                                                 |
+| `InkIcon`                    | Draws an icon from `@inkbar/icons`, for your own buttons                                                                     |
 
 `tool` is `select-text`, `select`, or one of the creation tools you pass to the root (see [Choosing tools](#choosing-tools)). The first two are named Select text and Rectangle select. Pass `label` to change a tool button’s name. It takes a string or a function, so the name can follow your language; see [Translations](/docs/guides/translations/#labels-you-supply). To rename any other button, pass `aria-label` and `title`.
 
@@ -392,7 +413,7 @@ Put the controls inside an `InkToolbar`, anywhere inside `InkRoot`. Each one rea
 
 Ctrl or Cmd with Z undoes, and Ctrl or Cmd with Shift and Z, or Ctrl with Y, redoes. Both work on every platform. The keys do what `InkUndo` and `InkRedo` do, from anywhere inside `InkRoot`, toolbars included. In a text field, a select or editable content, they act on that element instead.
 
-Ctrl or Cmd with P prints the PDF, and Ctrl or Cmd with S downloads it, from anywhere inside `InkRoot` once the document is ready. Outside the viewer the browser keeps them. The download takes the opened file’s name, or the last part of its URL, or `document.pdf`. Printing opens the browser’s print dialog for the PDF itself, so text stays sharp; on iOS the PDF opens in a new tab, where its own print is. With `@inkbar/engine`, both give the file with this session’s annotations and changed form values written into it: see [Saving](/docs/guides/saving/). Without it, both give the file as it was opened.
+Ctrl or Cmd with P prints the PDF, and Ctrl or Cmd with S downloads it, from anywhere inside `InkRoot` once the document is ready. Outside the viewer the browser keeps them. The download takes the opened file’s name, or the last part of its URL, or `document.pdf`. Printing opens the browser’s print dialog for the PDF itself, so text stays sharp; on iOS the PDF opens in a new tab, where its own print is. Both give the file with this session’s annotations and changed form values written into it: see [Saving](/docs/guides/saving/).
 
 ## Choosing tools
 
@@ -528,7 +549,7 @@ import { allTools } from '@inkbar/core/dom'
 const tools = allTools()
 ```
 
-A button for a tool you did not pass renders disabled and hidden. `InkHighlightMenu`, `InkShapeMenu` and `InkSignatureMenu` render nothing without their tool. Each logs an `InkError('UnknownTool')` to the console once. If the active tool leaves `tools`, the viewer switches to `select-text` and reports it through `onToolChange` (`update:tool` in Vue). A [plugin’s](/docs/guides/plugins/) tools join the viewer’s on their own.
+A button for a tool you did not pass renders disabled, with no name, and hidden from assistive technology. `InkHighlightMenu`, `InkShapeMenu` and `InkSignatureMenu` render nothing without their tool. Each logs an `InkError('UnknownTool')` to the console once. If the active tool leaves `tools`, the viewer switches to `select-text` and reports it through `onToolChange` (`update:tool` in Vue). A [plugin’s](/docs/guides/plugins/) tools join the viewer’s on their own.
 
 ## Your own buttons
 
@@ -736,7 +757,7 @@ In a framework app, `useAnnotations()` gives you the same `add`, `update` and `r
 
 ## Saving annotations
 
-There are two ways to keep annotations. [Saving](/docs/guides/saving/) writes them into the PDF with `@inkbar/engine`. Or store them as JSON in your own backend, and import them the next time the document opens:
+There are two ways to keep annotations. [Saving](/docs/guides/saving/) writes them into the PDF. Or store them as JSON in your own backend, and import them the next time the document opens:
 
 ```ts
 const data = doc.exportAnnotations('json')
@@ -757,7 +778,7 @@ In a framework app, `useDocument()` returns `exportAnnotations()` and `importAnn
 
 ## Annotations from the PDF
 
-Annotations already in the file are drawn by PDF.js on the page canvas. Inkbar adds them to the list with `source: 'pdf'` and `locked: true`, so people can select and read them, but cannot move, resize or delete them. `hasAppearance` says whether the file carries its own appearance for one. PDF.js draws a note only when it does, so Inkbar draws the icon of a note without one. Exports leave out `source`, `locked` and `hasAppearance`. `doc.embedded`, or `useEmbedded()`, counts them by subtype, including subtypes Inkbar does not model.
+Annotations already in the file are drawn on the page canvas. Inkbar adds them to the list with `source: 'pdf'` and `locked: true`, so people can select and read them, but cannot move, resize or delete them. `hasAppearance` says whether the file carries its own appearance for one, and Inkbar draws the icon of a note without one. Exports leave out `source`, `locked` and `hasAppearance`. `doc.embedded`, or `useEmbedded()`, counts them by subtype, including subtypes Inkbar does not model.
 
 Annotations that Inkbar itself saved into the file are the exception. They come back as session annotations with their original ids, ready to edit, and `doc.embedded` stops counting them. [Saving](/docs/guides/saving/#opening-a-saved-file) covers when they arrive and which ones stay locked.
 
@@ -1381,7 +1402,7 @@ Closing the document stops a running scan too, with an `AbortError`. Plugin comm
 
 Each quad follows where the page draws each glyph, and spans the font’s full height, so it covers ascenders and descenders. You can pass `quads` straight to a text markup annotation, such as a highlight or a redaction mark.
 
-`exact` is `false` when Inkbar could not match some of the text to the page’s glyphs. Right-to-left and vertical text cause this, as do some unusual files. Inkbar then cuts that quad at estimated widths, which can fall short of the glyphs. Pad those quads before you use them to cover text, as you would for a redaction.
+`exact` is `true` when every quad is cut where the page draws its glyphs. Inkbar’s engine gives glyph positions for all text it reads, right-to-left and vertical text included, so `exact` is `true` on every hit.
 
 `page` and `start` together identify a hit. The same query on the same document gives the same pair, so use them as a key, for example as a record id.
 
@@ -1905,7 +1926,7 @@ suggestions.batch(() => {
 
 To list something that is not a record set, build a source with `recordsSource` or `searchSource` from `@inkbar/core/dom`, or write one of your own. In the framework packages, pass it as `source` in place of `records`; in plain DOM use `createRecordListController(source)`. It gets the same cards, keys and selection. `card`, `where` and `sort` do not apply to a `source`. With both `source` and `records` given, `source` wins and a development build warns.
 
-To render your own cards, pass a source to `createRecordListController(source)`. Its `rows` give each item, its card and whether it is selected, and `count` and `announcement` give the count and the live-region text. Render each row as an element with `data-ink-record` set to the item’s id, call `attach(element)` on the element holding them, and call `act(id, label)` from each action button. `choose(id)` selects and reveals an item from code. Call `destroy()` when you are done.
+To render your own cards, pass a source to `createRecordListController(source)`. Its `rows` give each item, its card and whether it is selected, and `count` and `announcement` give the count and the live-region text. Render each row as an element with `data-ink-record` set to the item’s id, call `attach(element)` on the element holding them, and call `act(id, key)` from each action button, with the action’s key: its name, or its index as a string (`'0'`, `'1'`) when the card lists its actions as an array. `choose(id)` selects and reveals an item from code. Call `destroy()` when you are done.
 
 ## Theming
 
@@ -2149,7 +2170,7 @@ Call `attach(scrollElement)` once the list is in the document. It follows scroll
   panel.append(createOutline(viewer, { emptyText: 'No sections' }))
   ```
 
-A document with no outline shows “This document has no outline”, or your `emptyText`. Both components need `InkRoot` and render empty on the server.
+A document with no outline shows “This document has no outline”, or your `emptyText`. `InkOutline` needs `InkRoot` and renders empty on the server.
 
 Clicking an item, or pressing Enter on it, goes to its destination without changing the zoom. The chevron expands and collapses an item without following it. Items start expanded or collapsed as the file says, and bold and italic titles keep their style. The file’s colours are ignored. An item Inkbar cannot follow, such as one that points into another file, is greyed out and has `aria-disabled`.
 
@@ -2358,7 +2379,7 @@ Links show no box on hover by default, as desktop readers do not. Set `--ink-lin
 
 Inkbar fills the AcroForm fields in a PDF: text, checkboxes, radio buttons, combo boxes, lists, push buttons and signature fields. The form’s own scripts run too, so totals calculate and validation works as the author intended.
 
-Values live in memory until a save. With `@inkbar/engine`, Download, Print and `doc.save()` write the changed values into the PDF: see [Saving](/docs/guides/saving/). Without it, store the values yourself: hold them in your own state, or export them as [Gloss](#save-values-as-gloss) and import them the next time the document opens.
+Values live in memory until a save. Download, Print and `doc.save()` write the changed values into the PDF: see [Saving](/docs/guides/saving/). To keep them outside the file, hold them in your own state, or export them as [Gloss](#save-values-as-gloss) and import them the next time the document opens.
 
 ## Filling
 
@@ -2925,7 +2946,7 @@ While the file is locked, the status is `{ state: 'locked', incorrect: boolean }
 
 The `error` event, or `onError`, still fires with a `PasswordRequired` error for each failed open, prompt or not.
 
-Inkbar uses the typed password for that one load and for no other file. It does not reach the status, the error, an event or storage. With [`engine`](/docs/guides/saving/), the open document keeps the password until it closes, because a save opens the file again in the engine.
+Inkbar uses the typed password for that one load and for no other file. It does not reach the status, the error, an event or storage. The open document keeps the password until it closes, because a [save](/docs/guides/saving/), and a restart after the engine stops, open the file again in the engine.
 
 ## Turning the prompt off
 
@@ -3248,7 +3269,7 @@ Caution
 
 A mark on its own removes nothing. The text under it still renders, and anyone can select and copy it. Download, Print and `doc.save()` write a mark into the PDF as a Redact annotation and leave the content under it in the file. Only applying the marks removes that content.
 
-Applying needs `@inkbar/engine`. [Saving](/docs/guides/saving/#turn-it-on) shows how to install it and pass it as `engine`. Inkbar loads the engine on the first apply, or on the first save that has changes.
+Inkbar’s engine, which reads and draws every file, applies the marks. There is nothing to install or turn on.
 
 ## Drawing marks
 
@@ -3263,7 +3284,7 @@ A mark from your own detector is a `redact` annotation too, added through the sa
 
 ## Applying marks
 
-The Apply redactions button applies every mark in the session. It is disabled while no document is ready, without `engine`, and while there is no mark.
+The Apply redactions button applies every mark in the session. It is disabled while no document is ready and while there is no mark.
 
 A press asks first, in a dialog titled “Apply redactions?”. The dialog says:
 
@@ -3356,7 +3377,6 @@ const viewer = createViewer(el, {
   source,
   assets,
   tools: [redactAreaTool()],
-  engine: () => import('@inkbar/engine'),
   onRedacted: ({ bytes }) => upload(bytes),
 })
 
@@ -3385,7 +3405,6 @@ defineProps<{ file: File }>()
 
 
 const tools = [redactAreaTool()]
-const engine = () => import('@inkbar/engine')
 </script>
 
 
@@ -3394,7 +3413,6 @@ const engine = () => import('@inkbar/engine')
     :src="file"
     :assets="assets"
     :tools="tools"
-    :engine="engine"
     @redacted="({ bytes }) => upload(bytes)"
   >
     <InkToolbar>
@@ -3423,7 +3441,6 @@ import { assets } from 'virtual:inkbar-assets'
 
 
 const tools = [redactAreaTool()]
-const engine = () => import('@inkbar/engine')
 
 
 export function Viewer({ file }: { file: File }) {
@@ -3432,7 +3449,6 @@ export function Viewer({ file }: { file: File }) {
       src={file}
       assets={assets}
       tools={tools}
-      engine={engine}
       onRedacted={({ bytes }) => upload(bytes)}
     >
       <InkToolbar>
@@ -3464,11 +3480,10 @@ export function Viewer({ file }: { file: File }) {
 
 
   const tools = [redactAreaTool()]
-  const engine = () => import('@inkbar/engine')
 </script>
 
 
-<InkRoot src={file} {assets} {tools} {engine} onRedacted={({ bytes }) => upload(bytes)}>
+<InkRoot src={file} {assets} {tools} onRedacted={({ bytes }) => upload(bytes)}>
   <InkToolbar>
     <InkToolButton tool="redact-area" />
     <InkApplyRedactions />
@@ -3492,7 +3507,6 @@ const viewer = createViewer(el, {
   source,
   assets,
   tools: [redactAreaTool()],
-  engine: () => import('@inkbar/engine'),
   redactionConfirm: async (preview) =>
     window.confirm(
       `Remove the content under ${preview.marks} marks? This cannot be undone.`
@@ -3528,7 +3542,7 @@ function RedactButton() {
 
 ### From the document
 
-Without a viewer, `doc.redactionPreview()` gives the counts a confirmation needs without loading the engine, and `doc.applyRedactions()` applies every mark and resolves with `{ bytes, result }`. Open the bytes to show the redacted file.
+Without a viewer, `doc.redactionPreview()` gives the counts a confirmation needs without calling the engine, and `doc.applyRedactions()` applies every mark and resolves with `{ bytes, result }`. Open the bytes to show the redacted file.
 
 ```ts
 const preview = doc.redactionPreview()
@@ -3554,13 +3568,12 @@ An apply never overlaps a save, and a second call while an apply runs gets the s
 
 When the apply fails, nothing is handed over and the open document stays as it was. The viewer says why in its message box, and your error handler (`onError`, or the `error` event in Vue) hears one of these errors:
 
-* `EngineUnavailable`: there is no `engine`.
+* `EngineUnavailable`: the viewer has [stopped working](/docs/guides/saving/#when-the-viewer-stops-working), and the engine started for the apply could not start or stopped too.
 
 * `NothingToRedact`: there is no mark, or the engine applied none because every mark has no area or lies wholly off its page.
 
 * `RedactionFailed`: the engine could not finish. `details.stage` says where:
 
-  * `'engine'` when the engine could not be loaded or started, as when offline.
   * `'apply'` when the engine refused the marks, or could not apply them or write the rest. `details.page` and `details.annotation` name the page and the annotation when one was the cause.
   * `'verify'` when the check could not run or did not find every mark’s place clean. `details.regions` lists the page and rectangle of each place it did not find clean, and `details.page` names a page the check could not read.
 
@@ -3570,7 +3583,7 @@ The words in the button, the dialog and the message box are in the `viewer` grou
 
 ## Checking a file from elsewhere
 
-`checkRedaction` from `@inkbar/engine` reports what it finds under redactions in any PDF. Without `regions`, it looks for candidates itself: Redact annotations, filled boxes in the page content, and Square, Highlight and Stamp annotations drawn as one opaque filled box. That is the use for a file Inkbar did not just produce.
+`checkRedaction` from `@inkbar/engine` reports what it finds under redactions in any PDF. Without `regions`, it looks for candidates itself: Redact annotations, filled boxes in the page content, and Square, Highlight and Stamp annotations drawn as one opaque filled box. That is the use for a file Inkbar did not just produce. To import it, add `@inkbar/engine` to your own dependencies, at the version `@inkbar/core` uses.
 
 A crafted file can make the check take a long time, so run it on an engine of its own, in its own worker (the default in a browser), with a timeout, and destroy that engine when the timeout fires:
 
@@ -3801,7 +3814,7 @@ To refuse a change, leave it out of the list you push back. Undo and redo do not
 
 ## Files Inkbar saved
 
-When a file holds annotations that Inkbar [saved into it](/docs/guides/saving/#opening-a-saved-file), Inkbar proposes them once after the document opens: your list with the saved annotations added, with the reason `'file'`. Apply that proposal as you apply any other. Until your list holds them, the viewer does not show them, and each save still keeps them in the file.
+When a file holds annotations that Inkbar [saved into it](/docs/guides/saving/#opening-a-saved-file), Inkbar proposes them once after the document opens: your list with the saved annotations added, with the reason `'file'`. Apply that proposal as you apply any other. Until you pass a list back, the viewer does not show them, and each save still keeps them in the file. After that, a save writes the list you passed, so a list without them removes them from the saved file.
 
 ## Form fields
 
@@ -4357,7 +4370,7 @@ The returned link’s `add(record)` adds the annotation and stores the link in i
 
 ## Text and geometry
 
-* `doc.pageText(page)` resolves to the page’s text items joined with single spaces. Most plugins that look for something start there.
+* `doc.pageText(page)` resolves to the page’s text as search sees it: its items joined the way the page reads. Most plugins that look for something start there.
 * `quadsFromRect(rect)` from `@inkbar/core` returns the quads covering a rect, which text markup such as `redact` takes. `rectFromQuads(quads)` returns the box around them, where a mark goes.
 
 ## Going further
@@ -4545,7 +4558,7 @@ The host places it with a tool button (`tool="review.box"`), which shows the too
 
 ### Publishing a plugin
 
-A plugin you publish lists `@inkbar/core` under `peerDependencies`, so the app and every plugin share one copy. Add it under `devDependencies` too, for your own build and tests. Never list it under `dependencies`: a second copy would give your plugin its own `InkError` and `Readable` classes.
+A plugin you publish lists `@inkbar/core` under `peerDependencies`, so the app and every plugin share one copy. Add it under `devDependencies` too, for your own build and tests. Never list it under `dependencies`: a second copy would give your plugin its own `InkError` class.
 
 ```json
 {
@@ -4553,10 +4566,10 @@ A plugin you publish lists `@inkbar/core` under `peerDependencies`, so the app a
   "version": "1.0.0",
   "type": "module",
   "peerDependencies": {
-    "@inkbar/core": "^0.14.0"
+    "@inkbar/core": "^0.19.0"
   },
   "devDependencies": {
-    "@inkbar/core": "^0.14.0"
+    "@inkbar/core": "^0.19.0"
   }
 }
 ```
@@ -4592,80 +4605,19 @@ Each is an `InkError` from `@inkbar/core`, with the code on `error.code`.
 
 # Saving
 
-> Write annotations and form values into the PDF with @inkbar/engine, so Download, Print and doc.save() give the file as it looks on screen.
+> Write annotations and form values into the PDF, so Download, Print and doc.save() give the file as it looks on screen.
 
 Inkbar writes a session’s annotations and changed form values into the PDF. Download, Print and `doc.save()` then give a file that looks as it does on screen, and other programs can read what was added. Open that file in Inkbar again and its annotations come back ready to edit.
 
-Saving is opt-in. It needs `@inkbar/engine`, a build of PDFium that runs in the browser. The same engine [applies redactions](/docs/guides/redaction/). Without it, Download and Print give the file as it was opened, and redaction marks cannot be applied.
+Inkbar’s engine, a build of PDFium that runs in the browser, writes the file. It is the same engine that reads and draws every file, so there is nothing to install or turn on: the engine’s files come with the [assets](/docs/loading-assets/) you already pass.
 
-## Turn it on
+The download and print buttons, Ctrl or Cmd+S and Ctrl or Cmd+P hand over the file with the session’s changes written into it. `doc.save()` resolves with the same bytes.
 
-Install the engine:
-
-```sh
-pnpm add @inkbar/engine
-```
-
-Then pass a function that imports it as `engine`:
-
-* Vue
-
-  ```vue
-  <script setup lang="ts">
-  const engine = () => import('@inkbar/engine')
-  </script>
-
-
-  <template>
-    <InkRoot :src="url" :assets="assets" :engine="engine">
-      <!-- … -->
-    </InkRoot>
-  </template>
-  ```
-
-* React
-
-  ```tsx
-  const engine = () => import('@inkbar/engine')
-
-
-  <InkRoot src={url} assets={assets} engine={engine}>
-    {/* … */}
-  </InkRoot>
-  ```
-
-* Svelte
-
-  ```svelte
-  <script lang="ts">
-    const engine = () => import('@inkbar/engine')
-  </script>
-
-
-  <InkRoot src={url} {assets} {engine}>
-    <!-- … -->
-  </InkRoot>
-  ```
-
-* Plain DOM
-
-  ```ts
-  const viewer = createViewer(el, {
-    source,
-    assets,
-    engine: () => import('@inkbar/engine'),
-  })
-  ```
-
-The download and print buttons, Ctrl or Cmd+S and Ctrl or Cmd+P then hand over the file with the session’s changes written into it. `doc.save()` resolves with the same bytes.
-
-Inkbar loads the engine on the first save that has changes, or the first apply of redactions. A visit that does neither never loads it, and a save with no changes gives the bytes the file was opened from. The engine’s binary is 2.9 MB gzipped. A bundler picks up its wasm and worker from the package, so there is nothing to set up. To serve those files from a path of your own, see the [`@inkbar/engine` README](https://github.com/inkbar/inkbar/tree/main/packages/engine#serving-the-files).
-
-Inkbar reads `engine` when a document opens. Without it, `doc.save()` rejects with `EngineUnavailable` once there are changes. With or without it, `doc.getData()` gives the bytes the file was opened from.
+With no changes, a save gives the bytes the file was opened from. With changes, it writes through the document’s engine. While the viewer has [stopped working](#when-the-viewer-stops-working), it starts an engine of its own for that one write, and rejects with `EngineUnavailable` only when that engine cannot start or stops too. `doc.getData()` always gives the bytes the file was opened from.
 
 `doc.changed` is a readable that is true while the session differs from the file: its annotations from those it opened with, or a form value from the file’s. The file’s values are the ones the form holds when `ready` resolves. A value you set after that is a change, and so is one you pass at open.
 
-### Opening documents yourself
+## Opening documents yourself
 
 A host that calls `openDocument` itself passes one more option, `pictures`. In a browser, `savePictures(document)` from `@inkbar/core/dom` supplies it. `createViewer` and the framework packages pass it for you.
 
@@ -4676,7 +4628,6 @@ import { savePictures } from '@inkbar/core/dom'
 
 const doc = await openDocument(file, {
   assets,
-  engine: () => import('@inkbar/engine'),
   pictures: savePictures(document),
 })
 ```
@@ -4694,7 +4645,7 @@ Caution
 
 Saving does not redact. The text and images under a redaction mark are still in the saved file, and anyone can copy them. Applying the marks removes them: see [Redaction](/docs/guides/redaction/).
 
-An encrypted file keeps its password. With `engine`, the open document holds the password until it closes, because a save opens the file again in the engine.
+An encrypted file keeps its password. The open document holds the password until it closes, because a save, and a restart after the engine stops, open the file again in the engine.
 
 ### Signed files
 
@@ -4738,16 +4689,14 @@ The page draws a locked mark as the other program left it, and the apply skips i
 * A loupe in the saved file magnifies the page’s content only. It leaves out the annotations and form fields under it.
 * Form fields look as the engine draws them, which can differ from how Inkbar draws them on screen.
 * Another viewer may redraw an annotation its user edits there.
-* The file grows a little each time it is saved and opened again: about 1.5 KB for a file with eighteen annotations. Saving several times in one session does not add to it.
 
 XFA forms are not supported.
 
 ## When a save fails
 
-When the engine cannot be loaded or cannot write the file, `doc.save()` rejects with `SaveFailed`:
+When the engine cannot write the file, `doc.save()` rejects with `SaveFailed`:
 
-* `details.stage` is `'engine'` when the engine could not be loaded or started, as when offline.
-* `details.stage` is `'write'` when the engine could not open or write this file.
+* `details.stage` is `'write'`: the engine could not open or write this file, or an annotation could not be drawn for it.
 * `details.annotation` holds an annotation’s id when that annotation is the cause.
 
 Download and Print then hand over nothing. The viewer says why in its message box, and your error handler (`onError`, or the `error` event in Vue) hears the error.
@@ -4756,9 +4705,19 @@ While a copy is being written, the download and print buttons show they are busy
 
 The three messages are `saveFailed`, `saveUnavailable` and `preparingFile`, in the `viewer` group. [Translations](/docs/guides/translations/) shows how to change them.
 
-## Without the engine
+## When the viewer stops working
 
-You can still keep a session without writing into the PDF. Store the annotations and form values as JSON in your own backend and import them on the next open: [Annotations](/docs/guides/annotations/#saving-annotations) and [Forms](/docs/guides/forms/#save-values-as-gloss) show how.
+The engine runs in a worker. If it stops while a file is open, Inkbar starts a new one and opens the file in it again, and the reader sees nothing. When that fails, or the engine has stopped three times within 60 seconds, the document is stopped: `doc.engineStopped`, a readable, is true, every read rejects with `EngineUnavailable`, and the status stays `ready`.
+
+The viewer then shows a notice over the pages: “The viewer stopped working. Your changes are kept.”, with a Try again button. While it is up, annotating pauses, but scrolling, zooming and the sidebars keep working, and pages already drawn keep their image. A save with changes and an apply of redactions start an engine of their own for that one write and destroy it after. A write draws no pages, so it often finishes where the reads kept stopping the engine. Only when that engine cannot start or stops too do they fail with `EngineUnavailable`, and the download and print buttons then say saving is not available. The notice stays up either way. Your error handler (`onError`, or the `error` event in Vue) hears `EngineUnavailable` once each time the document stops.
+
+Try again calls `doc.restartEngine()`, which you can also call from your own code. It starts a new engine and opens the file in it again, resolving once the document reads again and rejecting with `EngineUnavailable` when it does not. Either way the session’s annotations, form values and history stay as they were.
+
+The notice’s words are `engineStopped`, `engineRetry` and `engineRestarting`, in the `viewer` group. [Translations](/docs/guides/translations/) shows how to change them.
+
+## Keeping a session outside the file
+
+You can also keep a session without writing into the PDF. Store the annotations and form values as JSON in your own backend and import them on the next open: [Annotations](/docs/guides/annotations/#saving-annotations) and [Forms](/docs/guides/forms/#save-values-as-gloss) show how.
 
 # Storage
 
@@ -5384,8 +5343,11 @@ Every message in the English set, by group. The table leaves out `lang`, which n
 | `viewer.openFailed`                   | This document could not be opened.                                                                                                                                                                          |
 | `viewer.pageFailed` (function)        | Page {page} could not be shown.                                                                                                                                                                             |
 | `viewer.saveFailed`                   | Your changes could not be written into this file.                                                                                                                                                           |
-| `viewer.saveUnavailable`              | Saving is not available right now. Check your connection and try again.                                                                                                                                     |
+| `viewer.saveUnavailable`              | Saving is not available while the viewer is stopped.                                                                                                                                                        |
 | `viewer.preparingFile`                | Preparing your file…                                                                                                                                                                                        |
+| `viewer.engineStopped`                | The viewer stopped working. Your changes are kept.                                                                                                                                                          |
+| `viewer.engineRetry`                  | Try again                                                                                                                                                                                                   |
+| `viewer.engineRestarting`             | Starting again…                                                                                                                                                                                             |
 | `viewer.applyRedactions`              | Apply redactions                                                                                                                                                                                            |
 | `viewer.redactTitle`                  | Apply redactions?                                                                                                                                                                                           |
 | `viewer.redactSummary` (function)     | This removes the content under {marks, plural, one {{marks} mark} other {{marks} marks}} on {pages, plural, one {{pages} page} other {{pages} pages}}.                                                      |
@@ -5399,7 +5361,7 @@ Every message in the English set, by group. The table leaves out `lang`, which n
 | `viewer.redactFailed`                 | The redactions could not be applied. Nothing was changed.                                                                                                                                                   |
 | `viewer.redactUnremovable` (function) | one: {count} mark covers content that cannot be removed. Move or delete it and try again. \| other: {count} marks cover content that cannot be removed. Move or delete them and try again.                  |
 | `viewer.redactUnverified`             | Some content could not be removed, so nothing was changed.                                                                                                                                                  |
-| `viewer.redactUnavailable`            | Redaction is not available right now. Check your connection and try again.                                                                                                                                  |
+| `viewer.redactUnavailable`            | Redaction is not available while the viewer is stopped.                                                                                                                                                     |
 | `viewer.redactDone` (function)        | one: {marks} redaction applied. \| other: {marks} redactions applied.                                                                                                                                       |
 | `viewer.redactHiddenLayers`           | This file has hidden layers. Their content was not removed.                                                                                                                                                 |
 | `viewer.redactForeign` (function)     | one: {count} redaction mark from another program was left in place. \| other: {count} redaction marks from another program were left in place.                                                              |
@@ -5671,14 +5633,15 @@ Every message in the English set, by group. The table leaves out `lang`, which n
 
 ### `forms`
 
-| Key                          | English                  |
-| ---------------------------- | ------------------------ |
-| `forms.unnamed`              | Form field               |
-| `forms.sign`                 | Sign                     |
-| `forms.signField` (function) | Sign this field: {label} |
-| `forms.signFieldTitle`       | Sign this field          |
-| `forms.alert`                | Message                  |
-| `forms.ok`                   | OK                       |
+| Key                            | English                  |
+| ------------------------------ | ------------------------ |
+| `forms.unnamed`                | Form field               |
+| `forms.sign`                   | Sign                     |
+| `forms.signField` (function)   | Sign this field: {label} |
+| `forms.signFieldTitle`         | Sign this field          |
+| `forms.radioOption` (function) | {option}, {label}        |
+| `forms.alert`                  | Message                  |
+| `forms.ok`                     | OK                       |
 
 ### `plugins`
 
@@ -5694,7 +5657,7 @@ Vue 3 components and composables for Inkbar. The components are unstyled primiti
 
 Install the packages as the [Quickstart](/docs/quickstart/) shows.
 
-Vue 3.5 or later is a peer dependency. Add the Vite plugin from `@inkbar/core/vite` so PDF.js can load its worker and fonts; [Loading assets](/docs/loading-assets/) covers it.
+Vue 3.5 or later is a peer dependency. Add the Vite plugin from `@inkbar/core/vite` so Inkbar can load its engine, fonts and form script sandbox; [Loading assets](/docs/loading-assets/) covers it.
 
 ## Usage
 
@@ -5782,7 +5745,7 @@ Each control is a separate component, so put them in any order or leave some out
 
 `InkThreadPopover` opens the thread of the activated note or text markup. A new note or highlight has no text yet, so the form first writes its own text (labelled “Comment”); after that it adds replies.
 
-A root note with no text and no replies is removed when its popover closes, or when activation moves to another annotation, so abandoned notes do not stay on the page. Locked notes are never removed. If you add notes yourself (`add({ type: 'note', ... })`), give them `contents`, or they will be removed the first time someone opens and closes them.
+A root note with no text and no replies is removed when its popover closes, or when activation moves to another annotation, so abandoned notes do not stay on the page. Locked notes are never removed. If you add notes yourself (`add({ type: 'text', ... })`), give them `contents`, or they will be removed the first time someone opens and closes them.
 
 ## Custom rendering
 
@@ -5856,7 +5819,7 @@ React components and hooks for Inkbar. The components are unstyled primitives bu
 
 Install the packages as the [Quickstart](/docs/quickstart/) shows.
 
-React 19 and React DOM 19 are peer dependencies. Add the Vite plugin from `@inkbar/core/vite` so PDF.js can load its worker and fonts; [Loading assets](/docs/loading-assets/) covers it. The package is marked `'use client'`, so a React Server Components app can import it from a server component.
+React 19 and React DOM 19 are peer dependencies. Add the Vite plugin from `@inkbar/core/vite` so Inkbar can load its engine, fonts and form script sandbox; [Loading assets](/docs/loading-assets/) covers it. The package is marked `'use client'`, so a React Server Components app can import it from a server component.
 
 ## Usage
 
@@ -5948,7 +5911,7 @@ Each control is a separate component, so put them in any order or leave some out
 
 `InkThreadPopover` opens the thread of the activated note or text markup. A new note or highlight has no text yet, so the form first writes its own text (labelled “Comment”); after that it adds replies.
 
-A root note with no text and no replies is removed when its popover closes, or when activation moves to another annotation, so abandoned notes do not stay on the page. Locked notes are never removed. If you add notes yourself (`add({ type: 'note', ... })`), give them `contents`, or they will be removed the first time someone opens and closes them.
+A root note with no text and no replies is removed when its popover closes, or when activation moves to another annotation, so abandoned notes do not stay on the page. Locked notes are never removed. If you add notes yourself (`add({ type: 'text', ... })`), give them `contents`, or they will be removed the first time someone opens and closes them.
 
 ## Custom rendering
 
@@ -6016,7 +5979,7 @@ Svelte 5 components and hooks for Inkbar. The components are unstyled primitives
 
 Install the packages as the [Quickstart](/docs/quickstart/) shows.
 
-Svelte 5.46.4 or later is a peer dependency. Add the Vite plugin from `@inkbar/core/vite` so PDF.js can load its worker and fonts; [Loading assets](/docs/loading-assets/) covers it. The package ships `.svelte` sources, so your bundler compiles them for your target, including the server.
+Svelte 5.46.4 or later is a peer dependency. Add the Vite plugin from `@inkbar/core/vite` so Inkbar can load its engine, fonts and form script sandbox; [Loading assets](/docs/loading-assets/) covers it. The package ships `.svelte` sources, so your bundler compiles them for your target, including the server.
 
 ## Usage
 
@@ -6098,7 +6061,7 @@ Each control is a separate component, so put them in any order or leave some out
 
 `InkThreadPopover` opens the thread of the activated note or text markup. A new note or highlight has no text yet, so the form first writes its own text (labelled “Comment”); after that it adds replies.
 
-A root note with no text and no replies is removed when its popover closes, or when activation moves to another annotation, so abandoned notes do not stay on the page. Locked notes are never removed. If you add notes yourself (`add({ type: 'note', ... })`), give them `contents`, or they will be removed the first time someone opens and closes them.
+A root note with no text and no replies is removed when its popover closes, or when activation moves to another annotation, so abandoned notes do not stay on the page. Locked notes are never removed. If you add notes yourself (`add({ type: 'text', ... })`), give them `contents`, or they will be removed the first time someone opens and closes them.
 
 ## Custom rendering
 
@@ -6180,7 +6143,7 @@ Each hook returns an object whose reactive members are getters. Read `useZoom().
 
 * `@inkbar/core` holds the document model and annotation store. It is safe to import during server rendering.
 * `@inkbar/core/dom` renders pages, text layers and annotation layers into the DOM.
-* `@inkbar/core/vite` is a Vite plugin that serves the PDF.js assets.
+* `@inkbar/core/vite` is a Vite plugin that serves Inkbar’s files: the engine, the fallback fonts and the form script sandbox.
 * `@inkbar/core/locales/fr` and `@inkbar/core/locales/de` hold the French and German [translations](/docs/guides/translations/).
 
 Install `@inkbar/core` and `@inkbar/theme`, and set up the assets as [Loading assets](/docs/loading-assets/) describes.
@@ -6258,7 +6221,7 @@ Buttons show an icon from `@inkbar/icons`; replace their children with your own 
 
 `createToolbar` gives one Tab stop to all its buttons, with arrow keys between them. A button you append joins that order, so your own buttons need no wrapper. An input, select or textarea you add keeps its arrow keys and its own `tabindex`: it is a Tab stop unless you give it `tabindex="-1"`.
 
-`createViewer` takes the [`mountViewer` options](#your-own-chrome) except `container` and `document`, plus `source` and `assets` (both required), `password`, `passwordPrompt`, `engine`, `messages`, `locale`, `defaults`, `history`, `annotations`, `fields`, `plugins`, `redactionConfirm`, `onRedacted`, `onReady` and `onError`. `engine` turns on [saving into the PDF](/docs/guides/saving/) and [applying redactions](/docs/guides/redaction/), which `redactionConfirm` and `onRedacted` go with. Set `threads` to `false` to leave threads out. `viewer.status`, `viewer.document`, `viewer.engine`, `viewer.viewport` and `viewer.tools` are readables; the last two change when the engine rebuilds. `viewer.setMessages(set)` and `viewer.setLocale(tag)` switch language without a remount, and `viewer.messages` is the set in use; see [Translations](/docs/guides/translations/). `viewer.activated` is a readable too: the id of the annotation the user last clicked or activated with Enter or Space, or `null`. `viewer.setActivated(id)` activates one from your code without calling `onActivate`. It ignores an id the document doesn’t have, and `setActivated(null)` clears it. A password you pass to `open` replaces the `createViewer` one for that load. A locked file opens a password dialog unless you pass `passwordPrompt: false`; see [Locked files](/docs/guides/locked-files/).
+`createViewer` takes the [`mountViewer` options](#your-own-chrome) except `container` and `document`, plus `source` and `assets` (both required), `password`, `passwordPrompt`, `messages`, `locale`, `defaults`, `history`, `annotations`, `fields`, `plugins`, `redactionConfirm`, `onRedacted`, `onReady` and `onError`. `redactionConfirm` and `onRedacted` go with [applying redactions](/docs/guides/redaction/). Set `threads` to `false` to leave threads out. `viewer.status`, `viewer.document`, `viewer.engine`, `viewer.viewport` and `viewer.tools` are readables; the last two change when the engine rebuilds. `viewer.setMessages(set)` and `viewer.setLocale(tag)` switch language without a remount, and `viewer.messages` is the set in use; see [Translations](/docs/guides/translations/). `viewer.activated` is a readable too: the id of the annotation the user last clicked or activated with Enter or Space, or `null`. `viewer.setActivated(id)` activates one from your code without calling `onActivate`. It ignores an id the document doesn’t have, and `setActivated(null)` clears it. A password you pass to `open` replaces the `createViewer` one for that load. A locked file opens a password dialog unless you pass `passwordPrompt: false`; see [Locked files](/docs/guides/locked-files/).
 
 `plugins` takes plugins from `definePlugin`, set up once for the viewer’s life. Their tools join the viewer’s without `tools`. Place a plugin command with `createCommandButton(viewer, 'review.suggest')` and a plugin tool with `createToolButton(viewer, 'review.box')`. `viewer.commands.get(id)` returns a command for a control of your own. [Plugins](/docs/guides/plugins/) has the details.
 
@@ -6567,9 +6530,9 @@ The theme draws the matches in a layer that multiplies with the page, so the tex
 
 # Icons
 
-> The 52 icons the toolbar controls show, which control shows each one, and how to use them on your own buttons.
+> The 57 icons the toolbar controls show, which control shows each one, and how to use them on your own buttons.
 
-The toolbar controls show icons from `@inkbar/icons`: 52 icons from [Lucide](https://lucide.dev), stored as plain data so the package has no dependencies.
+The toolbar controls show icons from `@inkbar/icons`: 57 icons from [Lucide](https://lucide.dev), stored as plain data so the package has no dependencies.
 
 * `TextCursor`Select text tool
 * `SquareDashedMousePointer`Rectangle select tool
@@ -6578,8 +6541,13 @@ The toolbar controls show icons from `@inkbar/icons`: 52 icons from [Lucide](htt
 * `Strikethrough`Highlight menu
 * `SpellCheck2`Highlight menu, for squiggly
 * `Square`Mark for redaction tool, and the rectangle shape
-* `MessageSquare`Add note tool
-* `MessageSquareText`Note icon on the page
+* `MessageSquare`Add note tool, and the Comment note icon
+* `MessageSquareText`Marker on text markup that has a comment
+* `StickyNote`Note icon on the page, for Note
+* `CircleQuestionMark`Note icon on the page, for Help
+* `KeyRound`Note icon on the page, for Key
+* `ListPlus`Note icon on the page, for New paragraph
+* `Pilcrow`Note icon on the page, for Paragraph
 * `Shapes`Shape tool
 * `Slash`Line shape
 * `MoveUpRight`Arrow shape
@@ -6614,7 +6582,7 @@ The toolbar controls show icons from `@inkbar/icons`: 52 icons from [Lucide](htt
 * `ArrowLeft`Back
 * `ArrowRight`Forward
 * `ChevronDown`Menu triggers, the zoom select, and Next match
-* `ChevronUp`Previous match
+* `ChevronUp`Previous match, and the Insert note icon
 * `CaseSensitive`Match case
 * `X`Close find
 * `Check`Beside the chosen colour, line style or zoom level

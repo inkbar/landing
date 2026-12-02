@@ -2,9 +2,9 @@
 
 > For AI agents: the full Inkbar documentation index is at https://inkbar.dev/llms.txt. Every docs page is also available as Markdown: replace the trailing slash with `.md`, so https://inkbar.dev/docs/quickstart/ becomes https://inkbar.dev/docs/quickstart.md.
 
-The 52 icons the toolbar controls show, which control shows each one, and how to use them on your own buttons.
+The 57 icons the toolbar controls show, which control shows each one, and how to use them on your own buttons.
 
-The toolbar controls show icons from `@inkbar/icons`: 52 icons from [Lucide](https://lucide.dev), stored as plain data so the package has no dependencies.
+The toolbar controls show icons from `@inkbar/icons`: 57 icons from [Lucide](https://lucide.dev), stored as plain data so the package has no dependencies.
 
 | Icon | Shown by |
 | ---- | -------- |
@@ -15,8 +15,13 @@ The toolbar controls show icons from `@inkbar/icons`: 52 icons from [Lucide](htt
 | `Strikethrough` | Highlight menu |
 | `SpellCheck2` | Highlight menu, for squiggly |
 | `Square` | Mark for redaction tool, and the rectangle shape |
-| `MessageSquare` | Add note tool |
-| `MessageSquareText` | Note icon on the page |
+| `MessageSquare` | Add note tool, and the Comment note icon |
+| `MessageSquareText` | Marker on text markup that has a comment |
+| `StickyNote` | Note icon on the page, for Note |
+| `CircleQuestionMark` | Note icon on the page, for Help |
+| `KeyRound` | Note icon on the page, for Key |
+| `ListPlus` | Note icon on the page, for New paragraph |
+| `Pilcrow` | Note icon on the page, for Paragraph |
 | `Shapes` | Shape tool |
 | `Slash` | Line shape |
 | `MoveUpRight` | Arrow shape |
@@ -51,7 +56,7 @@ The toolbar controls show icons from `@inkbar/icons`: 52 icons from [Lucide](htt
 | `ArrowLeft` | Back |
 | `ArrowRight` | Forward |
 | `ChevronDown` | Menu triggers, the zoom select, and Next match |
-| `ChevronUp` | Previous match |
+| `ChevronUp` | Previous match, and the Insert note icon |
 | `CaseSensitive` | Match case |
 | `X` | Close find |
 | `Check` | Beside the chosen colour, line style or zoom level |

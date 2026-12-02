@@ -48,7 +48,7 @@ import { createOutline } from '@inkbar/core/dom'
 panel.append(createOutline(viewer, { emptyText: 'No sections' }))
 ```
 
-A document with no outline shows "This document has no outline", or your `emptyText`. Both components need `InkRoot` and render empty on the server.
+A document with no outline shows "This document has no outline", or your `emptyText`. `InkOutline` needs `InkRoot` and renders empty on the server.
 
 Clicking an item, or pressing Enter on it, goes to its destination without changing the zoom. The chevron expands and collapses an item without following it. Items start expanded or collapsed as the file says, and bold and italic titles keep their style. The file's colours are ignored. An item Inkbar cannot follow, such as one that points into another file, is greyed out and has `aria-disabled`.
 

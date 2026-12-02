@@ -12,7 +12,7 @@ Start with the [Introduction](https://inkbar.dev/docs.md) and the [Quickstart](h
 
 - [Introduction](https://inkbar.dev/docs.md): What Inkbar does today, what comes next, which packages it ships and where to start.
 - [Quickstart](https://inkbar.dev/docs/quickstart.md): Install Inkbar, add the Vite plugin and put a PDF on screen with a toolbar, in Vue, React, Svelte or with no framework.
-- [Loading assets](https://inkbar.dev/docs/loading-assets.md): Serve the PDF.js worker, fonts and decoders with the Vite plugin or from your own server.
+- [Loading assets](https://inkbar.dev/docs/loading-assets.md): Serve Inkbar's engine, fallback fonts and form script sandbox with the Vite plugin or from your own server.
 
 ## Guides
 
@@ -30,7 +30,7 @@ Start with the [Introduction](https://inkbar.dev/docs.md) and the [Quickstart](h
 - [Controlled mode](https://inkbar.dev/docs/guides/controlled-mode.md): Hold the annotation list in your own state and let Inkbar propose each change.
 - [Plugins](https://inkbar.dev/docs/guides/plugins.md): Add a plugin to a viewer, place its commands and tools, load and save its records, and share undo with annotations.
 - [Writing a plugin](https://inkbar.dev/docs/guides/writing-a-plugin.md): Write an Inkbar plugin with records, commands, marks and cards, once for every framework.
-- [Saving](https://inkbar.dev/docs/guides/saving.md): Write annotations and form values into the PDF with @inkbar/engine, so Download, Print and doc.save() give the file as it looks on screen.
+- [Saving](https://inkbar.dev/docs/guides/saving.md): Write annotations and form values into the PDF, so Download, Print and doc.save() give the file as it looks on screen.
 - [Storage](https://inkbar.dev/docs/guides/storage.md): Choose where Inkbar keeps saved signatures, sidebar widths and plugin settings between visits, from memory to localStorage to your own server.
 - [Theming](https://inkbar.dev/docs/guides/theming.md): Import Inkbar's default stylesheet, then restyle the PDF viewer with your own design tokens and CSS.
 - [Translations](https://inkbar.dev/docs/guides/translations.md): Show Inkbar in your own language with the French and German sets, override single strings, switch language live, and translate the labels you supply.
@@ -46,7 +46,7 @@ Start with the [Introduction](https://inkbar.dev/docs.md) and the [Quickstart](h
 
 - [Gloss format](https://inkbar.dev/docs/reference/gloss.md): Inkbar exports and imports annotations as Gloss, an open JSON format for PDF annotations. What Inkbar adds, what it leaves out, and how to validate an export.
 - [Theme tokens](https://inkbar.dev/docs/reference/theme-tokens.md): The shadcn-compatible tokens and the annotation colour variables that Inkbar's stylesheet reads.
-- [Icons](https://inkbar.dev/docs/reference/icons.md): The 52 icons the toolbar controls show, which control shows each one, and how to use them on your own buttons.
+- [Icons](https://inkbar.dev/docs/reference/icons.md): The 57 icons the toolbar controls show, which control shows each one, and how to use them on your own buttons.
 
 ## Documentation Sets
 

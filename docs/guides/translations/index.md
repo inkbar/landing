@@ -328,8 +328,11 @@ Every message in the English set, by group. The table leaves out `lang`, which n
 | `viewer.openFailed` | This document could not be opened. |
 | `viewer.pageFailed` (function) | Page {page} could not be shown. |
 | `viewer.saveFailed` | Your changes could not be written into this file. |
-| `viewer.saveUnavailable` | Saving is not available right now. Check your connection and try again. |
+| `viewer.saveUnavailable` | Saving is not available while the viewer is stopped. |
 | `viewer.preparingFile` | Preparing your file… |
+| `viewer.engineStopped` | The viewer stopped working. Your changes are kept. |
+| `viewer.engineRetry` | Try again |
+| `viewer.engineRestarting` | Starting again… |
 | `viewer.applyRedactions` | Apply redactions |
 | `viewer.redactTitle` | Apply redactions? |
 | `viewer.redactSummary` (function) | This removes the content under {marks, plural, one {{marks} mark} other {{marks} marks}} on {pages, plural, one {{pages} page} other {{pages} pages}}. |
@@ -343,7 +346,7 @@ Every message in the English set, by group. The table leaves out `lang`, which n
 | `viewer.redactFailed` | The redactions could not be applied. Nothing was changed. |
 | `viewer.redactUnremovable` (function) | one: {count} mark covers content that cannot be removed. Move or delete it and try again. \| other: {count} marks cover content that cannot be removed. Move or delete them and try again. |
 | `viewer.redactUnverified` | Some content could not be removed, so nothing was changed. |
-| `viewer.redactUnavailable` | Redaction is not available right now. Check your connection and try again. |
+| `viewer.redactUnavailable` | Redaction is not available while the viewer is stopped. |
 | `viewer.redactDone` (function) | one: {marks} redaction applied. \| other: {marks} redactions applied. |
 | `viewer.redactHiddenLayers` | This file has hidden layers. Their content was not removed. |
 | `viewer.redactForeign` (function) | one: {count} redaction mark from another program was left in place. \| other: {count} redaction marks from another program were left in place. |
@@ -621,6 +624,7 @@ Every message in the English set, by group. The table leaves out `lang`, which n
 | `forms.sign` | Sign |
 | `forms.signField` (function) | Sign this field: {label} |
 | `forms.signFieldTitle` | Sign this field |
+| `forms.radioOption` (function) | {option}, {label} |
 | `forms.alert` | Message |
 | `forms.ok` | OK |
 
