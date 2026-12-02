@@ -182,8 +182,8 @@ importers:
         specifier: ^5.3.0
         version: 5.3.0
       '@inkbar/icons':
-        specifier: ^0.14.0
-        version: 0.14.0
+        specifier: ^0.19.0
+        version: 0.19.0
       astro:
         specifier: ^7.3.8
         version: 7.3.8(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1)
@@ -225,14 +225,14 @@ importers:
         specifier: ^0.1.3
         version: 0.1.3(prettier-plugin-astro@1.1.1(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(prettier@3.9.10))(prettier-plugin-svelte@4.1.1(prettier@3.9.10)(svelte@5.57.2(@typescript-eslint/types@8.71.1)))(prettier@3.9.10)
       '@inkbar/core':
-        specifier: 0.17.0
-        version: 0.17.0(@inkbar/engine@0.17.0)(vite@8.3.4(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 0.19.0
+        version: 0.19.0(vite@8.3.4(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1))
       '@inkbar/engine':
-        specifier: 0.17.0
-        version: 0.17.0
+        specifier: 0.19.0
+        version: 0.19.0
       '@inkbar/theme':
-        specifier: 0.17.0
-        version: 0.17.0
+        specifier: 0.19.0
+        version: 0.19.0
       '@playwright/test':
         specifier: 1.62.1
         version: 1.62.1
@@ -981,29 +981,28 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@inkbar/core@0.17.0':
-    resolution: {integrity: sha512-X60ec0hOdryo0ue+e4Vp1AWmADeoHlTt+AJ25uebOVWHeIx6/9YFPkwqlJVSqJG4+/yFZaX+JxQdwSDcAOloMw==}
+  '@inkbar/core@0.19.0':
+    resolution: {integrity: sha512-YnLaUH4rJ3iyJVUYbunA0fevg3ZkCDR2CP3A/dc1uJd2b2DwJs5Y6cl+xImZpuLCLvureQDxetxirGL6vT/CsQ==}
+    engines: {node: '>=22.3'}
     peerDependencies:
-      '@inkbar/engine': ^0.17.0
       vite: ^6.0.0 || ^7.0.0 || ^8.0.0
     peerDependenciesMeta:
-      '@inkbar/engine':
-        optional: true
       vite:
         optional: true
 
-  '@inkbar/engine@0.17.0':
-    resolution: {integrity: sha512-c2LtBYkqJrSD3hi1ArPrkCgxLiTGIcB9ZsfI9lu/gEx7qk93VvRDR0mUXzcwwFjvQYA/dWAnEAWcbuKbF4U8rQ==}
+  '@inkbar/engine@0.19.0':
+    resolution: {integrity: sha512-cLU271IOT+CXoI+skB2q9CmFwDyfFQ44paZi5Wp5cJrLYYtamqGCSxdDfHP4Xy4TKsc4B1UH8po60yaHAGjDzA==}
     engines: {node: '>=22.3'}
 
-  '@inkbar/icons@0.14.0':
-    resolution: {integrity: sha512-GUhDoiGXtMo8tomHp768WDV6aH8KgMk3EkDBq+lo5Bs+89aQVdqOXci3X2LG/5qckK5cJXxRJxJaMMCF+Ckzrw==}
+  '@inkbar/fonts@1.0.0':
+    resolution: {integrity: sha512-jhgnfNl3aAGmKhYzWiM/iu6GL6jlDpQW8JHVFF2JE9eZ238tpwMG/Ok/FavPOYJDCOLBUOYCzMjAlrtqYNNAKw==}
+    engines: {node: '>=24'}
 
-  '@inkbar/icons@0.17.0':
-    resolution: {integrity: sha512-tUd6iCruEEA2ey2Ba/Xrx9xzrLvuXtPPs4bbIjzwq9UsjLhoCSr0ZXc+qhpAu4hmsA5dTqtd+HnxZNgxcwQuUw==}
+  '@inkbar/icons@0.19.0':
+    resolution: {integrity: sha512-YepjSKnAzvirgKZu33qdMuyXNlq0QrzjMI2FaHQTJuSQBUs8fcJEfVMKjk8JuiFJ5NNJNYxLUpOKJcFNtS9/jw==}
 
-  '@inkbar/theme@0.17.0':
-    resolution: {integrity: sha512-RSV/fkx6JU4Q+1YUcThbrGcfv3ww44wkuAkHqBWu1GWhZQ6Dq0DvzrW1IleEPQ5421FjoFo6SddRqZ6zhFq5Ig==}
+  '@inkbar/theme@0.19.0':
+    resolution: {integrity: sha512-n8jInRo1curyRwT2C+DE6cPmLmxpWViVQdEHXlN5KE2wZZXzF56jcFDopOXZEqodx7oWKwmuzYh4se5RK/u+vw==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -2936,8 +2935,8 @@ packages:
   pdf-lib@1.17.1:
     resolution: {integrity: sha512-V/mpyJAoTsN4cnP31vc0wfNA1+p20evqqnap0KLoRUN0Yk/p3wN52DOEsL4oBFcLdb76hlpKPtzJIgo67j/XLw==}
 
-  pdfjs-dist@6.5.438:
-    resolution: {integrity: sha512-vg8Pw1x+AFKy4AMDvhuWl5cOYV8d698UoEANoFFhc79hqXDnZQqnOXoxw3HG907WHOg1JYOvLhP756boddFxpA==}
+  pdfjs-dist@6.4.299:
+    resolution: {integrity: sha512-AVl138zALtfaAPvADulE0PZThbYzCBS79nL4pOSL/6Sm/4AH5A21BD9VHt97OlCuzJuCpmeZtAtkinisF4Vb1g==}
     engines: {node: '>=22.13.0 || >=24'}
 
   perfect-freehand@1.2.3:
@@ -4568,27 +4567,28 @@ snapshots:
   '@img/sharp-win32-x64@0.35.5':
     optional: true
 
-  '@inkbar/core@0.17.0(@inkbar/engine@0.17.0)(vite@8.3.4(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1))':
+  '@inkbar/core@0.19.0(vite@8.3.4(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
-      '@inkbar/icons': 0.17.0
+      '@inkbar/engine': 0.19.0
+      '@inkbar/fonts': 1.0.0
+      '@inkbar/icons': 0.19.0
       gloss-format: 1.3.0
-      pdfjs-dist: 6.5.438
+      pdfjs-dist: 6.4.299
       perfect-freehand: 1.2.3
       uuid: 14.0.3
       zod: 4.6.6
     optionalDependencies:
-      '@inkbar/engine': 0.17.0
       vite: 8.3.4(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1)
 
-  '@inkbar/engine@0.17.0':
+  '@inkbar/engine@0.19.0':
     dependencies:
       gloss-format: 1.3.0
 
-  '@inkbar/icons@0.14.0': {}
+  '@inkbar/fonts@1.0.0': {}
 
-  '@inkbar/icons@0.17.0': {}
+  '@inkbar/icons@0.19.0': {}
 
-  '@inkbar/theme@0.17.0': {}
+  '@inkbar/theme@0.19.0': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
@@ -6721,7 +6721,7 @@ snapshots:
       pako: 1.0.11
       tslib: 1.14.1
 
-  pdfjs-dist@6.5.438:
+  pdfjs-dist@6.4.299:
     optionalDependencies:
       '@napi-rs/canvas': 1.2.0
 

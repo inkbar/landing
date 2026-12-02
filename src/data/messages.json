@@ -33,13 +33,31 @@
     "group": "viewer",
     "key": "saveUnavailable",
     "kind": "text",
-    "english": "Saving is not available right now. Check your connection and try again."
+    "english": "Saving is not available while the viewer is stopped."
   },
   {
     "group": "viewer",
     "key": "preparingFile",
     "kind": "text",
     "english": "Preparing your file…"
+  },
+  {
+    "group": "viewer",
+    "key": "engineStopped",
+    "kind": "text",
+    "english": "The viewer stopped working. Your changes are kept."
+  },
+  {
+    "group": "viewer",
+    "key": "engineRetry",
+    "kind": "text",
+    "english": "Try again"
+  },
+  {
+    "group": "viewer",
+    "key": "engineRestarting",
+    "kind": "text",
+    "english": "Starting again…"
   },
   {
     "group": "viewer",
@@ -123,7 +141,7 @@
     "group": "viewer",
     "key": "redactUnavailable",
     "kind": "text",
-    "english": "Redaction is not available right now. Check your connection and try again."
+    "english": "Redaction is not available while the viewer is stopped."
   },
   {
     "group": "viewer",
@@ -1216,6 +1234,12 @@
     "key": "signFieldTitle",
     "kind": "text",
     "english": "Sign this field"
+  },
+  {
+    "group": "forms",
+    "key": "radioOption",
+    "kind": "function",
+    "english": "{option}, {label}"
   },
   {
     "group": "forms",
