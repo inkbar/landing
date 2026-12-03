@@ -77,7 +77,7 @@ The apply removes text, blanks image samples and cuts paths. A file can also def
 
 A simple ramp blends from colour to colour in at most eight stretches. A simple fade is a soft mask made of at most four plain rectangles or simple-ramp gradients, which is how gradient transparency is drawn. Content under a simple fade, and linear and radial gradients with a simple ramp, are redacted.
 
-Covering the whole shape does not help. When the engine refuses, nothing is changed, the viewer selects the refused marks, and the message box says how many marks cover content that cannot be removed. Move or delete those marks and apply again. When only marks saved earlier in an encrypted file caused the refusal, the viewer selects nothing and the message says one mark.
+Covering the whole shape does not help. When the engine refuses, nothing is changed, the viewer selects the refused marks, and the message box says how many marks cover content that cannot be removed. Move or delete those marks and apply again.
 
 ## Limits
 
