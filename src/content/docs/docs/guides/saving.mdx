@@ -66,16 +66,21 @@ In [controlled mode](/docs/guides/controlled-mode/), `onChange` proposes them on
 Some annotations stay locked:
 
 - Annotations made by other programs, except unapplied Redact annotations (see below).
-- An annotation Inkbar saved that another program has since moved, edited, replied to or given a pop-up window. Inkbar's own replies to a note that stays locked stay locked with it.
-- Inkbar's own annotations in an encrypted file.
+- An annotation Inkbar saved that another program has since moved, edited, replied to or given a pop-up window.
+- An annotation Inkbar saved that the page's annotation list holds written inline, as a direct object.
+- An annotation Inkbar saved on a page that holds more annotations than the engine reports in full.
+
+Inkbar's own replies to a note that stays locked stay locked with it.
 
 An unapplied Redact annotation from another program opens as an editable redaction mark. It looks like Inkbar's own marks and counts in the [apply confirmation](/docs/guides/redaction/). The mark keeps its area, fill colour and overlay text. The apply draws that text as it draws the text of Inkbar's own marks, so the other program's font, size and repeat setting do not carry over. A save with changes, or an apply, removes the other program's copy and its pop-up window from the file and writes Inkbar's mark.
 
-Such a mark stays locked in three cases:
+Such a mark stays locked when:
 
-- The file is encrypted.
-- Another program's annotation replies to it.
+- The page's annotation list holds it written inline, as a direct object.
+- An annotation that stays in the file replies to it.
 - Its pop-up window is not listed on the same page, or does not name the mark as its parent.
+- Inkbar cannot read it as a mark, as when it holds saved data from Inkbar that has since been changed.
+- Its page holds more annotations than the engine reports in full.
 
 The page draws a locked mark as the other program left it, and the apply skips it and counts it in `foreignMarks`.
 

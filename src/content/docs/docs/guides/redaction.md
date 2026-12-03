@@ -34,8 +34,7 @@ A press asks first, in a dialog titled "Apply redactions?". The dialog says:
 - how many marks on how many pages will have the content under them removed,
 - that this cannot be undone,
 - how many other annotations go too, when the marks overlap any,
-- that the signature will stop verifying, when the file is signed,
-- how many marks saved earlier will be applied too, when an encrypted file holds them. Marks there from another program are left.
+- that the signature will stop verifying, when the file is signed.
 
 Focus starts on Cancel. If the marks change while the dialog is open, the viewer asks again about the marks there are now. If every mark has gone by then, nothing is applied. When the document closes or another one opens, the dialog closes and nothing is applied.
 
@@ -61,7 +60,7 @@ The engine works on the file as it was opened:
 4. It rewrites the whole file, so no earlier version stays inside it.
 5. It checks the saved bytes under each mark. The check reads the file's objects, so content hidden under an opaque box counts. When it finds anything, the apply fails and hands nothing over.
 
-Marks Inkbar saved into the file earlier count as marks. In an encrypted file they come back locked, and the engine applies them too.
+Marks Inkbar saved into the file earlier count as marks. An encrypted file opened with its password is no different: its earlier marks come back as marks and are applied.
 
 Unapplied Redact annotations from other programs open as marks and are applied with the rest. A few stay locked, and those stay in the file, unapplied, and are counted. [Saving](/docs/guides/saving/#opening-a-saved-file) lists which.
 
@@ -78,7 +77,7 @@ The apply removes text, blanks image samples and cuts paths. A file can also def
 
 A simple ramp blends from colour to colour in at most eight stretches. A simple fade is a soft mask made of at most four plain rectangles or simple-ramp gradients, which is how gradient transparency is drawn. Content under a simple fade, and linear and radial gradients with a simple ramp, are redacted.
 
-Covering the whole shape does not help. When the engine refuses, nothing is changed, the viewer selects the refused marks, and the message box says how many marks cover content that cannot be removed. Move or delete those marks and apply again. When only marks saved earlier in an encrypted file caused the refusal, the viewer selects nothing and the message says one mark.
+Covering the whole shape does not help. When the engine refuses, nothing is changed, the viewer selects the refused marks, and the message box says how many marks cover content that cannot be removed. Move or delete those marks and apply again.
 
 ## Limits
 
@@ -91,7 +90,7 @@ Read these before you rely on a redacted file:
 - Scripts are removed, so forms stop calculating.
 - A signed file's signature stops verifying.
 - The engine refuses a mark over patterned fills, picture gradients, soft-masked artwork that holds more than a simple fade, and out-of-box Type 3 glyphs, even when the mark covers the whole shape.
-- An Inkbar loupe that comes back locked, in an encrypted file or after another program edited it, keeps a copy of its page made before the apply. When that page has a mark and no mark overlaps the loupe, the check reads the copy, finds what lay under the mark, and the apply fails. Draw a mark over the loupe as well, and the apply removes it. For a loupe another program edited, you can also delete it in that program. For an encrypted file, you can also save a copy without the password in another program and redact that copy: Inkbar's loupes come back editable there, unless that program changed them, and the apply rewrites them.
+- An Inkbar loupe that comes back locked after another program edited it keeps a copy of its page made before the apply. When that page has a mark and no mark overlaps the loupe, the check reads the copy, finds what lay under the mark, and the apply fails. Draw a mark over the loupe as well, and the apply removes it. You can also delete the loupe in the program that edited it.
 - Text set at an angle close to a mark's edge can make the check fail, though the apply removed everything under the mark. Move the mark a little further from that text.
 - The check also fails, and the reader sees "Some content could not be removed", for an image that has both a soft mask and a separate stencil mask. It can fail for a very low-quality JPEG.
 - A crafted file can make the apply and its check take a long time.
@@ -247,7 +246,7 @@ const viewer = createViewer(el, {
 })
 ```
 
-The preview holds `marks`, `pages`, `overlapped` (the other annotations the marks overlap), `signed` and, in an encrypted file, `lockedMarks`.
+The preview holds `marks`, `pages`, `overlapped` (the other annotations the marks overlap) and `signed`.
 
 ### Your own button
 
@@ -290,7 +289,7 @@ An apply never overlaps a save, and a second call while an apply runs gets the s
 
 - `marks` and `pages`: the marks applied and the pages they were on. A mark with no area, or wholly off its page, is skipped.
 - `removed.session`: the ids of the session annotations removed with the content. `removed.file`: how many of the file's own annotations went, pop-up windows included.
-- `foreignMarks`: other programs' Redact annotations that stayed locked and were left unapplied. `ownLockedMarks`: Inkbar's earlier marks applied in an encrypted file.
+- `foreignMarks`: other programs' Redact annotations that stayed locked and were left unapplied.
 - `fieldsSkipped`: the names of changed form fields that were not written, because a mark removed their widgets.
 - `sanitised`: what was removed from the file.
 - `hiddenLayers` and `signed`: whether the file has hidden layers, and whether it held a digital signature.
