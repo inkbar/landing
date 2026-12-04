@@ -94,8 +94,8 @@ An annotation nobody edits is never written: a save leaves it as the other progr
 
 They arrive locked, and get their lock state a moment after `ready`, in one `replace` change with `reason: 'file'`. Some stay locked, and the viewer says why in one sentence on the annotation and in its thread:
 
-- It holds something Inkbar would lose if it drew it again, or did not read, such as rich text in more than one style, a measurement, a cloud border, leader lines, an optional layer, an appearance with several states, a blend mode (multiply is allowed on highlights, underlines, strikeouts and squiggly underlines), a CMYK colour, a beveled or inset border, rounded corners, a line ending or note icon Inkbar does not draw, a text box whose border colour is set only in its text style, a font Inkbar cannot match by name, or a key the PDF standard does not define, such as a program's private key. People can still delete it, and reply to a note or highlight.
-- Its author locked it. Read-only locks all of it. A lock against moving still lets its text change. A lock on its contents stops only its text from changing.
+- It holds something Inkbar would lose if it drew it again, or did not read, such as rich text in more than one style, a measurement, a cloud border, leader lines, an optional layer, an appearance with several states, a blend mode (multiply is allowed on highlights, underlines, strikeouts and squiggly underlines), a CMYK colour, a beveled or inset border, rounded corners, a line ending or note icon Inkbar does not draw, a text box whose border colour is set only in its text style, a bordered text box with coloured text and no border colour stated, a callout with a filled ending, a font Inkbar cannot match by name, an opacity its drawing does not show, a dash or line the file states badly, text markup whose blend may be hidden inside its drawing, a text box on a rotated page, an annotation that should not turn with a rotated page, or a key the PDF standard does not define, such as a program's private key. People can still delete it, and reply to a note or highlight.
+- Its author locked it. Read-only locks all of it. A lock against moving still lets its text change. A lock on its contents stops only its text from changing. A note or highlight with a reply its author made read-only or locked cannot be deleted, since the reply would go with it.
 - It is written inline in the page's annotation list, or its page holds more annotations than the engine reports in full. Inkbar cannot address it in a save, so it cannot be deleted either.
 - It is a Redact annotation that did not open as a mark. It can be deleted.
 
@@ -116,7 +116,7 @@ An edited annotation appears in `exportAnnotations` under its file id. Untouched
 
 - The first redraw draws an annotation Inkbar's way, which can change its look. A note's icon becomes Inkbar's square icon, 22 points wide. A line's arrowhead takes Inkbar's size, and a text box's text takes Inkbar's layout, so it can sit a few points from where it was.
 - A highlight or other text markup that another program drew with a multiply blend keeps that blend when Inkbar redraws it, on screen and in the saved file, so the text under it stays readable. On screen it sits under every annotation drawn in Inkbar.
-- An ink drawing from another program is redrawn through exactly its points at an even width, so it keeps its shape. A dashed one is redrawn solid.
+- An ink drawing from another program is redrawn through exactly its points at an even width, so it keeps its shape. A dashed one keeps its dashes.
 - The pop-up window of a line or drawing whose stroke reaches past its rectangle can move by up to half the stroke's width on the first redraw.
 - Redrawing a text box adds a form dictionary to a file that has none, as writing a new text box does.
 - A reply of a type Inkbar does not read, such as a stamp, stays in the file when its note is deleted, pointing at nothing.
