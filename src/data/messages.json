@@ -1008,6 +1008,30 @@
     "english": "Delete highlight"
   },
   {
+    "group": "notes",
+    "key": "edit",
+    "kind": "text",
+    "english": "Edit"
+  },
+  {
+    "group": "notes",
+    "key": "editComment",
+    "kind": "text",
+    "english": "Edit comment"
+  },
+  {
+    "group": "notes",
+    "key": "save",
+    "kind": "text",
+    "english": "Save"
+  },
+  {
+    "group": "notes",
+    "key": "cancel",
+    "kind": "text",
+    "english": "Cancel"
+  },
+  {
     "group": "fileAnnotationLocked",
     "key": "unsupported",
     "kind": "text",
