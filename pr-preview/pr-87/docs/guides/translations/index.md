@@ -571,6 +571,10 @@ Every message in the English set, by group. The table leaves out `lang`, which n
 | `notes.reply` | Reply |
 | `notes.delete` | Delete |
 | `notes.deleteHighlight` | Delete highlight |
+| `notes.edit` | Edit |
+| `notes.editComment` | Edit comment |
+| `notes.save` | Save |
+| `notes.cancel` | Cancel |
 
 ### `fileAnnotationLocked`
 
