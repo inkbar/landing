@@ -7,7 +7,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components'
 
 By default Inkbar holds the annotations itself and gives you undo and redo. In controlled mode your app holds the list, and Inkbar proposes each change to you. Use it when the annotations belong in your own store, for example to save them as they change or to sync them between people.
 
-Annotations embedded in the PDF stay inside Inkbar and never appear in your list.
+Annotations another program put in the PDF stay inside Inkbar, and appear in your list only once the user edits or deletes one: see [Annotations from other programs](#annotations-from-other-programs).
 
 In the examples, `loadAnnotations` stands for your own call to your server.
 
@@ -202,6 +202,18 @@ To refuse a change, leave it out of the list you push back. Undo and redo do not
 ## Files Inkbar saved
 
 When a file holds annotations that Inkbar [saved into it](/docs/guides/saving/#opening-a-saved-file), Inkbar proposes them once after the document opens: your list with the saved annotations added, with the reason `'file'`. Apply that proposal as you apply any other. Until you pass a list back, the viewer does not show them, and each save still keeps them in the file. After that, a save writes the list you passed, so a list without them removes them from the saved file.
+
+## Annotations from other programs
+
+Annotations another program put in the file are not in your list until the user changes one. An edit is proposed as an entry under the annotation's id, `pdf:<page>:<object>`, and a deletion as that entry with `removed: true`. The marker is viewer state and never goes into an export. While your list holds the entry, the viewer shows it. Drop the entry and the file's own copy comes back, which is how undo works for these.
+
+- An entry applies only when its id names an annotation in the open file and its type, page and reply link are that annotation's, and only when the annotation's lock allows the change. Anything else is ignored: not shown, not saved, and left out of later proposals.
+- Inkbar holds these entries back, and shows the file's own copies, until it has read the file a moment after `ready`.
+- Push a new list, with new entry objects, for each change. An entry changed in place is not seen.
+- Ids like `pdf:0:12R` exist in countless files, so key the list you store by document. `initial` applies to every document a viewer opens: keep these entries out of it, and push them in `onReady` for their own document.
+- A save writes the edits into the file. When you open the saved bytes, drop these entries.
+
+[Saving](/docs/guides/saving/#annotations-from-other-programs) says which annotations stay locked and what an edit writes.
 
 ## Form fields
 

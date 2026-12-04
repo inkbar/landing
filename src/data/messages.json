@@ -1008,6 +1008,72 @@
     "english": "Delete highlight"
   },
   {
+    "group": "notes",
+    "key": "edit",
+    "kind": "text",
+    "english": "Edit"
+  },
+  {
+    "group": "notes",
+    "key": "editComment",
+    "kind": "text",
+    "english": "Edit comment"
+  },
+  {
+    "group": "notes",
+    "key": "save",
+    "kind": "text",
+    "english": "Save"
+  },
+  {
+    "group": "notes",
+    "key": "cancel",
+    "kind": "text",
+    "english": "Cancel"
+  },
+  {
+    "group": "fileAnnotationLocked",
+    "key": "unsupported",
+    "kind": "text",
+    "english": "Made in another program with features Inkbar cannot change."
+  },
+  {
+    "group": "fileAnnotationLocked",
+    "key": "unsupportedDeletable",
+    "kind": "text",
+    "english": "Made in another program with features Inkbar cannot change. You can delete it."
+  },
+  {
+    "group": "fileAnnotationLocked",
+    "key": "unsupportedComment",
+    "kind": "text",
+    "english": "Made in another program with features Inkbar cannot change. You can still reply to it or delete it."
+  },
+  {
+    "group": "fileAnnotationLocked",
+    "key": "unsupportedReply",
+    "kind": "text",
+    "english": "Made in another program with features Inkbar cannot change. You can still reply to it."
+  },
+  {
+    "group": "fileAnnotationLocked",
+    "key": "author",
+    "kind": "text",
+    "english": "Locked by its author."
+  },
+  {
+    "group": "fileAnnotationLocked",
+    "key": "authorText",
+    "kind": "text",
+    "english": "Locked by its author. You can still change its text."
+  },
+  {
+    "group": "fileAnnotationLocked",
+    "key": "host",
+    "kind": "text",
+    "english": "Annotations in this file cannot be changed here."
+  },
+  {
     "group": "signature",
     "key": "sign",
     "kind": "text",
