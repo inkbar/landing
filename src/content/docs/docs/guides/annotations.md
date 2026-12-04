@@ -60,15 +60,15 @@ doc.importAnnotations(await loadFromYourBackend(doc.key), { mode: 'replace' })
 
 `doc.key` stays the same between opens only when you open with a key: a URL string, `{ url, key }` or `{ data, key }`. A `File`, `Blob` or raw bytes get a new random key each time, so pass `{ data, key }` with your own document id.
 
-The export is a [Gloss](https://gloss-format.org) document, `{ format: 'gloss', version: 1, documentKey, annotations }`, and holds the annotations made in the session, not the ones embedded in the file. Gloss is an open JSON format for PDF annotations, and its [JSON Schema](https://gloss-format.org/schema/v1.json) lets your backend validate what it stores. The [Gloss format](/docs/reference/gloss/) reference covers what Inkbar adds to Gloss and what it leaves out.
+The export is a [Gloss](https://gloss-format.org) document, `{ format: 'gloss', version: 1, documentKey, annotations }`, and holds the annotations made in the session. Of the annotations already in the file, it holds only those the user edited, under their file ids, and leaves out the rest and the deletions. Gloss is an open JSON format for PDF annotations, and its [JSON Schema](https://gloss-format.org/schema/v1.json) lets your backend validate what it stores. The [Gloss format](/docs/reference/gloss/) reference covers what Inkbar adds to Gloss and what it leaves out.
 
-`importAnnotations` takes the object or a JSON string. `replace` drops the current session annotations first. `merge` overwrites by id and keeps the rest. Items with a type this version does not know come back in the result's `unknown` list, and the next export writes them out again.
+`importAnnotations` takes the object or a JSON string. `replace` drops the current session annotations first. `merge` overwrites by id and keeps the rest. Items with a type this version does not know come back in the result's `unknown` list, and the next export writes them out again. An item under a file id (`pdf:<page>:<object>`) applies as an edit of that annotation of the open file. The import skips it, and reports it in `errors`, when it names none of the file's annotations, when its type, page or reply link is not that annotation's, when it changes what the annotation's lock forbids, or when the export's `documentKey` is not the open document's key. A document opened from raw bytes gets a new key each time, so its export, imported into the same file opened with a key, skips those items: pass `{ data, key }`.
 
 In a framework app, `useDocument()` returns `exportAnnotations()` and `importAnnotations()` for the open document. In controlled mode your app already holds the list, so you can save that directly.
 
 ## Annotations from the PDF
 
-Annotations already in the file are drawn on the page canvas. Inkbar adds them to the list with `source: 'pdf'` and `locked: true`, so people can select and read them, but cannot move, resize or delete them. `hasAppearance` says whether the file carries its own appearance for one, and Inkbar draws the icon of a note without one. Exports leave out `source`, `locked` and `hasAppearance`. `doc.embedded`, or `useEmbedded()`, counts them by subtype, including subtypes Inkbar does not model.
+Annotations already in the file are drawn on the page canvas. Inkbar adds them to the list with `source: 'pdf'` and ids of the form `pdf:<page>:<object>`. People can move, resize, restyle and delete them like their own, unless one stays locked: [Saving](/docs/guides/saving/#annotations-from-other-programs) lists when, and what an edit writes into the file. Read `source`, not `locked`, to tell them from the session's. `hasAppearance` says whether the file carries its own appearance for one, and Inkbar draws the icon of a note without one. Exports leave out `source`, `locked`, `lockReason`, `deletable`, `textLocked` and `hasAppearance`. `doc.embedded`, or `useEmbedded()`, counts them by subtype, including subtypes Inkbar does not model.
 
 Annotations that Inkbar itself saved into the file are the exception. They come back as session annotations with their original ids, ready to edit, and `doc.embedded` stops counting them. [Saving](/docs/guides/saving/#opening-a-saved-file) covers when they arrive and which ones stay locked.
 
@@ -81,7 +81,7 @@ Annotations that Inkbar itself saved into the file are the exception. They come 
 - `{ kind: 'remove', annotation, removed }`. Removing a note also removes its replies, so `removed` lists everything that went: `annotation` first, then the replies. A host that syncs by change should delete every id in `removed`.
 - `{ kind: 'replace', reason }` for an import, a history step or a controlled sync. Read the whole list.
 
-`add` throws if `input.id` is already in the list. Locked annotations refuse changes to their geometry, `page` and `contents`.
+`add` throws if `input.id` is already in the list, and for an id that starts `pdf:`. A locked annotation refuses changes to its geometry, `page` and `contents`. One from the file never changes its `page` or `inReplyTo`, and refuses a change to its text while `textLocked` is true.
 
 ## Undo and redo
 
@@ -130,7 +130,7 @@ const detach = attachViewportKeys(container, {
 
 On a focused annotation, `Enter` or `Space` selects it and calls `onActivate`. In the framework packages, a note or text markup opens its thread.
 
-Locked annotations, such as those embedded in the file, ignore move, resize and delete. Without a text selection, `Enter` in the `highlight` and `redact-area` tools does nothing.
+Locked annotations ignore move and resize, and delete unless they may still be deleted. Without a text selection, `Enter` in the `highlight` and `redact-area` tools does nothing.
 
 `redact-area` draws an area mark when you drag. To redact text instead, select the text with the `select-text` tool, switch to `redact-area`, then click inside the selection or press `Enter`. The tool keeps the press from starting a new text selection, so it cannot select text itself.
 
