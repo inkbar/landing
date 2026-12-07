@@ -87,7 +87,9 @@ Each control is a separate component, so put them in any order or leave some out
 
 ## Thread popover
 
-`InkThreadPopover` opens the thread of the activated note or text markup. A new note or highlight has no text yet, so the form first writes its own text (labelled "Comment"); after that it adds replies.
+`InkThreadPopover` opens the thread of the activated note or text markup. A new note or highlight has no text yet, so the form first writes its own text (labelled "Comment"); after that it adds replies. A note or highlight another program made keeps its own text, so what people type in its thread is a reply. When one is locked, the form says why in one sentence (`p.ink-thread-locked`), and a thread you render yourself receives that sentence as `lockSentence`. Each comment whose text can be changed has an Edit button after its author and date, the file's comments and replies included: it swaps the text for a box with Save and Cancel, and saving changes that comment's text and adds no reply.
+
+Pass `fileAnnotations="locked"` to `InkRoot` to keep the annotations other programs put in the file as they are. By default people can edit and delete them ([Saving](/docs/guides/saving/#annotations-from-other-programs)).
 
 A root note with no text and no replies is removed when its popover closes, or when activation moves to another annotation, so abandoned notes do not stay on the page. Locked notes are never removed. If you add notes yourself (`add({ type: 'text', ... })`), give them `contents`, or they will be removed the first time someone opens and closes them.
 

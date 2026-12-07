@@ -16,7 +16,7 @@ order: 4
 users:
   - Highlight text by selecting it with the Highlight tool on, or select it and press Enter.
   - Pin a note to the page, or comment on a highlight, and reply in a thread beside it. Each comment shows its author and when it was written.
-  - Read the comments a PDF already holds from other programs. They show locked, so nobody moves or deletes them by mistake.
+  - Read and answer the comments a PDF already holds from other programs, and tidy them up, such as deleting a stray highlight or fixing a note. Inkbar leaves the ones nobody touches as they were.
 app:
   - Annotations as plain typed objects, each with its author, its text and the comment it replies to.
   - A change event for every add, edit and delete, so your app can send each one to its backend and keep other people's copies up to date.
