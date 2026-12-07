@@ -571,6 +571,22 @@ Every message in the English set, by group. The table leaves out `lang`, which n
 | `notes.reply` | Reply |
 | `notes.delete` | Delete |
 | `notes.deleteHighlight` | Delete highlight |
+| `notes.edit` | Edit |
+| `notes.editComment` | Edit comment |
+| `notes.save` | Save |
+| `notes.cancel` | Cancel |
+
+### `fileAnnotationLocked`
+
+| Key | English |
+| --- | ------- |
+| `fileAnnotationLocked.unsupported` | Made in another program with features Inkbar cannot change. |
+| `fileAnnotationLocked.unsupportedDeletable` | Made in another program with features Inkbar cannot change. You can delete it. |
+| `fileAnnotationLocked.unsupportedComment` | Made in another program with features Inkbar cannot change. You can still reply to it or delete it. |
+| `fileAnnotationLocked.unsupportedReply` | Made in another program with features Inkbar cannot change. You can still reply to it. |
+| `fileAnnotationLocked.author` | Locked by its author. |
+| `fileAnnotationLocked.authorText` | Locked by its author. You can still change its text. |
+| `fileAnnotationLocked.host` | Annotations in this file cannot be changed here. |
 
 ### `signature`
 
