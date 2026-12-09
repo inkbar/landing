@@ -5,9 +5,26 @@
     "format": "webp"
   },
   "selection": {
-    "picked": 121,
+    "picked": 362,
     "byHand": 1,
-    "removed": 48
+    "removed": 228,
+    "passes": [
+      {
+        "picked": 121,
+        "leftOut": 69,
+        "readBeforeDrawing": false
+      },
+      {
+        "picked": 120,
+        "leftOut": 79,
+        "readBeforeDrawing": true
+      },
+      {
+        "picked": 121,
+        "leftOut": 80,
+        "readBeforeDrawing": true
+      }
+    ]
   },
   "differs": [
     {
@@ -39,16 +56,6 @@
       "source": "PDFium's test corpus (BSD 3-Clause licence)",
       "group": "comparable",
       "diffWith": "poppler"
-    },
-    {
-      "set": "fixtures",
-      "file": "corpus-bug-1746",
-      "page": 1,
-      "title": "Type 3 glyphs at half opacity",
-      "cause": "Two glyphs drawn from images at half opacity: PDF.js, Poppler, Ghostscript and Quartz draw them at half strength, and Inkbar draws them paler, at about a quarter.",
-      "source": "PDFium's test corpus (BSD 3-Clause licence)",
-      "group": "comparable",
-      "diffWith": "pdfjs"
     },
     {
       "set": "fixtures",
@@ -172,63 +179,73 @@
     },
     {
       "set": "outside",
-      "file": "000340",
+      "file": "000162",
       "page": 1,
-      "title": "Event poster in CMYK colours",
-      "cause": "The blue headings are CMYK colours: Inkbar, Poppler and Ghostscript convert them to the same blue, PDF.js to a deeper, more saturated blue, and Quartz to a darker, duller one.",
-      "source": "http://www.usdoj.gov/dea/dea_museum0508.pdf",
+      "title": "Worksheet with a blue gradient header",
+      "cause": "The blue header bar and the waves along the foot are colour gradients, and each renderer draws their blues a little differently; Poppler and Ghostscript are the only two that agree.",
+      "source": "http://oceanservice.noaa.gov/education/kits/estuaries/lessons/estuary_subrev.pdf",
+      "group": "comparable",
+      "diffWith": "poppler"
+    },
+    {
+      "set": "outside",
+      "file": "000355",
+      "page": 1,
+      "title": "Leaflet printed over a full-page photograph",
+      "cause": "The photograph fills the page: Inkbar and Poppler draw its right-hand edge in the same pale colour as the rest of the margin, and PDF.js, Ghostscript and Quartz draw a thin dark line down that edge.",
+      "source": "http://www.ssa.gov/medicareoutreach2/Pursepill-RU.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
     },
     {
       "set": "outside",
-      "file": "000588",
+      "file": "001039",
       "page": 1,
-      "title": "Magazine page with a green panel",
-      "cause": "Where the green panel meets a grey rule, PDF.js, Ghostscript and Quartz leave a pale green seam, Poppler a white one and Inkbar none; PDF.js agrees with Ghostscript and with Quartz, and no renderer agrees with Inkbar.",
-      "source": "http://www.ers.usda.gov/Amberwaves/April03/pdf/InvasiveSpecies.pdf",
+      "title": "Fact sheet with a purple side panel",
+      "cause": "Inkbar and Ghostscript draw the purple of the side panel and the header the same, and PDF.js, Poppler and Quartz each draw a slightly different purple.",
+      "source": "http://www.pueblo.gsa.gov/cic_text/health/genericdrugs/generics.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
     },
     {
       "set": "outside",
-      "file": "000748",
-      "page": 1,
-      "title": "Diagram with letters built from thin strips",
-      "cause": "The letters in the coloured columns are built from thousands of thin strips: Inkbar and Poppler draw them solid black, PDF.js and Quartz each draw them faint in a different way, and Ghostscript draws them banded.",
-      "source": "http://robotics.nasa.gov/events/lego/rules.pdf",
-      "group": "comparable",
-      "diffWith": "pdfjs"
-    },
-    {
-      "set": "outside",
-      "file": "000748",
+      "file": "001039",
       "page": 2,
-      "title": "Second diagram with letters built from thin strips",
-      "cause": "The letters in the coloured columns are built from thousands of thin strips: Inkbar and Poppler draw them solid black, PDF.js and Quartz each draw them faint in a different way, and Ghostscript draws them banded.",
-      "source": "http://robotics.nasa.gov/events/lego/rules.pdf",
+      "title": "Fact sheet with a purple side panel, page 2",
+      "cause": "Inkbar and Ghostscript draw the purple of the header the same, and PDF.js, Poppler and Quartz each draw a slightly different purple.",
+      "source": "http://www.pueblo.gsa.gov/cic_text/health/genericdrugs/generics.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
     },
     {
       "set": "outside",
-      "file": "001256",
+      "file": "001957",
       "page": 1,
-      "title": "Meeting transcript with a CMYK seal",
-      "cause": "The seal is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a slightly bluer black, and Quartz to a darker black.",
-      "source": "http://www.mcc.gov/documents/transcript-071408-burkinafasooutreach.pdf",
+      "title": "Notice with a small seal",
+      "cause": "Inkbar, Poppler and Ghostscript draw the small seal in the top corner dark, and PDF.js and Quartz draw it a paler grey.",
+      "source": "http://www.ojp.usdoj.gov/bjs/pub/pdf/fuo.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
     },
     {
       "set": "outside",
-      "file": "001928",
+      "file": "001989",
       "page": 1,
-      "title": "Press release with a large headline",
-      "cause": "Inkbar, PDF.js and Poppler place the edges of the large headline letters alike; Quartz places one letter's edge a pixel over and Ghostscript fills in the notch at the foot of the W, and Poppler agrees with each of them as well.",
-      "source": "http://hraunfoss.fcc.gov/edocs_public/attachmatch/DOC-267605A1.pdf",
+      "title": "Leaflet with a green panel",
+      "cause": "Inkbar, PDF.js and Ghostscript draw the page alike, Poppler draws the green panel a yellower green, and Quartz draws it a little darker.",
+      "source": "http://www.state.gov/documents/organization/105827.pdf",
       "group": "comparable",
-      "diffWith": "ghostscript"
+      "diffWith": "poppler"
+    },
+    {
+      "set": "outside",
+      "file": "001989",
+      "page": 2,
+      "title": "Leaflet with green icons",
+      "cause": "Inkbar, PDF.js and Ghostscript draw the small green icons alike, Poppler draws them a yellower green, and Quartz a little darker.",
+      "source": "http://www.state.gov/documents/organization/105827.pdf",
+      "group": "comparable",
+      "diffWith": "poppler"
     },
     {
       "set": "outside",
@@ -237,6 +254,26 @@
       "title": "Question and answer sheet with a yellow column",
       "cause": "The yellow column is a CMYK colour: Inkbar, Poppler and Ghostscript convert it to the same strong yellow, and PDF.js and Quartz to paler ones.",
       "source": "http://www.cdc.gov/vaccines/events/niiw/2008/downloads/f_provider-qa-color-sp.pdf",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "outside",
+      "file": "002857",
+      "page": 1,
+      "title": "Booklet cover with an illustration",
+      "cause": "Inkbar and Ghostscript draw the illustration and the yellow-to-purple background in the same colours, and PDF.js, Poppler and Quartz each in slightly different ones.",
+      "source": "http://www.fda.gov/opacom/lowlit/sdiabetes_brochure.pdf",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "outside",
+      "file": "002857",
+      "page": 2,
+      "title": "Booklet page with an illustration",
+      "cause": "Inkbar and Ghostscript draw the illustration's blue shirt the same light blue, and PDF.js, Poppler and Quartz each a slightly different blue.",
+      "source": "http://www.fda.gov/opacom/lowlit/sdiabetes_brochure.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
     },
@@ -272,11 +309,11 @@
     },
     {
       "set": "outside",
-      "file": "003959",
-      "page": 1,
-      "title": "Large parcel map",
-      "cause": "Inkbar, Poppler and Quartz draw the green grid lines with soft edges and agree, and PDF.js and Ghostscript draw them with hard edges, each at its own width.",
-      "source": "http://www.tva.gov/power/projects/rutherford/parcelmaps/5.pdf",
+      "file": "002867",
+      "page": 2,
+      "title": "Fact sheet with a dotted column rule",
+      "cause": "The dotted rule between the columns is a row of round dots, drawn as dashes of no length along a straight line given as a curve: Inkbar spaces the dots a little wider, so further down the page they fall out of step with the other four's, which agree with each other.",
+      "source": "http://ndep.nih.gov/diabetes/pubs/KidsTips_What_Spanish.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
     }
@@ -434,53 +471,63 @@
     },
     {
       "set": "outside",
-      "file": "000340",
+      "file": "000162",
       "page": 1,
-      "title": "Event poster in CMYK colours",
-      "cause": "The blue headings are CMYK colours: Inkbar, Poppler and Ghostscript convert them to the same blue, PDF.js to a deeper, more saturated blue, and Quartz to a darker, duller one.",
-      "source": "http://www.usdoj.gov/dea/dea_museum0508.pdf",
+      "title": "Worksheet with a blue gradient header",
+      "cause": "The blue header bar and the waves along the foot are colour gradients, and each renderer draws their blues a little differently; Poppler and Ghostscript are the only two that agree.",
+      "source": "http://oceanservice.noaa.gov/education/kits/estuaries/lessons/estuary_subrev.pdf",
+      "group": "comparable",
+      "diffWith": "poppler"
+    },
+    {
+      "set": "outside",
+      "file": "000355",
+      "page": 1,
+      "title": "Leaflet printed over a full-page photograph",
+      "cause": "The photograph fills the page: Inkbar and Poppler draw its right-hand edge in the same pale colour as the rest of the margin, and PDF.js, Ghostscript and Quartz draw a thin dark line down that edge.",
+      "source": "http://www.ssa.gov/medicareoutreach2/Pursepill-RU.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
     },
     {
       "set": "outside",
-      "file": "000588",
+      "file": "001039",
       "page": 1,
-      "title": "Magazine page with a green panel",
-      "cause": "Where the green panel meets a grey rule, PDF.js, Ghostscript and Quartz leave a pale green seam, Poppler a white one and Inkbar none; PDF.js agrees with Ghostscript and with Quartz, and no renderer agrees with Inkbar.",
-      "source": "http://www.ers.usda.gov/Amberwaves/April03/pdf/InvasiveSpecies.pdf",
+      "title": "Fact sheet with a purple side panel",
+      "cause": "Inkbar and Ghostscript draw the purple of the side panel and the header the same, and PDF.js, Poppler and Quartz each draw a slightly different purple.",
+      "source": "http://www.pueblo.gsa.gov/cic_text/health/genericdrugs/generics.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
     },
     {
       "set": "outside",
-      "file": "000748",
-      "page": 1,
-      "title": "Diagram with letters built from thin strips",
-      "cause": "The letters in the coloured columns are built from thousands of thin strips: Inkbar and Poppler draw them solid black, PDF.js and Quartz each draw them faint in a different way, and Ghostscript draws them banded.",
-      "source": "http://robotics.nasa.gov/events/lego/rules.pdf",
-      "group": "comparable",
-      "diffWith": "pdfjs"
-    },
-    {
-      "set": "outside",
-      "file": "000748",
+      "file": "001039",
       "page": 2,
-      "title": "Second diagram with letters built from thin strips",
-      "cause": "The letters in the coloured columns are built from thousands of thin strips: Inkbar and Poppler draw them solid black, PDF.js and Quartz each draw them faint in a different way, and Ghostscript draws them banded.",
-      "source": "http://robotics.nasa.gov/events/lego/rules.pdf",
+      "title": "Fact sheet with a purple side panel, page 2",
+      "cause": "Inkbar and Ghostscript draw the purple of the header the same, and PDF.js, Poppler and Quartz each draw a slightly different purple.",
+      "source": "http://www.pueblo.gsa.gov/cic_text/health/genericdrugs/generics.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
     },
     {
       "set": "outside",
-      "file": "001256",
+      "file": "001957",
       "page": 1,
-      "title": "Meeting transcript with a CMYK seal",
-      "cause": "The seal is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a slightly bluer black, and Quartz to a darker black.",
-      "source": "http://www.mcc.gov/documents/transcript-071408-burkinafasooutreach.pdf",
+      "title": "Notice with a small seal",
+      "cause": "Inkbar, Poppler and Ghostscript draw the small seal in the top corner dark, and PDF.js and Quartz draw it a paler grey.",
+      "source": "http://www.ojp.usdoj.gov/bjs/pub/pdf/fuo.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
+    },
+    {
+      "set": "outside",
+      "file": "001989",
+      "page": 2,
+      "title": "Leaflet with green icons",
+      "cause": "Inkbar, PDF.js and Ghostscript draw the small green icons alike, Poppler draws them a yellower green, and Quartz a little darker.",
+      "source": "http://www.state.gov/documents/organization/105827.pdf",
+      "group": "comparable",
+      "diffWith": "poppler"
     },
     {
       "set": "outside",
@@ -489,6 +536,26 @@
       "title": "Question and answer sheet with a yellow column",
       "cause": "The yellow column is a CMYK colour: Inkbar, Poppler and Ghostscript convert it to the same strong yellow, and PDF.js and Quartz to paler ones.",
       "source": "http://www.cdc.gov/vaccines/events/niiw/2008/downloads/f_provider-qa-color-sp.pdf",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "outside",
+      "file": "002857",
+      "page": 1,
+      "title": "Booklet cover with an illustration",
+      "cause": "Inkbar and Ghostscript draw the illustration and the yellow-to-purple background in the same colours, and PDF.js, Poppler and Quartz each in slightly different ones.",
+      "source": "http://www.fda.gov/opacom/lowlit/sdiabetes_brochure.pdf",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "outside",
+      "file": "002857",
+      "page": 2,
+      "title": "Booklet page with an illustration",
+      "cause": "Inkbar and Ghostscript draw the illustration's blue shirt the same light blue, and PDF.js, Poppler and Quartz each a slightly different blue.",
+      "source": "http://www.fda.gov/opacom/lowlit/sdiabetes_brochure.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
     },
@@ -519,16 +586,6 @@
       "title": "Fact sheet with a black header bar, page 3",
       "cause": "The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a slightly bluer black, and Quartz to a darker black.",
       "source": "http://www.nida.nih.gov/PDF/InfoFacts/Driving-Sp.pdf",
-      "group": "comparable",
-      "diffWith": "pdfjs"
-    },
-    {
-      "set": "outside",
-      "file": "003959",
-      "page": 1,
-      "title": "Large parcel map",
-      "cause": "Inkbar, Poppler and Quartz draw the green grid lines with soft edges and agree, and PDF.js and Ghostscript draw them with hard edges, each at its own width.",
-      "source": "http://www.tva.gov/power/projects/rutherford/parcelmaps/5.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
     }
@@ -599,12 +656,12 @@
     },
     {
       "set": "outside",
-      "file": "003010",
-      "page": 2,
-      "title": "Scanned typewritten memo",
-      "cause": "A scanned page with no text layer, a typewritten memo with a handwritten page number; all five renderers agree.",
-      "source": "http://epa.gov/pesticides/foia/reviews/081901/081901-243.pdf",
-      "group": "comparable"
+      "file": "002188",
+      "page": 1,
+      "title": "Scanned technical report cover",
+      "cause": "A scanned cover page from 1950, a typed title page with stamps and a library label; Inkbar agrees with each of the other four, and Poppler and Quartz differ a little from each other.",
+      "source": "http://ntrs.nasa.gov/archive/nasa/casi.ntrs.nasa.gov/19930082840_1993082840.pdf",
+      "group": "other-fonts"
     },
     {
       "set": "outside",

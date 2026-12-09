@@ -1,8 +1,8 @@
 {
   "date": "2026-12-09",
-  "inkbar": "0.20.0 (PDFium v8165.14)",
+  "inkbar": "0.21.0 (PDFium v8165.15)",
   "versions": {
-    "inkbar": "0.20.0 (PDFium v8165.14)",
+    "inkbar": "0.21.0 (PDFium v8165.15)",
     "pdfjs": "6.4.299",
     "poppler": "26.08.0",
     "ghostscript": "10.07.1",
@@ -35,33 +35,33 @@
       "split": 15,
       "byRenderer": {
         "inkbar": {
-          "agreesWithMost": 29,
-          "standsAlone": 1,
+          "agreesWithMost": 30,
+          "standsAlone": 0,
           "agreesWithInkbar": 45,
           "notDrawn": 0
         },
         "pdfjs": {
           "agreesWithMost": 28,
           "standsAlone": 2,
-          "agreesWithInkbar": 32,
+          "agreesWithInkbar": 33,
           "notDrawn": 0
         },
         "poppler": {
           "agreesWithMost": 28,
           "standsAlone": 1,
-          "agreesWithInkbar": 34,
+          "agreesWithInkbar": 35,
           "notDrawn": 0
         },
         "ghostscript": {
           "agreesWithMost": 27,
           "standsAlone": 3,
-          "agreesWithInkbar": 32,
+          "agreesWithInkbar": 33,
           "notDrawn": 0
         },
         "quartz": {
           "agreesWithMost": 28,
           "standsAlone": 2,
-          "agreesWithInkbar": 27,
+          "agreesWithInkbar": 28,
           "notDrawn": 0
         }
       },
@@ -73,45 +73,45 @@
       }
     },
     "outside": {
-      "pages": 49,
+      "pages": 85,
       "blank": 0,
-      "split": 10,
+      "split": 12,
       "byRenderer": {
         "inkbar": {
-          "agreesWithMost": 38,
-          "standsAlone": 0,
-          "agreesWithInkbar": 49,
+          "agreesWithMost": 71,
+          "standsAlone": 1,
+          "agreesWithInkbar": 85,
           "notDrawn": 0
         },
         "pdfjs": {
-          "agreesWithMost": 37,
+          "agreesWithMost": 71,
           "standsAlone": 0,
-          "agreesWithInkbar": 39,
+          "agreesWithInkbar": 73,
           "notDrawn": 0
         },
         "poppler": {
-          "agreesWithMost": 38,
+          "agreesWithMost": 71,
           "standsAlone": 0,
-          "agreesWithInkbar": 48,
+          "agreesWithInkbar": 76,
           "notDrawn": 0
         },
         "ghostscript": {
-          "agreesWithMost": 38,
+          "agreesWithMost": 73,
           "standsAlone": 0,
-          "agreesWithInkbar": 44,
+          "agreesWithInkbar": 82,
           "notDrawn": 0
         },
         "quartz": {
-          "agreesWithMost": 37,
+          "agreesWithMost": 71,
           "standsAlone": 0,
-          "agreesWithInkbar": 39,
+          "agreesWithInkbar": 71,
           "notDrawn": 0
         }
       },
       "groups": {
-        "comparable": 49,
-        "standard-fonts": 104,
-        "other-fonts": 38,
+        "comparable": 85,
+        "standard-fonts": 203,
+        "other-fonts": 68,
         "no-appearance": 0
       }
     }
@@ -805,10 +805,10 @@
       "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
       "blank": false,
       "agree": {
-        "inkbar|pdfjs": false,
-        "inkbar|poppler": false,
-        "inkbar|ghostscript": false,
-        "inkbar|quartz": false,
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
         "pdfjs|poppler": true,
         "pdfjs|ghostscript": true,
         "pdfjs|quartz": true,
@@ -5259,6 +5259,126 @@
     },
     {
       "set": "outside",
+      "file": "000022",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "000022",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "000022",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "000162",
+      "page": 1,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": false,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": true,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "000162",
+      "page": 2,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": false,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "000162",
+      "page": 3,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": false,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
       "file": "000176",
       "page": 1,
       "group": "standard-fonts",
@@ -5319,13 +5439,53 @@
     },
     {
       "set": "outside",
-      "file": "000340",
+      "file": "000196",
       "page": 1,
-      "group": "comparable",
+      "group": "standard-fonts",
       "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
       "blank": false,
       "agree": {
-        "inkbar|pdfjs": false,
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "000196",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "000251",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
         "inkbar|poppler": true,
         "inkbar|ghostscript": true,
         "inkbar|quartz": false,
@@ -5335,6 +5495,46 @@
         "poppler|ghostscript": true,
         "poppler|quartz": false,
         "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "000251",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "000355",
+      "page": 1,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": false,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": false,
+        "poppler|quartz": false,
+        "ghostscript|quartz": true
       }
     },
     {
@@ -5399,6 +5599,146 @@
     },
     {
       "set": "outside",
+      "file": "000366",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "000366",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "000366",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "000373",
+      "page": 1,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": false,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": true,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "000373",
+      "page": 2,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "000373",
+      "page": 3,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "000380",
+      "page": 1,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
       "file": "000444",
       "page": 1,
       "group": "other-fonts",
@@ -5519,39 +5859,139 @@
     },
     {
       "set": "outside",
-      "file": "000588",
+      "file": "000584",
       "page": 1,
       "group": "comparable",
       "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
       "blank": false,
       "agree": {
-        "inkbar|pdfjs": false,
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "000584",
+      "page": 2,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "000584",
+      "page": 3,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "000628",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "000628",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "000628",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "000630",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
         "inkbar|poppler": false,
         "inkbar|ghostscript": false,
         "inkbar|quartz": false,
         "pdfjs|poppler": false,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": false,
-        "poppler|quartz": false,
-        "ghostscript|quartz": false
-      }
-    },
-    {
-      "set": "outside",
-      "file": "000628",
-      "page": 1,
-      "group": "standard-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
         "poppler|ghostscript": true,
         "poppler|quartz": true,
         "ghostscript|quartz": true
@@ -5559,7 +5999,7 @@
     },
     {
       "set": "outside",
-      "file": "000628",
+      "file": "000630",
       "page": 2,
       "group": "standard-fonts",
       "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
@@ -5579,69 +6019,9 @@
     },
     {
       "set": "outside",
-      "file": "000628",
+      "file": "000630",
       "page": 3,
       "group": "standard-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "000748",
-      "page": 1,
-      "group": "comparable",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": false,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": false,
-        "inkbar|quartz": false,
-        "pdfjs|poppler": false,
-        "pdfjs|ghostscript": false,
-        "pdfjs|quartz": false,
-        "poppler|ghostscript": false,
-        "poppler|quartz": false,
-        "ghostscript|quartz": false
-      }
-    },
-    {
-      "set": "outside",
-      "file": "000748",
-      "page": 2,
-      "group": "comparable",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": false,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": false,
-        "inkbar|quartz": false,
-        "pdfjs|poppler": false,
-        "pdfjs|ghostscript": false,
-        "pdfjs|quartz": false,
-        "poppler|ghostscript": false,
-        "poppler|quartz": false,
-        "ghostscript|quartz": false
-      }
-    },
-    {
-      "set": "outside",
-      "file": "000748",
-      "page": 3,
-      "group": "comparable",
       "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
       "blank": false,
       "agree": {
@@ -5719,6 +6099,26 @@
     },
     {
       "set": "outside",
+      "file": "000825",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
       "file": "000945",
       "page": 1,
       "group": "standard-fonts",
@@ -5839,6 +6239,66 @@
     },
     {
       "set": "outside",
+      "file": "001034",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": false,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001034",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": true,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001034",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
       "file": "001036",
       "page": 1,
       "group": "other-fonts",
@@ -5899,6 +6359,106 @@
     },
     {
       "set": "outside",
+      "file": "001039",
+      "page": 1,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001039",
+      "page": 2,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001042",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": false,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001042",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": true,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001042",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
       "file": "001046",
       "page": 1,
       "group": "standard-fonts",
@@ -5952,6 +6512,66 @@
         "pdfjs|poppler": true,
         "pdfjs|ghostscript": true,
         "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001057",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001057",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001057",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": false,
         "poppler|ghostscript": true,
         "poppler|quartz": true,
         "ghostscript|quartz": true
@@ -6039,7 +6659,7 @@
     },
     {
       "set": "outside",
-      "file": "001081",
+      "file": "001073",
       "page": 1,
       "group": "standard-fonts",
       "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
@@ -6059,7 +6679,7 @@
     },
     {
       "set": "outside",
-      "file": "001081",
+      "file": "001073",
       "page": 2,
       "group": "standard-fonts",
       "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
@@ -6067,6 +6687,686 @@
       "agree": {
         "inkbar|pdfjs": true,
         "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001073",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001117",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001117",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001117",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001135",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001135",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001135",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001306",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": false,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001306",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001306",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": false,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001355",
+      "page": 1,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001355",
+      "page": 2,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001355",
+      "page": 3,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001363",
+      "page": 1,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001363",
+      "page": 2,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001367",
+      "page": 1,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001367",
+      "page": 2,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001367",
+      "page": 3,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001369",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001369",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001369",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001372",
+      "page": 1,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001372",
+      "page": 2,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001372",
+      "page": 3,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001381",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001381",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001381",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001383",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001383",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001383",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001484",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": false,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001484",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": false,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001484",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": false,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001495",
+      "page": 1,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": false,
         "inkbar|ghostscript": true,
         "inkbar|quartz": true,
         "pdfjs|poppler": false,
@@ -6079,9 +7379,9 @@
     },
     {
       "set": "outside",
-      "file": "001081",
-      "page": 3,
-      "group": "standard-fonts",
+      "file": "001495",
+      "page": 2,
+      "group": "other-fonts",
       "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
       "blank": false,
       "agree": {
@@ -6099,9 +7399,9 @@
     },
     {
       "set": "outside",
-      "file": "001135",
-      "page": 1,
-      "group": "standard-fonts",
+      "file": "001495",
+      "page": 3,
+      "group": "other-fonts",
       "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
       "blank": false,
       "agree": {
@@ -6111,7 +7411,7 @@
         "inkbar|quartz": true,
         "pdfjs|poppler": true,
         "pdfjs|ghostscript": true,
-        "pdfjs|quartz": false,
+        "pdfjs|quartz": true,
         "poppler|ghostscript": true,
         "poppler|quartz": true,
         "ghostscript|quartz": true
@@ -6119,49 +7419,29 @@
     },
     {
       "set": "outside",
-      "file": "001135",
+      "file": "001503",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001503",
       "page": 2,
       "group": "standard-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": false,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "001135",
-      "page": 3,
-      "group": "standard-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": false,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "001256",
-      "page": 1,
-      "group": "comparable",
       "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
       "blank": false,
       "agree": {
@@ -6173,313 +7453,33 @@
         "pdfjs|ghostscript": false,
         "pdfjs|quartz": false,
         "poppler|ghostscript": true,
-        "poppler|quartz": false,
+        "poppler|quartz": true,
         "ghostscript|quartz": false
       }
     },
     {
       "set": "outside",
-      "file": "001256",
-      "page": 2,
-      "group": "comparable",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "001256",
+      "file": "001503",
       "page": 3,
-      "group": "comparable",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "001280",
-      "page": 1,
       "group": "standard-fonts",
       "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
       "blank": false,
       "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": false,
         "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "001280",
-      "page": 2,
-      "group": "standard-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "001363",
-      "page": 1,
-      "group": "comparable",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "001363",
-      "page": 2,
-      "group": "comparable",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "001372",
-      "page": 1,
-      "group": "comparable",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "001372",
-      "page": 2,
-      "group": "comparable",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "001372",
-      "page": 3,
-      "group": "comparable",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "001499",
-      "page": 1,
-      "group": "other-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": false,
         "pdfjs|poppler": false,
         "pdfjs|ghostscript": true,
-        "pdfjs|quartz": false,
-        "poppler|ghostscript": true,
-        "poppler|quartz": false,
-        "ghostscript|quartz": false
-      }
-    },
-    {
-      "set": "outside",
-      "file": "001499",
-      "page": 2,
-      "group": "other-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": false,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": false,
-        "poppler|ghostscript": true,
-        "poppler|quartz": false,
-        "ghostscript|quartz": false
-      }
-    },
-    {
-      "set": "outside",
-      "file": "001499",
-      "page": 3,
-      "group": "other-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": false,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": false,
-        "poppler|ghostscript": true,
-        "poppler|quartz": false,
-        "ghostscript|quartz": false
-      }
-    },
-    {
-      "set": "outside",
-      "file": "001565",
-      "page": 1,
-      "group": "standard-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": false,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": false,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": false,
-        "poppler|ghostscript": false,
-        "poppler|quartz": false,
-        "ghostscript|quartz": false
-      }
-    },
-    {
-      "set": "outside",
-      "file": "001565",
-      "page": 2,
-      "group": "standard-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
         "pdfjs|quartz": true,
         "poppler|ghostscript": true,
-        "poppler|quartz": true,
+        "poppler|quartz": false,
         "ghostscript|quartz": true
       }
     },
     {
       "set": "outside",
-      "file": "001565",
-      "page": 3,
-      "group": "standard-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "001678",
+      "file": "001505",
       "page": 1,
       "group": "standard-fonts",
       "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
@@ -6499,6 +7499,126 @@
     },
     {
       "set": "outside",
+      "file": "001505",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001505",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001661",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001661",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001661",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001678",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
       "file": "001678",
       "page": 2,
       "group": "standard-fonts",
@@ -6520,6 +7640,66 @@
     {
       "set": "outside",
       "file": "001678",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001682",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001682",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001682",
       "page": 3,
       "group": "standard-fonts",
       "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
@@ -6579,127 +7759,7 @@
     },
     {
       "set": "outside",
-      "file": "001693",
-      "page": 1,
-      "group": "standard-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": false,
-        "poppler|quartz": true,
-        "ghostscript|quartz": false
-      }
-    },
-    {
-      "set": "outside",
-      "file": "001693",
-      "page": 2,
-      "group": "standard-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": false,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "001693",
-      "page": 3,
-      "group": "standard-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": false,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "001766",
-      "page": 1,
-      "group": "standard-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": false,
-        "inkbar|poppler": false,
-        "inkbar|ghostscript": false,
-        "inkbar|quartz": false,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": false,
-        "pdfjs|quartz": false,
-        "poppler|ghostscript": false,
-        "poppler|quartz": false,
-        "ghostscript|quartz": false
-      }
-    },
-    {
-      "set": "outside",
-      "file": "001766",
-      "page": 2,
-      "group": "standard-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": false,
-        "inkbar|poppler": false,
-        "inkbar|ghostscript": false,
-        "inkbar|quartz": false,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": false,
-        "pdfjs|quartz": false,
-        "poppler|ghostscript": false,
-        "poppler|quartz": false,
-        "ghostscript|quartz": false
-      }
-    },
-    {
-      "set": "outside",
-      "file": "001766",
-      "page": 3,
-      "group": "standard-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": false,
-        "inkbar|poppler": false,
-        "inkbar|ghostscript": false,
-        "inkbar|quartz": false,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": false,
-        "pdfjs|quartz": false,
-        "poppler|ghostscript": false,
-        "poppler|quartz": false,
-        "ghostscript|quartz": false
-      }
-    },
-    {
-      "set": "outside",
-      "file": "001928",
+      "file": "001686",
       "page": 1,
       "group": "comparable",
       "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
@@ -6707,19 +7767,19 @@
       "agree": {
         "inkbar|pdfjs": true,
         "inkbar|poppler": true,
-        "inkbar|ghostscript": false,
-        "inkbar|quartz": false,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
         "pdfjs|poppler": true,
-        "pdfjs|ghostscript": false,
-        "pdfjs|quartz": false,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
         "poppler|ghostscript": true,
         "poppler|quartz": true,
-        "ghostscript|quartz": false
+        "ghostscript|quartz": true
       }
     },
     {
       "set": "outside",
-      "file": "001928",
+      "file": "001686",
       "page": 2,
       "group": "comparable",
       "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
@@ -6739,6 +7799,486 @@
     },
     {
       "set": "outside",
+      "file": "001686",
+      "page": 3,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001689",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001693",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": false,
+        "poppler|quartz": true,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001693",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": false,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001693",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": false,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001696",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001696",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001696",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001737",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001737",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001737",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001766",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": false,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001766",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": false,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001766",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": false,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001770",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": false,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001800",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": false,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001800",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001800",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001926",
+      "page": 1,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001926",
+      "page": 2,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001926",
+      "page": 3,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001932",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": false,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001932",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": false,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001932",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": false,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
       "file": "001934",
       "page": 1,
       "group": "standard-fonts",
@@ -6795,6 +8335,126 @@
         "poppler|ghostscript": true,
         "poppler|quartz": true,
         "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001940",
+      "page": 1,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001940",
+      "page": 2,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001940",
+      "page": 3,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001943",
+      "page": 1,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": false,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001943",
+      "page": 2,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": false,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001943",
+      "page": 3,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": false,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
       }
     },
     {
@@ -6840,6 +8500,126 @@
     {
       "set": "outside",
       "file": "001946",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001948",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001948",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001948",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001950",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001950",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001950",
       "page": 3,
       "group": "standard-fonts",
       "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
@@ -6959,6 +8739,66 @@
     },
     {
       "set": "outside",
+      "file": "001957",
+      "page": 1,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001957",
+      "page": 2,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001957",
+      "page": 3,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
       "file": "001959",
       "page": 1,
       "group": "standard-fonts",
@@ -7015,6 +8855,46 @@
         "poppler|ghostscript": true,
         "poppler|quartz": true,
         "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001989",
+      "page": 1,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": true,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "001989",
+      "page": 2,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
       }
     },
     {
@@ -7079,7 +8959,427 @@
     },
     {
       "set": "outside",
-      "file": "002181",
+      "file": "002021",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002021",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": false,
+        "poppler|quartz": true,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002021",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": true,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002188",
+      "page": 1,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": false,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002188",
+      "page": 2,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002188",
+      "page": 3,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002192",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002192",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002192",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002198",
+      "page": 1,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002198",
+      "page": 2,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": false,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002198",
+      "page": 3,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": false,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002372",
+      "page": 1,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002372",
+      "page": 2,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002372",
+      "page": 3,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002377",
+      "page": 1,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002377",
+      "page": 2,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002377",
+      "page": 3,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002397",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002397",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002397",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002406",
       "page": 1,
       "group": "standard-fonts",
       "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
@@ -7090,8 +9390,8 @@
         "inkbar|ghostscript": false,
         "inkbar|quartz": false,
         "pdfjs|poppler": false,
-        "pdfjs|ghostscript": false,
-        "pdfjs|quartz": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": false,
         "poppler|ghostscript": false,
         "poppler|quartz": false,
         "ghostscript|quartz": false
@@ -7099,302 +9399,42 @@
     },
     {
       "set": "outside",
-      "file": "002192",
-      "page": 1,
-      "group": "standard-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "002192",
+      "file": "002406",
       "page": 2,
       "group": "standard-fonts",
       "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
       "blank": false,
       "agree": {
-        "inkbar|pdfjs": true,
+        "inkbar|pdfjs": false,
         "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
+        "inkbar|ghostscript": false,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": false,
         "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
+        "pdfjs|quartz": false,
         "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
       }
     },
     {
       "set": "outside",
-      "file": "002192",
+      "file": "002406",
       "page": 3,
-      "group": "standard-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "002207",
-      "page": 1,
-      "group": "comparable",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "002207",
-      "page": 2,
-      "group": "comparable",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "002207",
-      "page": 3,
-      "group": "comparable",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "002250",
-      "page": 1,
-      "group": "standard-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "002250",
-      "page": 2,
-      "group": "standard-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "002250",
-      "page": 3,
-      "group": "standard-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "002372",
-      "page": 1,
-      "group": "comparable",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "002372",
-      "page": 2,
-      "group": "comparable",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "002372",
-      "page": 3,
-      "group": "comparable",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "002388",
-      "page": 1,
       "group": "standard-fonts",
       "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
       "blank": false,
       "agree": {
         "inkbar|pdfjs": false,
         "inkbar|poppler": false,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
+        "inkbar|ghostscript": false,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": false,
         "pdfjs|ghostscript": false,
         "pdfjs|quartz": false,
         "poppler|ghostscript": false,
         "poppler|quartz": false,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "002388",
-      "page": 2,
-      "group": "standard-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "002388",
-      "page": 3,
-      "group": "standard-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
+        "ghostscript|quartz": false
       }
     },
     {
@@ -7555,46 +9595,6 @@
         "poppler|ghostscript": true,
         "poppler|quartz": true,
         "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "002478",
-      "page": 1,
-      "group": "other-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": false,
-        "inkbar|poppler": false,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": false,
-        "pdfjs|poppler": false,
-        "pdfjs|ghostscript": false,
-        "pdfjs|quartz": false,
-        "poppler|ghostscript": true,
-        "poppler|quartz": false,
-        "ghostscript|quartz": false
-      }
-    },
-    {
-      "set": "outside",
-      "file": "002478",
-      "page": 2,
-      "group": "other-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": false,
-        "inkbar|poppler": false,
-        "inkbar|ghostscript": false,
-        "inkbar|quartz": false,
-        "pdfjs|poppler": false,
-        "pdfjs|ghostscript": false,
-        "pdfjs|quartz": false,
-        "poppler|ghostscript": true,
-        "poppler|quartz": false,
-        "ghostscript|quartz": false
       }
     },
     {
@@ -7679,6 +9679,66 @@
     },
     {
       "set": "outside",
+      "file": "002669",
+      "page": 1,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": false,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": true,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002669",
+      "page": 2,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002675",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
       "file": "002683",
       "page": 1,
       "group": "standard-fonts",
@@ -7733,6 +9793,46 @@
         "pdfjs|ghostscript": true,
         "pdfjs|quartz": true,
         "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002719",
+      "page": 1,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": false,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": true,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002719",
+      "page": 2,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": false,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
         "poppler|quartz": true,
         "ghostscript|quartz": true
       }
@@ -7854,6 +9954,46 @@
         "pdfjs|quartz": true,
         "poppler|ghostscript": false,
         "poppler|quartz": false,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002846",
+      "page": 1,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002846",
+      "page": 2,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": false,
+        "poppler|quartz": true,
         "ghostscript|quartz": true
       }
     },
@@ -7879,6 +10019,46 @@
     },
     {
       "set": "outside",
+      "file": "002857",
+      "page": 1,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002857",
+      "page": 2,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
       "file": "002865",
       "page": 1,
       "group": "comparable",
@@ -7935,6 +10115,106 @@
         "poppler|ghostscript": true,
         "poppler|quartz": false,
         "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002867",
+      "page": 1,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002867",
+      "page": 2,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": false,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002872",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002872",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002872",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": true,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
       }
     },
     {
@@ -7999,6 +10279,46 @@
     },
     {
       "set": "outside",
+      "file": "002910",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": false,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "002935",
+      "page": 1,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": false,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
       "file": "002979",
       "page": 1,
       "group": "standard-fonts",
@@ -8059,9 +10379,9 @@
     },
     {
       "set": "outside",
-      "file": "003010",
+      "file": "002996",
       "page": 1,
-      "group": "comparable",
+      "group": "other-fonts",
       "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
       "blank": false,
       "agree": {
@@ -8079,9 +10399,9 @@
     },
     {
       "set": "outside",
-      "file": "003010",
+      "file": "002996",
       "page": 2,
-      "group": "comparable",
+      "group": "other-fonts",
       "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
       "blank": false,
       "agree": {
@@ -8099,9 +10419,9 @@
     },
     {
       "set": "outside",
-      "file": "003010",
+      "file": "002996",
       "page": 3,
-      "group": "comparable",
+      "group": "other-fonts",
       "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
       "blank": false,
       "agree": {
@@ -8119,7 +10439,7 @@
     },
     {
       "set": "outside",
-      "file": "003049",
+      "file": "003047",
       "page": 1,
       "group": "standard-fonts",
       "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
@@ -8130,47 +10450,7 @@
         "inkbar|ghostscript": true,
         "inkbar|quartz": true,
         "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "003049",
-      "page": 2,
-      "group": "standard-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "003049",
-      "page": 3,
-      "group": "standard-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
+        "pdfjs|ghostscript": false,
         "pdfjs|quartz": true,
         "poppler|ghostscript": true,
         "poppler|quartz": true,
@@ -8239,7 +10519,607 @@
     },
     {
       "set": "outside",
-      "file": "003166",
+      "file": "003073",
+      "page": 1,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003073",
+      "page": 2,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003073",
+      "page": 3,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003077",
+      "page": 1,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003077",
+      "page": 2,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003077",
+      "page": 3,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003169",
+      "page": 1,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003169",
+      "page": 2,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003169",
+      "page": 3,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": true,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003171",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": true,
+        "poppler|quartz": false,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003171",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003176",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003176",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003176",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": true,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003185",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": false,
+        "poppler|quartz": true,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003185",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003185",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": false,
+        "poppler|quartz": true,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003196",
+      "page": 1,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003196",
+      "page": 2,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003196",
+      "page": 3,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003280",
+      "page": 1,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": false,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": true,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003280",
+      "page": 2,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003280",
+      "page": 3,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": true,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003297",
+      "page": 1,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003297",
+      "page": 2,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003300",
+      "page": 1,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003300",
+      "page": 2,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003484",
+      "page": 1,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": false,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003484",
+      "page": 2,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003484",
+      "page": 3,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003638",
       "page": 1,
       "group": "standard-fonts",
       "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
@@ -8259,7 +11139,67 @@
     },
     {
       "set": "outside",
-      "file": "003166",
+      "file": "003638",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": true,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003638",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": false,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": true,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003667",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": true,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003667",
       "page": 2,
       "group": "standard-fonts",
       "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
@@ -8279,241 +11219,21 @@
     },
     {
       "set": "outside",
-      "file": "003166",
+      "file": "003667",
       "page": 3,
       "group": "standard-fonts",
       "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
       "blank": false,
       "agree": {
-        "inkbar|pdfjs": false,
+        "inkbar|pdfjs": true,
         "inkbar|poppler": true,
         "inkbar|ghostscript": true,
         "inkbar|quartz": true,
         "pdfjs|poppler": false,
-        "pdfjs|ghostscript": false,
+        "pdfjs|ghostscript": true,
         "pdfjs|quartz": false,
         "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "003188",
-      "page": 1,
-      "group": "standard-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "003188",
-      "page": 2,
-      "group": "standard-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "003188",
-      "page": 3,
-      "group": "standard-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "003196",
-      "page": 1,
-      "group": "comparable",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "003196",
-      "page": 2,
-      "group": "comparable",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "003196",
-      "page": 3,
-      "group": "comparable",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "003297",
-      "page": 1,
-      "group": "comparable",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "003297",
-      "page": 2,
-      "group": "comparable",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "003677",
-      "page": 1,
-      "group": "other-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "003677",
-      "page": 2,
-      "group": "other-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "outside",
-      "file": "003677",
-      "page": 3,
-      "group": "other-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
+        "poppler|quartz": false,
         "ghostscript|quartz": true
       }
     },
@@ -8539,6 +11259,66 @@
     },
     {
       "set": "outside",
+      "file": "003691",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": false,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003691",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003691",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
       "file": "003693",
       "page": 1,
       "group": "standard-fonts",
@@ -8580,6 +11360,126 @@
     {
       "set": "outside",
       "file": "003693",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003704",
+      "page": 1,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": false,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003704",
+      "page": 2,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003704",
+      "page": 3,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003706",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003706",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003706",
       "page": 3,
       "group": "standard-fonts",
       "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
@@ -8642,6 +11542,186 @@
       "file": "003737",
       "page": 3,
       "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003787",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003787",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003787",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003821",
+      "page": 1,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003821",
+      "page": 2,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003821",
+      "page": 3,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003825",
+      "page": 1,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003825",
+      "page": 2,
+      "group": "comparable",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003825",
+      "page": 3,
+      "group": "comparable",
       "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
       "blank": false,
       "agree": {
@@ -8699,6 +11779,66 @@
     },
     {
       "set": "outside",
+      "file": "003832",
+      "page": 1,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": false,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003832",
+      "page": 2,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": false,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": true,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003832",
+      "page": 3,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": false,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
       "file": "003836",
       "page": 1,
       "group": "other-fonts",
@@ -8759,6 +11899,126 @@
     },
     {
       "set": "outside",
+      "file": "003839",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003839",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003839",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003843",
+      "page": 1,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003843",
+      "page": 2,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": true,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003843",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
       "file": "003849",
       "page": 1,
       "group": "other-fonts",
@@ -8813,6 +12073,66 @@
         "pdfjs|ghostscript": false,
         "pdfjs|quartz": false,
         "poppler|ghostscript": true,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003851",
+      "page": 1,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": false,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003851",
+      "page": 2,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": false,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
+        "poppler|quartz": false,
+        "ghostscript|quartz": false
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003851",
+      "page": 3,
+      "group": "other-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": false,
+        "inkbar|poppler": false,
+        "inkbar|ghostscript": false,
+        "inkbar|quartz": false,
+        "pdfjs|poppler": false,
+        "pdfjs|ghostscript": false,
+        "pdfjs|quartz": false,
+        "poppler|ghostscript": false,
         "poppler|quartz": false,
         "ghostscript|quartz": false
       }
@@ -8939,49 +12259,9 @@
     },
     {
       "set": "outside",
-      "file": "003959",
+      "file": "003967",
       "page": 1,
-      "group": "comparable",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": false,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": false,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": false,
-        "pdfjs|ghostscript": false,
-        "pdfjs|quartz": false,
-        "poppler|ghostscript": false,
-        "poppler|quartz": true,
-        "ghostscript|quartz": false
-      }
-    },
-    {
-      "set": "outside",
-      "file": "003969",
-      "page": 1,
-      "group": "other-fonts",
-      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": false,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": false,
-        "pdfjs|poppler": false,
-        "pdfjs|ghostscript": false,
-        "pdfjs|quartz": false,
-        "poppler|ghostscript": false,
-        "poppler|quartz": false,
-        "ghostscript|quartz": false
-      }
-    },
-    {
-      "set": "outside",
-      "file": "003969",
-      "page": 2,
-      "group": "other-fonts",
+      "group": "standard-fonts",
       "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
       "blank": false,
       "agree": {
@@ -8999,22 +12279,42 @@
     },
     {
       "set": "outside",
-      "file": "003969",
-      "page": 3,
-      "group": "other-fonts",
+      "file": "003967",
+      "page": 2,
+      "group": "standard-fonts",
       "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
       "blank": false,
       "agree": {
         "inkbar|pdfjs": true,
         "inkbar|poppler": true,
         "inkbar|ghostscript": true,
-        "inkbar|quartz": false,
+        "inkbar|quartz": true,
         "pdfjs|poppler": true,
-        "pdfjs|ghostscript": false,
+        "pdfjs|ghostscript": true,
         "pdfjs|quartz": true,
         "poppler|ghostscript": true,
-        "poppler|quartz": false,
-        "ghostscript|quartz": false
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "outside",
+      "file": "003967",
+      "page": 3,
+      "group": "standard-fonts",
+      "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
       }
     }
   ]
