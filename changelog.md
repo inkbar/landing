@@ -2,6 +2,45 @@
 
 > For AI agents: the full Inkbar documentation index is at https://inkbar.dev/llms.txt. Every docs page is also available as Markdown: replace the trailing slash with `.md`, so https://inkbar.dev/docs/quickstart/ becomes https://inkbar.dev/docs/quickstart.md.
 
+## 0.20.0 (7 December 2026)
+
+The main change: you can now edit and delete the annotations a PDF already has, not just the ones made in Inkbar. Moves, restyles, text edits and deletions are saved back into the file in place, and anything Inkbar can't redraw faithfully stays locked with a clear explanation.
+
+### New
+
+- Readers can move, restyle and delete a file's existing annotations in the Vue, React and Svelte packages, with the same handles and properties panel as Inkbar's own.
+- Edits are saved into each annotation's own place in the file. Annotations nobody touched are never rewritten, and pop-ups and replies stay attached.
+- A text-only edit, such as a note's contents or author, keeps the file's original drawing.
+- Undo and redo cover edits and deletions of file annotations.
+- The store gains `canEdit`, `canEditText` and `canRemove`, which tell you what is allowed for an annotation or id.
+- A locked annotation shows one sentence saying what can still be done with it, such as replying or deleting. Custom slots receive it as `lockSentence`, and `fileLockSentence` is exported from `@inkbar/core/dom`.
+- In controlled mode, your list holds file annotation edits under their `pdf:` id, and deletions as entries with `removed: true`. An import skips file edits meant for a different document.
+- Comments can be edited in their thread. Each comment whose text can change gets an Edit button, with Save and Cancel. `Escape` cancels and keeps the thread open.
+- New messages: `authorText`, `unsupportedDeletable`, and `edit`, `editComment`, `save` and `cancel` in the `notes` group. The French and German strings are drafts.
+
+### Improved
+
+- Encrypted files opened with their password now behave like plain ones. Annotations Inkbar saved come back editable, and other programs' redaction marks are adopted. Form submit actions, signature locks and links to other pages also work.
+- Redactions in encrypted files are applied like in any other file.
+- Files with a damaged cross-reference table now read annotation and form details too.
+- Annotations read from a file keep more of what it states: fill colour, opacity, dash patterns and the exact quads of text markup.
+- A text box from a file uses the size and colour it is drawn with. It also keeps its border colour and starts its first line where the file drew it.
+- Highlights and other text markup drawn with Multiply stay see-through when recoloured, on screen and in the saved file. You can switch the blend off with CSS on the blend layer.
+- Ink strokes from a file keep their shape when restyled.
+- Pinch zoom on iPhone is much smoother, especially when zooming out from a high zoom.
+- Slightly less JavaScript is loaded when a document opens.
+
+### Fixed
+
+- A checkbox with two "on" states besides `Off` now uses the first by name, and draws checked.
+- A named destination that can't be found no longer stops the document opening.
+- While editing a comment, focus no longer jumps to the Reply box when the page is redrawn.
+- Two files that stopped the renderer now open.
+
+Breaking: `RedactionPreview.lockedMarks`, `RedactionResult.ownLockedMarks`, and the engine's `RedactResult.ownLockedMarks` and `ownLockedRegions` are removed. The `redactLocked` message is gone, so drop it from any complete custom messages object. `unsupportedComment` is reworded.
+
+[Full changelog on GitHub](https://github.com/inkbar/inkbar/releases/tag/v0.20.0)
+
 ## 0.19.0 (1 December 2026)
 
 Inkbar now opens, draws, saves and redacts every PDF with its PDFium engine, which `@inkbar/core` starts for you. Delete the `engine` option from `openDocument`, `createViewer` and `InkRoot`. If you use the Vite plugin, nothing else changes. If you write `assets` by hand, pass four entries: `engine`, `worker`, `fonts` and `sandbox`.
