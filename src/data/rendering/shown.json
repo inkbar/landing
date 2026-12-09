@@ -140,7 +140,7 @@
       "file": "corpus-shade-tensor",
       "page": 1,
       "title": "Patch mesh shadings",
-      "cause": "Inkbar and Poppler draw the same shapes with different edge pixels, PDF.js and Ghostscript draw two small shapes as diamonds, and Quartz draws them another way again.",
+      "cause": "No two renderers agree: Inkbar and Poppler draw the same shapes with different edge pixels, PDF.js and Ghostscript draw two small shapes as diamonds, and Quartz draws them another way again.",
       "source": "PDFium's test corpus (BSD 3-Clause licence)",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -170,7 +170,7 @@
       "file": "000340",
       "page": 1,
       "title": "Event poster in CMYK colours",
-      "cause": "The blue headings are CMYK colours: Inkbar, Poppler and Ghostscript convert them to the same blue, PDF.js to a brighter blue, and Quartz to a darker one.",
+      "cause": "The blue headings are CMYK colours: Inkbar, Poppler and Ghostscript convert them to the same blue, PDF.js to a deeper, more saturated blue, and Quartz to a darker, duller one.",
       "source": "http://www.usdoj.gov/dea/dea_museum0508.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -180,7 +180,7 @@
       "file": "000588",
       "page": 1,
       "title": "Magazine page with a green panel",
-      "cause": "Where the green panel meets a grey rule, PDF.js, Ghostscript and Quartz leave a pale green seam, Poppler a white one and Inkbar none, so no renderer agrees with Inkbar.",
+      "cause": "Where the green panel meets a grey rule, PDF.js, Ghostscript and Quartz leave a pale green seam, Poppler a white one and Inkbar none; PDF.js agrees with Ghostscript and with Quartz, and no renderer agrees with Inkbar.",
       "source": "http://www.ers.usda.gov/Amberwaves/April03/pdf/InvasiveSpecies.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -190,7 +190,7 @@
       "file": "000748",
       "page": 1,
       "title": "Diagram with letters built from thin strips",
-      "cause": "The letters in the coloured columns are built from thousands of thin strips: Inkbar and Poppler draw them solid black, PDF.js and Quartz draw them faint, and Ghostscript draws them banded.",
+      "cause": "The letters in the coloured columns are built from thousands of thin strips: Inkbar and Poppler draw them solid black, PDF.js and Quartz each draw them faint in a different way, and Ghostscript draws them banded.",
       "source": "http://robotics.nasa.gov/events/lego/rules.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -200,7 +200,7 @@
       "file": "000748",
       "page": 2,
       "title": "Second diagram with letters built from thin strips",
-      "cause": "The letters in the coloured columns are built from thousands of thin strips: Inkbar and Poppler draw them solid black, PDF.js and Quartz draw them faint, and Ghostscript draws them banded.",
+      "cause": "The letters in the coloured columns are built from thousands of thin strips: Inkbar and Poppler draw them solid black, PDF.js and Quartz each draw them faint in a different way, and Ghostscript draws them banded.",
       "source": "http://robotics.nasa.gov/events/lego/rules.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -210,7 +210,7 @@
       "file": "001256",
       "page": 1,
       "title": "Meeting transcript with a CMYK seal",
-      "cause": "The seal is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same dark grey, PDF.js to a blue grey, and Quartz to a darker grey.",
+      "cause": "The seal is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a slightly bluer black, and Quartz to a darker black.",
       "source": "http://www.mcc.gov/documents/transcript-071408-burkinafasooutreach.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -220,7 +220,7 @@
       "file": "001928",
       "page": 1,
       "title": "Press release with a large headline",
-      "cause": "Inkbar, PDF.js and Poppler place the edges of the large headline letters alike, Quartz places one letter's edge a pixel over, and Ghostscript fills in the notch at the foot of the W.",
+      "cause": "Inkbar, PDF.js and Poppler place the edges of the large headline letters alike; Quartz places one letter's edge a pixel over and Ghostscript fills in the notch at the foot of the W, and Poppler agrees with each of them as well.",
       "source": "http://hraunfoss.fcc.gov/edocs_public/attachmatch/DOC-267605A1.pdf",
       "group": "comparable",
       "diffWith": "ghostscript"
@@ -240,7 +240,7 @@
       "file": "002865",
       "page": 1,
       "title": "Fact sheet with a black header bar",
-      "cause": "The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a blue grey, and Quartz to a darker black.",
+      "cause": "The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a slightly bluer black, and Quartz to a darker black.",
       "source": "http://www.nida.nih.gov/PDF/InfoFacts/Driving-Sp.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -250,7 +250,7 @@
       "file": "002865",
       "page": 2,
       "title": "Fact sheet with a black header bar, page 2",
-      "cause": "The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a blue grey, and Quartz to a darker black.",
+      "cause": "The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a slightly bluer black, and Quartz to a darker black.",
       "source": "http://www.nida.nih.gov/PDF/InfoFacts/Driving-Sp.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -260,7 +260,7 @@
       "file": "002865",
       "page": 3,
       "title": "Fact sheet with a black header bar, page 3",
-      "cause": "The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a blue grey, and Quartz to a darker black.",
+      "cause": "The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a slightly bluer black, and Quartz to a darker black.",
       "source": "http://www.nida.nih.gov/PDF/InfoFacts/Driving-Sp.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -270,7 +270,7 @@
       "file": "003959",
       "page": 1,
       "title": "Large parcel map",
-      "cause": "Inkbar, Poppler and Quartz draw the green grid lines with soft edges and agree, and PDF.js and Ghostscript draw them with hard edges at another width.",
+      "cause": "Inkbar, Poppler and Quartz draw the green grid lines with soft edges and agree, and PDF.js and Ghostscript draw them with hard edges, each at its own width.",
       "source": "http://www.tva.gov/power/projects/rutherford/parcelmaps/5.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -402,7 +402,7 @@
       "file": "corpus-shade-tensor",
       "page": 1,
       "title": "Patch mesh shadings",
-      "cause": "Inkbar and Poppler draw the same shapes with different edge pixels, PDF.js and Ghostscript draw two small shapes as diamonds, and Quartz draws them another way again.",
+      "cause": "No two renderers agree: Inkbar and Poppler draw the same shapes with different edge pixels, PDF.js and Ghostscript draw two small shapes as diamonds, and Quartz draws them another way again.",
       "source": "PDFium's test corpus (BSD 3-Clause licence)",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -432,7 +432,7 @@
       "file": "000340",
       "page": 1,
       "title": "Event poster in CMYK colours",
-      "cause": "The blue headings are CMYK colours: Inkbar, Poppler and Ghostscript convert them to the same blue, PDF.js to a brighter blue, and Quartz to a darker one.",
+      "cause": "The blue headings are CMYK colours: Inkbar, Poppler and Ghostscript convert them to the same blue, PDF.js to a deeper, more saturated blue, and Quartz to a darker, duller one.",
       "source": "http://www.usdoj.gov/dea/dea_museum0508.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -442,7 +442,7 @@
       "file": "000588",
       "page": 1,
       "title": "Magazine page with a green panel",
-      "cause": "Where the green panel meets a grey rule, PDF.js, Ghostscript and Quartz leave a pale green seam, Poppler a white one and Inkbar none, so no renderer agrees with Inkbar.",
+      "cause": "Where the green panel meets a grey rule, PDF.js, Ghostscript and Quartz leave a pale green seam, Poppler a white one and Inkbar none; PDF.js agrees with Ghostscript and with Quartz, and no renderer agrees with Inkbar.",
       "source": "http://www.ers.usda.gov/Amberwaves/April03/pdf/InvasiveSpecies.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -452,7 +452,7 @@
       "file": "000748",
       "page": 1,
       "title": "Diagram with letters built from thin strips",
-      "cause": "The letters in the coloured columns are built from thousands of thin strips: Inkbar and Poppler draw them solid black, PDF.js and Quartz draw them faint, and Ghostscript draws them banded.",
+      "cause": "The letters in the coloured columns are built from thousands of thin strips: Inkbar and Poppler draw them solid black, PDF.js and Quartz each draw them faint in a different way, and Ghostscript draws them banded.",
       "source": "http://robotics.nasa.gov/events/lego/rules.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -462,7 +462,7 @@
       "file": "000748",
       "page": 2,
       "title": "Second diagram with letters built from thin strips",
-      "cause": "The letters in the coloured columns are built from thousands of thin strips: Inkbar and Poppler draw them solid black, PDF.js and Quartz draw them faint, and Ghostscript draws them banded.",
+      "cause": "The letters in the coloured columns are built from thousands of thin strips: Inkbar and Poppler draw them solid black, PDF.js and Quartz each draw them faint in a different way, and Ghostscript draws them banded.",
       "source": "http://robotics.nasa.gov/events/lego/rules.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -472,7 +472,7 @@
       "file": "001256",
       "page": 1,
       "title": "Meeting transcript with a CMYK seal",
-      "cause": "The seal is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same dark grey, PDF.js to a blue grey, and Quartz to a darker grey.",
+      "cause": "The seal is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a slightly bluer black, and Quartz to a darker black.",
       "source": "http://www.mcc.gov/documents/transcript-071408-burkinafasooutreach.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -492,7 +492,7 @@
       "file": "002865",
       "page": 1,
       "title": "Fact sheet with a black header bar",
-      "cause": "The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a blue grey, and Quartz to a darker black.",
+      "cause": "The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a slightly bluer black, and Quartz to a darker black.",
       "source": "http://www.nida.nih.gov/PDF/InfoFacts/Driving-Sp.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -502,7 +502,7 @@
       "file": "002865",
       "page": 2,
       "title": "Fact sheet with a black header bar, page 2",
-      "cause": "The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a blue grey, and Quartz to a darker black.",
+      "cause": "The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a slightly bluer black, and Quartz to a darker black.",
       "source": "http://www.nida.nih.gov/PDF/InfoFacts/Driving-Sp.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -512,7 +512,7 @@
       "file": "002865",
       "page": 3,
       "title": "Fact sheet with a black header bar, page 3",
-      "cause": "The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a blue grey, and Quartz to a darker black.",
+      "cause": "The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a slightly bluer black, and Quartz to a darker black.",
       "source": "http://www.nida.nih.gov/PDF/InfoFacts/Driving-Sp.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -522,7 +522,7 @@
       "file": "003959",
       "page": 1,
       "title": "Large parcel map",
-      "cause": "Inkbar, Poppler and Quartz draw the green grid lines with soft edges and agree, and PDF.js and Ghostscript draw them with hard edges at another width.",
+      "cause": "Inkbar, Poppler and Quartz draw the green grid lines with soft edges and agree, and PDF.js and Ghostscript draw them with hard edges, each at its own width.",
       "source": "http://www.tva.gov/power/projects/rutherford/parcelmaps/5.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -579,7 +579,7 @@
       "file": "redact-mask-group-past-mark",
       "page": 1,
       "title": "Soft mask drawn from a transparency group",
-      "cause": "A blue band painted through a soft mask whose transparency group draws text; all five renderers agree.",
+      "cause": "A blue band painted through a soft mask whose transparency group draws a placeholder word; all five renderers agree.",
       "source": "generated for Inkbar's tests",
       "group": "standard-fonts"
     },
@@ -597,7 +597,7 @@
       "file": "003010",
       "page": 2,
       "title": "Scanned typewritten memo",
-      "cause": "A scanned page with no text layer, a typewritten memo with handwriting; all five renderers agree.",
+      "cause": "A scanned page with no text layer, a typewritten memo with a handwritten page number; all five renderers agree.",
       "source": "http://epa.gov/pesticides/foia/reviews/081901/081901-243.pdf",
       "group": "comparable"
     },
