@@ -7,22 +7,26 @@
   "selection": {
     "picked": 362,
     "byHand": 1,
+    "byHandLeftOut": 0,
     "removed": 228,
     "passes": [
       {
         "picked": 121,
         "leftOut": 69,
-        "readBeforeDrawing": false
+        "readBeforeDrawing": false,
+        "leftOutShowedDifferences": true
       },
       {
         "picked": 120,
         "leftOut": 79,
-        "readBeforeDrawing": true
+        "readBeforeDrawing": true,
+        "leftOutShowedDifferences": false
       },
       {
         "picked": 121,
         "leftOut": 80,
-        "readBeforeDrawing": true
+        "readBeforeDrawing": true,
+        "leftOutShowedDifferences": false
       }
     ]
   },
@@ -195,7 +199,8 @@
       "cause": "The photograph fills the page: Inkbar and Poppler draw its right-hand edge in the same pale colour as the rest of the margin, and PDF.js, Ghostscript and Quartz draw a thin dark line down that edge.",
       "source": "http://www.ssa.gov/medicareoutreach2/Pursepill-RU.pdf",
       "group": "comparable",
-      "diffWith": "pdfjs"
+      "diffWith": "pdfjs",
+      "diffTooFine": true
     },
     {
       "set": "outside",
@@ -487,7 +492,8 @@
       "cause": "The photograph fills the page: Inkbar and Poppler draw its right-hand edge in the same pale colour as the rest of the margin, and PDF.js, Ghostscript and Quartz draw a thin dark line down that edge.",
       "source": "http://www.ssa.gov/medicareoutreach2/Pursepill-RU.pdf",
       "group": "comparable",
-      "diffWith": "pdfjs"
+      "diffWith": "pdfjs",
+      "diffTooFine": true
     },
     {
       "set": "outside",
