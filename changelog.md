@@ -1,6 +1,26 @@
 # Inkbar changelog
 
-> For AI agents: the full Inkbar documentation index is at https://inkbar.dev/llms.txt. Every docs page is also available as Markdown: replace the trailing slash with `.md`, so https://inkbar.dev/docs/quickstart/ becomes https://inkbar.dev/docs/quickstart.md.
+> For agents: the full Inkbar documentation index is at https://inkbar.dev/llms.txt. Every docs page is also available as Markdown: replace the trailing slash with `.md`, so https://inkbar.dev/docs/quickstart/ becomes https://inkbar.dev/docs/quickstart.md.
+
+## 0.21.0 (9 December 2026)
+
+Inkbar now stays responsive on PDFs built to be expensive to read. Reading links, the outline and forms takes bounded time on any file, and saving no longer hangs on a huge form.
+
+### New
+
+- A page's links and the document outline now stop early on a file that would cost too much to read in full. When that happens, `PageLinks.truncated` is set and Inkbar warns in the console, so you know the list is incomplete.
+- A form too large to read in full now reports `tooLarge` instead of slowing everything down.
+
+### Improved
+
+- Files that read in full behave exactly as before.
+
+### Fixed
+
+- `save()` without a mode no longer hangs on a form with a very large number of fields. It now decides between an incremental save and a rewrite quickly on any file. If Inkbar can't be sure a form holds no signature, it saves incrementally, so a signature is never broken.
+- Text in a Type 3 font drawn from an image now shows at the right opacity. Text filled at 50% used to look like about 25%.
+
+[Full changelog on GitHub](https://github.com/inkbar/inkbar/releases/tag/v0.21.0)
 
 ## 0.20.0 (7 December 2026)
 
