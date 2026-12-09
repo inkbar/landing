@@ -19,7 +19,9 @@ import {
   pictureName,
   RENDERERS,
   setFacts,
+  selectionDetails,
   setIntro,
+  fileLocation,
   type PageResult,
   type Results,
   type ShownEntry,
@@ -203,24 +205,35 @@ test('markdown refuses a differing page with no cause', () => {
   )
 })
 
-test('the outside set says how its files were chosen, pass by pass, from the data', () => {
+test('the outside set leads with how its files were chosen, pass by pass, from the data', () => {
   const selection = shown.selection
   assert.ok(selection)
-  const text = setIntro(results, 'outside', selection)
+  const paragraphs = setIntro(results, 'outside', selection)
+  assert.ok(paragraphs.length >= 2)
+  const text = paragraphs.join(' ')
   for (const n of [selection.byHand, selection.removed]) {
     assert.match(text, new RegExp(`\\b${n}\\b`))
   }
   for (const pass of selection.passes) {
-    assert.match(text, new RegExp(`\\b${pass.picked}\\b`))
     assert.match(text, new RegExp(`\\b${pass.leftOut}\\b`))
   }
   assert.match(text, /never for how any renderer drew them/)
-  assert.match(text, /Federal Register/)
+  assert.doesNotMatch(text, /Federal Register|restrictive marking|size limit/)
+})
+
+test('how the outside files were chosen gives the rule, every reason and the Federal Register exception', () => {
+  const selection = shown.selection
+  assert.ok(selection)
+  const text = selectionDetails(selection).join(' ')
+  for (const pass of selection.passes) {
+    assert.match(text, new RegExp(`\\b${pass.picked}\\b`))
+  }
+  assert.match(text, /size limit, not encrypted and carry no copyright notice/)
   for (const reason of [
     /not works of the federal government/,
     /authorship was unclear/,
     /private individuals/,
-    /staff with direct contact details/,
+    /members of staff, most with direct contact details/,
     /photographs of people/,
     /third-party material/,
     /restrictive marking/,
@@ -228,21 +241,39 @@ test('the outside set says how its files were chosen, pass by pass, from the dat
   ]) {
     assert.match(text, reason)
   }
+  assert.match(text, /Files were left out for those reasons alone/)
+  assert.match(
+    text,
+    /Federal Register notices whose only finding was the official contact block every notice carries were kept/
+  )
 })
 
-test('the outside set says which passes were left out after drawing and which before', () => {
+/** A selection that fits the outside set: the passes pick its files and three more. */
+function fitted(
+  passes: {
+    leftOut: number
+    readBeforeDrawing: boolean
+    leftOutShowedDifferences: boolean
+  }[],
+  byHand = 0,
+  byHandLeftOut = 0
+) {
   const files = setFacts(results, 'outside').files
-  // The passes pick the set's files and three more, and leave three out.
-  const fitted = {
-    picked: files + 3,
-    byHand: 0,
-    removed: 3,
-    passes: [
-      { picked: files, leftOut: 2, readBeforeDrawing: false },
-      { picked: 3, leftOut: 1, readBeforeDrawing: true },
-    ],
-  }
-  const text = setIntro(results, 'outside', fitted)
+  const leftOut = passes.reduce((sum, pass) => sum + pass.leftOut, 0) + byHandLeftOut
+  const picked = files + leftOut - byHand
+  const withPicked = passes.map((pass, i) => ({
+    ...pass,
+    picked: i === 0 ? picked - (passes.length - 1) * 3 : 3,
+  }))
+  return { picked, byHand, byHandLeftOut, removed: leftOut, passes: withPicked }
+}
+
+test('the outside set says which passes were left out after drawing and which before', () => {
+  const selection = fitted([
+    { leftOut: 2, readBeforeDrawing: false, leftOutShowedDifferences: true },
+    { leftOut: 1, readBeforeDrawing: true, leftOutShowedDifferences: false },
+  ])
+  const text = setIntro(results, 'outside', selection).join(' ')
   assert.match(
     text,
     /first pass's \d+ files, 2 were left out after all five renderers had drawn them/
@@ -252,12 +283,29 @@ test('the outside set says which passes were left out after drawing and which be
     text,
     /second pass were read, with Poppler's drawings of their pages, before any other renderer drew them or any comparison was made: 1 of the second pass's 3 was left out then/
   )
-  const before = setIntro(results, 'outside', {
-    ...fitted,
-    passes: fitted.passes.map((pass) => ({ ...pass, readBeforeDrawing: true })),
-  })
-  assert.doesNotMatch(before, /after all five renderers had drawn them/)
-  assert.doesNotMatch(before, /stood alone/)
+})
+
+test('only a pass recorded as such claims what the drawings of its left-out files showed', () => {
+  const selection = fitted([
+    { leftOut: 2, readBeforeDrawing: false, leftOutShowedDifferences: true },
+    { leftOut: 1, readBeforeDrawing: false, leftOutShowedDifferences: false },
+  ])
+  const text = setIntro(results, 'outside', selection).join(' ')
+  assert.equal(text.match(/stood alone/g)?.length, 1)
+  assert.match(
+    text,
+    /second pass's 3 files, 1 was left out after all five renderers had drawn them\./
+  )
+})
+
+test('the outside set counts files added by hand and later left out', () => {
+  const selection = fitted(
+    [{ leftOut: 2, readBeforeDrawing: false, leftOutShowedDifferences: false }],
+    2,
+    1
+  )
+  assert.doesNotThrow(() => setIntro(results, 'outside', selection))
+  assert.match(selectionDetails(selection).join(' '), /1 of them was left out/)
 })
 
 test('the outside set refuses a selection that does not add up', () => {
@@ -281,7 +329,7 @@ test('the outside set refuses a selection that does not add up', () => {
 })
 
 test("the fixtures' introduction does not name the renderers the limits were set with", () => {
-  const text = setIntro(results, 'fixtures', shown.selection)
+  const text = setIntro(results, 'fixtures', shown.selection).join(' ')
   assert.match(text, /comparing two renderers/)
   assert.doesNotMatch(text, /PDF\.js|Poppler|Ghostscript|Quartz/)
 })
@@ -304,6 +352,10 @@ test('the eye-check paragraph says the samples predate the change to the set', (
   assert.match(samples, /21 of the 30/)
   assert.match(samples, /19 of the 20/)
   assert.match(misses, /of the same hue/)
+  assert.match(
+    blindSpots(results, shown).overcalls,
+    /a one-pixel line along the page's edge/
+  )
 })
 
 test('the line under a table leaves out groups with no pages', () => {
@@ -371,4 +423,28 @@ test('a page whose file was added by hand says so', () => {
     new Set()
   )
   assert.ok(blockNotes(block).includes('Added by hand'))
+})
+
+test('fileLocation names the file and page without the source', () => {
+  assert.equal(
+    fileLocation(entry({ file: '002867', page: 2 })),
+    'GovDocs1 file 002867, page 2'
+  )
+})
+
+test('a page whose difference is too fine to show has no difference picture, and says so', () => {
+  const block = pageBlock(
+    { ...results, pages: [page({ agree: agreeAll(false) })] },
+    entry({ diffWith: 'pdfjs', diffTooFine: true }),
+    new Set()
+  )
+  assert.equal(block.diff, undefined)
+  assert.equal(block.diffNote, 'The difference is too fine to show at this size.')
+  const plain = pageBlock(
+    { ...results, pages: [page({ agree: agreeAll(false) })] },
+    entry({ diffWith: 'pdfjs' }),
+    new Set()
+  )
+  assert.ok(plain.diff)
+  assert.equal(plain.diffNote, undefined)
 })

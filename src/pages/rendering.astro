@@ -13,6 +13,7 @@ import {
   blindSpots,
   checkCauses,
   checkLines,
+  CHOSEN_HEADING,
   DEFINITIONS,
   CMYK_NOTE,
   DIFF_KEY,
@@ -26,6 +27,7 @@ import {
   leftOutIntro,
   machinesLine,
   pickedBlocks,
+  selectionDetails,
   RENDERERS,
   type Results,
   SET_NAMES,
@@ -70,11 +72,13 @@ const groups = ['comparable', ...LEFT_OUT_GROUPS] as const
       {SETS.map((set) => (
         <div class="set" data-set={set}>
           <h3>{SET_NAMES[set]}</h3>
-          <p>{setIntro(results, set, shown.selection)}</p>
+          {setIntro(results, set, shown.selection).map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
           {set === 'outside' && (
             <p>
-              The tool's <a href={SOURCES_URL}>list of sources</a> names every file in the
-              set and every file left out, with the reason.
+              The rule, every reason a file was left out and the list of sources are under{' '}
+              <a href="#chosen">{CHOSEN_HEADING.toLowerCase()}</a>.
             </p>
           )}
           <CountTable
@@ -182,6 +186,18 @@ const groups = ['comparable', ...LEFT_OUT_GROUPS] as const
       </div>
       <p>{machinesLine(results)}</p>
       <p>{sizeLine(shown)}</p>
+      {shown.selection && (
+        <>
+          <h3 id="chosen">{CHOSEN_HEADING}</h3>
+          {selectionDetails(shown.selection).map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+          <p>
+            The tool's <a href={SOURCES_URL}>list of sources</a> names every file in the
+            set and every file left out, with the reason.
+          </p>
+        </>
+      )}
       <h3>The check</h3>
       <ul>
         {checkLines(results, shown).map((line) => (

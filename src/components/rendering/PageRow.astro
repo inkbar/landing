@@ -65,6 +65,7 @@ const agreement = agreementLine(block)
         <figcaption>{label}</figcaption>
       </figure>
     ))}
+    {block.diffNote && <p class="diff-note">{block.diffNote}</p>}
   </div>
   <p class="cause">{entry.cause}</p>
   {agreement && <p class="agree">{agreement}</p>}
@@ -171,6 +172,24 @@ const agreement = agreementLine(block)
     color: var(--ink);
     font-size: 14px;
     font-weight: 600;
+  }
+  /* Stands in for a difference picture too fine to show, beside the five drawings. */
+  .diff-note {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 12px;
+    border: 1px dashed var(--line);
+    border-radius: 4px;
+    color: var(--caption);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  @media (max-width: 899.98px) {
+    .diff-note {
+      align-self: start;
+    }
   }
   .diff figcaption {
     color: var(--caption);

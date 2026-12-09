@@ -55,9 +55,16 @@ test('every differing page is shown once, with its five drawings', async ({ page
         })
       ).toHaveCount(1)
     }
+    const tooFine = 'diffTooFine' in entry && entry.diffTooFine === true
     await expect(block.locator('img')).toHaveCount(
-      RENDERERS.length + (entry.diffWith ? 1 : 0)
+      RENDERERS.length + (entry.diffWith && !tooFine ? 1 : 0)
     )
+    await expect(block.locator('.diff-note')).toHaveCount(tooFine ? 1 : 0)
+    if (tooFine) {
+      await expect(block.locator('.diff-note')).toHaveText(
+        'The difference is too fine to show at this size.'
+      )
+    }
   }
   const noMajority = page.locator('[data-section="differs"] .notes li', {
     hasText: 'No majority',
@@ -70,7 +77,7 @@ test('every picture on the page loads', async ({ page }) => {
   const images = page.locator('main img')
   const total =
     (shown.differs.length + shown.hard.length + shown.leftOut.length) * RENDERERS.length +
-    shown.differs.filter((entry) => entry.diffWith).length
+    shown.differs.filter((entry) => entry.diffWith && !('diffTooFine' in entry)).length
   await expect(images).toHaveCount(total)
   // The pictures load lazily, so bring each into view first.
   for (const image of await images.all()) {
@@ -126,7 +133,11 @@ test('the rendering comparison fits the screen, carries the note for agents and 
   const overflowing = await page
     .locator('main p, main h1, main h2, main table')
     .evaluateAll(
-      (all, right) => all.filter((el) => el.getBoundingClientRect().right > right).length,
+      (all, right) =>
+        // A row of drawings scrolls sideways by design; what is in it may sit past the edge.
+        all.filter(
+          (el) => !el.closest('.drawings') && el.getBoundingClientRect().right > right
+        ).length,
       width
     )
   expect(overflowing, 'text runs past the screen').toBe(0)
@@ -158,4 +169,15 @@ test('tabbing along a row of drawings keeps each focused drawing on the screen',
       .toBe(true)
     await page.keyboard.press('Tab')
   }
+})
+
+test('the outside files link from their introduction to how they were chosen', async ({
+  page,
+}) => {
+  await page.goto('/rendering/')
+  const link = page.locator('[data-set="outside"] a[href="#chosen"]')
+  await expect(link).toHaveCount(1)
+  await link.click()
+  await expect(page.locator('#chosen')).toBeInViewport()
+  await expect(page.locator('#chosen ~ p').first()).toContainText('size limit')
 })
