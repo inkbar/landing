@@ -7,10 +7,12 @@ import shownFile from '../data/rendering/shown.json' with { type: 'json' }
 import {
   afterTable,
   agreementLine,
+  blindSpots,
   blockNotes,
   countRows,
   hardIntro,
   differingSets,
+  differsIntro,
   LABELS,
   markdown,
   pageBlock,
@@ -201,18 +203,64 @@ test('markdown refuses a differing page with no cause', () => {
   )
 })
 
-test('the outside set says how its files were chosen, from the data', () => {
+test('the outside set says how its files were chosen, pass by pass, from the data', () => {
   const selection = shown.selection
   assert.ok(selection)
   const text = setIntro(results, 'outside', selection)
-  for (const n of [selection.picked, selection.byHand, selection.removed]) {
+  for (const n of [selection.byHand, selection.removed]) {
     assert.match(text, new RegExp(`\\b${n}\\b`))
   }
-  assert.match(text, /after they had been drawn/)
+  for (const pass of selection.passes) {
+    assert.match(text, new RegExp(`\\b${pass.picked}\\b`))
+    assert.match(text, new RegExp(`\\b${pass.leftOut}\\b`))
+  }
   assert.match(text, /never for how any renderer drew them/)
+  assert.match(text, /Federal Register/)
+  for (const reason of [
+    /not works of the federal government/,
+    /authorship was unclear/,
+    /private individuals/,
+    /staff with direct contact details/,
+    /photographs of people/,
+    /third-party material/,
+    /restrictive marking/,
+    /could not be confirmed fit to publish/,
+  ]) {
+    assert.match(text, reason)
+  }
 })
 
-test('the outside set refuses a selection that does not add up to its files', () => {
+test('the outside set says which passes were left out after drawing and which before', () => {
+  const files = setFacts(results, 'outside').files
+  // The passes pick the set's files and three more, and leave three out.
+  const fitted = {
+    picked: files + 3,
+    byHand: 0,
+    removed: 3,
+    passes: [
+      { picked: files, leftOut: 2, readBeforeDrawing: false },
+      { picked: 3, leftOut: 1, readBeforeDrawing: true },
+    ],
+  }
+  const text = setIntro(results, 'outside', fitted)
+  assert.match(
+    text,
+    /first pass's \d+ files, 2 were left out after all five renderers had drawn them/
+  )
+  assert.match(text, /stood alone and pages where Inkbar differed/)
+  assert.match(
+    text,
+    /second pass were read, with Poppler's drawings of their pages, before any other renderer drew them or any comparison was made: 1 of the second pass's 3 was left out then/
+  )
+  const before = setIntro(results, 'outside', {
+    ...fitted,
+    passes: fitted.passes.map((pass) => ({ ...pass, readBeforeDrawing: true })),
+  })
+  assert.doesNotMatch(before, /after all five renderers had drawn them/)
+  assert.doesNotMatch(before, /stood alone/)
+})
+
+test('the outside set refuses a selection that does not add up', () => {
   assert.throws(() => setIntro(results, 'outside', undefined), /no selection/)
   const selection = shown.selection
   assert.ok(selection)
@@ -220,6 +268,42 @@ test('the outside set refuses a selection that does not add up to its files', ()
     () => setIntro(results, 'outside', { ...selection, removed: selection.removed + 1 }),
     /selection does not add up/
   )
+  const [first, ...rest] = selection.passes
+  assert.ok(first)
+  assert.throws(
+    () =>
+      setIntro(results, 'outside', {
+        ...selection,
+        passes: [{ ...first, picked: first.picked + 1 }, ...rest],
+      }),
+    /passes do not add up/
+  )
+})
+
+test("the fixtures' introduction does not name the renderers the limits were set with", () => {
+  const text = setIntro(results, 'fixtures', shown.selection)
+  assert.match(text, /comparing two renderers/)
+  assert.doesNotMatch(text, /PDF\.js|Poppler|Ghostscript|Quartz/)
+})
+
+test('the differing pages say where Inkbar stands alone', () => {
+  const alone = differingSets(results, shown)
+    .flatMap(({ blocks }) => blocks)
+    .filter((block) => block.standsAlone)
+  assert.ok(alone.length > 0)
+  const text = differsIntro(results, shown).join(' ')
+  for (const { entry } of alone) {
+    assert.ok(text.includes(entry.title), entry.title)
+    assert.match(text, new RegExp(`${entry.file}, page ${entry.page}`))
+  }
+})
+
+test('the eye-check paragraph says the samples predate the change to the set', () => {
+  const { samples, misses } = blindSpots(results, shown)
+  assert.match(samples, /before the outside set changed/)
+  assert.match(samples, /21 of the 30/)
+  assert.match(samples, /19 of the 20/)
+  assert.match(misses, /of the same hue/)
 })
 
 test('the line under a table leaves out groups with no pages', () => {

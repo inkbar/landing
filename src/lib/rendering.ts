@@ -55,14 +55,22 @@ export interface ShownEntry {
   /** The file was added to its set by hand, outside the selection rule. */
   byHand?: boolean
 }
+/** One pass of the selection rule. */
+export interface Pass {
+  picked: number
+  leftOut: number
+  /** Read for whether it is fit to publish before the comparison drew it; false when after. */
+  readBeforeDrawing: boolean
+}
 /** How the outside set was chosen. */
 export interface Selection {
-  /** Files the selection rule chose. */
+  /** Files the selection rule chose, in all its passes. */
   picked: number
   /** Files added outside the rule. */
   byHand: number
   /** Files left out after a read-through, from those picked or added. */
   removed: number
+  passes: Pass[]
 }
 export interface ShownFile {
   images: { maxWidth: number; pixelsPerPoint: number; format: string }
@@ -323,21 +331,51 @@ export function setIntro(
   const facts = setFacts(results, set)
   const size = `${count(facts.pages, 'page')} drawn, ${facts.counted} of them counted`
   if (set === 'fixtures') {
-    return `The ${count(facts.files, 'file')} Inkbar's own tests open: ${size}. Some are regression files from PDFium's own tests, and Inkbar is built on PDFium, so PDFium's developers made those files to test the code Inkbar runs. Inkbar's own tools generate the rest, to test Inkbar. The check's limits were first set on these files, comparing Inkbar's engine with PDF.js. Many are small files written to exercise one feature of the format, so they are harder than ordinary documents.`
+    return `The ${count(facts.files, 'file')} Inkbar's own tests open: ${size}. Some are regression files from PDFium's own tests, and Inkbar is built on PDFium, so PDFium's developers made those files to test the code Inkbar runs. Inkbar's own tools generate the rest, to test Inkbar. The check's limits were first set on these files, comparing two renderers. Many are small files written to exercise one feature of the format, so they are harder than ordinary documents.`
   }
   if (!selection) throw new Error('no selection for the outside set')
-  const { picked, byHand, removed } = selection
+  const { picked, byHand, removed, passes } = selection
   if (picked + byHand - removed !== facts.files) {
     throw new Error(
       `selection does not add up: ${picked} + ${byHand} - ${removed} is not ${facts.files} files`
     )
   }
+  const sum = (values: number[]) => values.reduce((a, b) => a + b, 0)
+  if (
+    sum(passes.map((pass) => pass.picked)) !== picked ||
+    sum(passes.map((pass) => pass.leftOut)) !== removed
+  ) {
+    throw new Error('the passes do not add up to the selection')
+  }
+  const ordinal = (i: number) => ORDINALS[i] ?? `pass ${i + 1}`
+  const numbered = passes.map((pass, i) => ({ ...pass, name: ordinal(i) }))
+  const after = numbered.filter((pass) => !pass.readBeforeDrawing)
+  const before = numbered.filter((pass) => pass.readBeforeDrawing)
+  const passWords = (group: typeof numbered) =>
+    `${list(group.map((pass) => pass.name))} ${group.length === 1 ? 'pass' : 'passes'}`
   const added =
     byHand === 0
       ? ''
       : ` To these, ${count(byHand, 'file')} ${byHand === 1 ? 'was' : 'were'} added by hand, for a feature the rule's pick lacked, and ${byHand === 1 ? 'is' : 'are'} marked where shown.`
-  return `${count(facts.files, 'file')} from GovDocs1, a public collection of documents from United States government web sites: ${size}. A fixed rule picked ${picked} files at even intervals by name, from the PDF files on federal sites that are under a size limit, not encrypted and carry no copyright notice.${added} Then ${count(removed, 'file')} ${removed === 1 ? 'was' : 'were'} left out, after they had been drawn, for what the documents contain and who wrote them: files that are not works of the federal government, files whose authorship was unclear, and files that name private individuals. Files were left out for those reasons alone, never for how any renderer drew them. The files left out included pages where a renderer other than Inkbar stood alone and pages where Inkbar differed.`
+  const sentences = [
+    `${count(facts.files, 'file')} from GovDocs1, a public collection of documents from United States government web sites: ${size}.`,
+    `A fixed rule picks files at even intervals by name, from the PDF files on federal sites that are under a size limit, not encrypted and carry no copyright notice. It ran ${countInWords(passes.length, 'time')}, each time from a different starting point, and picked ${list(passes.map((pass) => String(pass.picked)))} files.${added}`,
+    `Then ${count(removed, 'file')} ${removed === 1 ? 'was' : 'were'} left out for what the documents contain and who wrote them: files that are not works of the federal government or whose authorship was unclear, files that name private individuals, files that name staff with direct contact details, files that show photographs of people, files with third-party material, files with a restrictive marking, and files that could not be confirmed fit to publish. Files were left out for those reasons alone, never for how any renderer drew them. Federal Register notices were kept, although each names an official to contact, because the agency prints that contact for the public to use.`,
+  ]
+  for (const pass of after) {
+    sentences.push(
+      `Of the ${pass.name} pass's ${pass.picked} files, ${pass.leftOut} ${pass.leftOut === 1 ? 'was' : 'were'} left out after all five renderers had drawn them, and those files included pages where a renderer other than Inkbar stood alone and pages where Inkbar differed.`
+    )
+  }
+  if (before.length > 0) {
+    sentences.push(
+      `The files of the ${passWords(before)} were read, with Poppler's drawings of their pages, before any other renderer drew them or any comparison was made: ${list(before.map((pass) => `${pass.leftOut} of the ${pass.name} pass's ${pass.picked}`))} ${before.length === 1 && before[0].leftOut === 1 ? 'was' : 'were'} left out then.`
+    )
+  }
+  return sentences.join(' ')
 }
+
+const ORDINALS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth']
 
 export function caption(results: Results, set: SetName): string {
   return capital(count(results.counts[set].pages, 'counted page'))
@@ -371,9 +409,12 @@ export function afterTable(results: Results, set: SetName): string[] {
 export function differsIntro(results: Results, shown: ShownFile): string[] {
   const blocks = differingSets(results, shown).flatMap(({ blocks }) => blocks)
   const noMajority = blocks.filter((block) => block.noMajority).length
-  const alone = blocks.filter((block) => block.standsAlone).length
+  const alone = blocks.filter((block) => block.standsAlone)
+  const aloneWhere = alone.map(
+    ({ entry }) => `${fileLine(entry).split('. Source:')[0]}, shown as “${entry.title}”`
+  )
   return [
-    `Every counted page, in either set, where Inkbar's drawing agrees with fewer than three of the other four: ${count(blocks.length, 'page')}. On ${noMajority} of the ${blocks.length} there is no majority: no renderer agrees with three of the others. Inkbar stands alone on ${alone === 0 ? 'none of them' : `${alone} of them`}.`,
+    `Every counted page, in either set, where Inkbar's drawing agrees with fewer than three of the other four: ${count(blocks.length, 'page')}. On ${noMajority} of the ${blocks.length} there is no majority: no renderer agrees with three of the others. ${alone.length === 0 ? 'Inkbar stands alone on none of them.' : `Inkbar stands alone on ${alone.length === 1 ? 'one of them' : `${alone.length} of them`}: ${list(aloneWhere)}.`}`,
   ]
 }
 
@@ -487,11 +528,11 @@ export function blindSpots(
   const run = c('MAX_UNMATCHED_RUN') / shown.images.pixelsPerPoint
   const window = 2 * c('BLUR_RADIUS') + 1
   return {
-    misses: `A drawing that leaves out one of these can still agree: a rule shorter than ${run} points, a diagonal rule or a dashed one; a line touching other dark content, such as an underline touching letters; a line where a paler stripe of the same colour touches it; a pale hairline; a thin rule drawn paler, such as grey in place of black; a pale shape narrower than ${window} pixels; a flat tint within ${c('FLAT_TOLERANCE')} of 255 of the other drawing's; a small mark such as the dot on an i.`,
+    misses: `A drawing that leaves out one of these can still agree: a rule shorter than ${run} points, a diagonal rule or a dashed one; a line touching other dark content, such as an underline touching letters; a line where a paler stripe of the same hue touches it; a pale hairline; a thin rule drawn paler, such as grey in place of black; a pale shape narrower than ${window} pixels; a flat tint within ${c('FLAT_TOLERANCE')} of 255 of the other drawing's; a small mark such as the dot on an i.`,
     overcalls:
       'The check calls some pairs different that a person would call the same: a thick line drawn at another weight, the edge of a large letter a pixel over, a pale seam where two fills meet, or an image resampled with softer edges.',
     samples:
-      'A person checked two samples of pairs by eye, taken before files left the outside set. Of 30 pairs the check marked the same, the person called 1 different: Ghostscript leaves out two small pale marks on one page. Of 20 pairs still marked different after the check learned to treat thin lines at another weight as the same line, the person called all 20 different.',
+      'A person checked two samples of pairs by eye. Of 30 pairs the check marked the same, the person called 1 different: Ghostscript leaves out two small pale marks on one page. Of 20 pairs still marked different after the check learned to treat thin lines at another weight as the same line, the person called all 20 different. Both samples were taken before the outside set changed, and 21 of the 30 and 19 of the 20 are on files still in the two sets.',
     caveat:
       'Agreeing with most is evidence that renderers draw a page alike. Four renderers can share a mistake, and a renderer that stands alone can be the only one that follows the file.',
   }
