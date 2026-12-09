@@ -132,3 +132,30 @@ test('the rendering comparison fits the screen, carries the note for agents and 
   expect(overflowing, 'text runs past the screen').toBe(0)
   await expectNoAxeViolations(page)
 })
+
+test('tabbing along a row of drawings keeps each focused drawing on the screen', async ({
+  page,
+}) => {
+  await page.goto('/rendering/')
+  const row = page.locator('[data-section="differs"] .page-row').first()
+  const links = row.locator('figure a')
+  await links.first().focus()
+  const count = await links.count()
+  for (let i = 0; i < count; i++) {
+    const link = links.nth(i)
+    await expect(link).toBeFocused()
+    // The row scrolls the focused drawing into view.
+    await expect
+      .poll(
+        () =>
+          link.evaluate((el) => {
+            const box = el.getBoundingClientRect()
+            const scroller = el.closest('.drawings')!.getBoundingClientRect()
+            return box.left >= scroller.left - 1 && box.right <= scroller.right + 1
+          }),
+        { message: `drawing ${i + 1} is cut off` }
+      )
+      .toBe(true)
+    await page.keyboard.press('Tab')
+  }
+})

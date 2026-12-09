@@ -52,9 +52,21 @@ export interface ShownEntry {
   group: Group
   /** The renderer the difference picture compares Inkbar with; absent when there is none. */
   diffWith?: Renderer
+  /** The file was added to its set by hand, outside the selection rule. */
+  byHand?: boolean
+}
+/** How the outside set was chosen. */
+export interface Selection {
+  /** Files the selection rule chose. */
+  picked: number
+  /** Files added outside the rule. */
+  byHand: number
+  /** Files left out after a read-through, from those picked or added. */
+  removed: number
 }
 export interface ShownFile {
   images: { maxWidth: number; pixelsPerPoint: number; format: string }
+  selection?: Selection
   differs: ShownEntry[]
   split: ShownEntry[]
   hard: ShownEntry[]
@@ -94,6 +106,10 @@ const GROUP_REASONS: Record<Group, string> = {
 
 export const TITLE = 'How Inkbar draws PDFs, compared'
 export const TOOL_URL = 'https://github.com/inkbar/inkbar/tree/main/comparison'
+export const SOURCES_URL =
+  'https://github.com/inkbar/inkbar/blob/main/comparison/SOURCES.md'
+export const README_URL =
+  'https://github.com/inkbar/inkbar/blob/main/comparison/README.md'
 
 /** "A", "A and B", "A, B and C". */
 export function list(words: readonly string[]): string {
@@ -293,22 +309,38 @@ export function checkCauses(shown: ShownFile): void {
 // The copy shared by the page and its twin. Every number in it comes from the data.
 
 export function lede(results: Results): string {
-  return `Inkbar draws PDF pages with its own build of PDFium, compiled to WebAssembly. To compare its drawings with those of other renderers, we drew the first ${countInWords(pagesPerFile(results), 'page')} of every file in two sets with five renderers: ${list(RENDERERS.map((r) => LABELS[r]))}. A pixel check then compared each pair of drawings of a page. It allows for anti-aliasing and for thin lines drawn at another weight, and two drawings agree when it finds no difference. The counts treat no renderer as the reference: they show which renderers draw a page alike, and say nothing about which drawing is right.`
+  return `Inkbar draws PDF pages with its own build of PDFium, compiled to WebAssembly. To compare its drawings with those of other renderers, the first ${countInWords(pagesPerFile(results), 'page')} of every file in two sets were drawn by five renderers: ${list(RENDERERS.map((r) => LABELS[r]))}. A pixel check then compared each pair of drawings of a page. It allows for anti-aliasing and for thin lines drawn at another weight, and two drawings agree when it finds no difference. The counts treat no renderer as the reference: they show which renderers draw a page alike, and say nothing about which drawing is right.`
 }
 
 export const DEFINITIONS =
-  'A page counts when everything needed to draw it is in the file and all five renderers drew it. On a counted page, a renderer agrees with most when its drawing agrees with at least three of the other four. It stands alone when its drawing agrees with none of the others and those four all agree with each other.'
+  'A page counts when the file carries every font it uses and an appearance for every annotation, and all five renderers drew it. On a counted page, a renderer agrees with most when its drawing agrees with at least three of the other four. It stands alone when its drawing agrees with none of the others and those four all agree with each other.'
 
-export function setIntro(results: Results, set: SetName): string {
+export function setIntro(
+  results: Results,
+  set: SetName,
+  selection: Selection | undefined
+): string {
   const facts = setFacts(results, set)
   const size = `${count(facts.pages, 'page')} drawn, ${facts.counted} of them counted`
-  return set === 'outside'
-    ? `${count(facts.files, 'file')} from GovDocs1, a public collection of documents from United States government web sites, picked by a fixed rule: ${size}.`
-    : `The ${count(facts.files, 'file')} Inkbar's own tests open: ${size}. Some come from PDFium's tests, and Inkbar's own tools generate the rest. Many are small files written to exercise one feature of the format, so they are harder than ordinary documents.`
+  if (set === 'fixtures') {
+    return `The ${count(facts.files, 'file')} Inkbar's own tests open: ${size}. Some are regression files from PDFium's own tests, and Inkbar is built on PDFium, so PDFium's developers made those files to test the code Inkbar runs. Inkbar's own tools generate the rest, to test Inkbar. The check's limits were first set on these files, comparing Inkbar's engine with PDF.js. Many are small files written to exercise one feature of the format, so they are harder than ordinary documents.`
+  }
+  if (!selection) throw new Error('no selection for the outside set')
+  const { picked, byHand, removed } = selection
+  if (picked + byHand - removed !== facts.files) {
+    throw new Error(
+      `selection does not add up: ${picked} + ${byHand} - ${removed} is not ${facts.files} files`
+    )
+  }
+  const added =
+    byHand === 0
+      ? ''
+      : ` To these, ${count(byHand, 'file')} ${byHand === 1 ? 'was' : 'were'} added by hand, for a feature the rule's pick lacked, and ${byHand === 1 ? 'is' : 'are'} marked where shown.`
+  return `${count(facts.files, 'file')} from GovDocs1, a public collection of documents from United States government web sites: ${size}. A fixed rule picked ${picked} files at even intervals by name, from the PDF files on federal sites that are under a size limit, not encrypted and carry no copyright notice.${added} Then ${count(removed, 'file')} ${removed === 1 ? 'was' : 'were'} left out, after they had been drawn, for what the documents contain and who wrote them: files that are not works of the federal government, files whose authorship was unclear, and files that name private individuals. Files were left out for those reasons alone, never for how any renderer drew them. The files left out included pages where a renderer other than Inkbar stood alone and pages where Inkbar differed.`
 }
 
 export function caption(results: Results, set: SetName): string {
-  return `${SET_NAMES[set]}: ${count(results.counts[set].pages, 'counted page')}`
+  return capital(count(results.counts[set].pages, 'counted page'))
 }
 
 /** What sits under a set's table: split and blank pages, pages not drawn, groups left out. */
@@ -322,12 +354,16 @@ export function afterTable(results: Results, set: SetName): string[] {
       ? 'Every renderer drew every page.'
       : `${capital(list(facts.notDrawn.map(({ renderer, pages }) => `${LABELS[renderer]} could not draw ${count(pages, 'page')}`)))}; a page a renderer could not draw is left out of the counts.`
   )
+  const groups = LEFT_OUT_GROUPS.filter((group) => facts.groups[group] > 0)
   lines.push(
-    `Left out of the counts: ${list(
-      LEFT_OUT_GROUPS.map(
-        (group) => `${count(facts.groups[group], 'page')} where ${GROUP_REASONS[group]}`
-      )
-    )}.`
+    groups.length === 0
+      ? 'No pages are left out of the counts.'
+      : `Left out of the counts: ${list(
+          groups.map(
+            (group) =>
+              `${count(facts.groups[group], 'page')} where ${GROUP_REASONS[group]}`
+          )
+        )}.`
   )
   return lines
 }
@@ -341,8 +377,11 @@ export function differsIntro(results: Results, shown: ShownFile): string[] {
   ]
 }
 
+export const CMYK_NOTE =
+  'A file can give colours in CMYK, the four inks of a printing press. There is no single conversion from CMYK to screen colours, and each renderer uses its own, so a CMYK page can differ between renderers that all follow the file.'
+
 export const DIFF_KEY =
-  "The picture after the five drawings marks where Inkbar's drawing and one other differ, over a faded copy of Inkbar's: red where they differ after a blur, blue where a pixel has nothing like it within a pixel in the other drawing, and orange where flat areas differ in colour."
+  "The picture after the five drawings marks where Inkbar's drawing and one other differ, over a faded copy of Inkbar's: red where they differ after a blur, blue where a pixel has nothing like it within a pixel in the other drawing, and orange where flat areas differ in colour. The marks can be a few pixels wide, too small to see here, so open the picture to look for them."
 
 export function setSummary(blocks: PageBlock[]): string {
   const n = blocks.length
@@ -357,16 +396,27 @@ export function setSummary(blocks: PageBlock[]): string {
   return parts.join(' ')
 }
 
-export const HARD_INTRO =
-  'Pages we picked by hand for features that are hard to draw, whether or not the renderers agree on them. Since we picked them, they say nothing about how often renderers agree. A page outside the counted group says why.'
+/** The hard cases' introduction. Throws if Inkbar is not in the majority on one of them. */
+export function hardIntro(results: Results, shown: ShownFile): string {
+  for (const block of pickedBlocks(results, shown, shown.hard)) {
+    if (block.agreeWithInkbar.length < 3) {
+      throw new Error(
+        `hard case where Inkbar is not in the majority: ${where(block.entry)}`
+      )
+    }
+  }
+  return 'These pages were chosen by hand to show features that are hard to draw. Inkbar is in the majority on every one of them, so they say nothing about how often it is. A page outside the counted group says why.'
+}
 
 export function leftOutIntro(): string {
   return 'Some files leave part of the drawing to the renderer. A file can name a font without carrying it, either one of the standard fonts such as Helvetica or Times, or another font. Each renderer then sets the text in its own substitute. An annotation can come without an appearance of its own, and each renderer then draws it its own way, or leaves it out. Drawings of such pages differ for reasons outside the drawing code, so the counts leave them out. The table counts them by group:'
 }
 
-/** The line under a block's drawings: who agrees with Inkbar, and how the page stands. */
+/** The line under a block's drawings: who agrees with Inkbar, or nothing when all four do. */
 export function agreementLine(block: PageBlock): string {
   const who = block.agreeWithInkbar.map((r) => LABELS[r])
+  // Every other renderer agrees, which the page's own sentence says.
+  if (who.length === RENDERERS.length - 1) return ''
   return `Drawings that agree with Inkbar's: ${who.length === 0 ? 'none' : list(who)}.`
 }
 
@@ -375,6 +425,7 @@ export function blockNotes(block: PageBlock): string[] {
   const notes: string[] = []
   if (block.noMajority) notes.push('No majority')
   if (block.standsAlone) notes.push('Inkbar stands alone')
+  if (block.entry.byHand) notes.push('Added by hand')
   if (block.entry.group !== 'comparable') {
     notes.push(`Not counted: ${GROUP_REASONS[block.entry.group]}`)
   }
@@ -397,7 +448,7 @@ export function runDate(results: Results): string {
 }
 
 export function machinesLine(results: Results): string {
-  return `${list(RENDERERS.filter((r) => r !== 'quartz').map((r) => LABELS[r]))} ran on ${results.machines.linux}, Inkbar and PDF.js in headless Chromium, and Quartz ran on ${results.machines.mac}. Quartz is how macOS draws PDFs in Preview, through PDFKit. We made the run on ${runDate(results)}.`
+  return `${list(RENDERERS.filter((r) => r !== 'quartz').map((r) => LABELS[r]))} ran on ${results.machines.linux}, Inkbar and PDF.js in headless Chromium, and Quartz ran on ${results.machines.mac}. Quartz is how macOS draws PDFs in Preview, through PDFKit, which draws some annotations with its own look in place of the one the file stores. Results dated ${runDate(results)}.`
 }
 
 export function sizeLine(shown: ShownFile): string {
@@ -405,7 +456,7 @@ export function sizeLine(shown: ShownFile): string {
   // A US Letter page is 612 points wide.
   const ratio = shown.images.maxWidth / (612 * ppp)
   const share = ratio === 0.5 ? 'half' : `${Math.round(ratio * 100)}% of`
-  return `We drew every page at ${count(ppp, 'pixel')} per point, on white, at the page's own rotation, with annotations and form fields as each renderer draws them by default. The pictures on this page are at most ${shown.images.maxWidth} pixels wide: ${share} the size the check compared for a US Letter page, and less for a larger one. Select a drawing to open it at that size.`
+  return `Every page was drawn at ${count(ppp, 'pixel')} per point, on white, at the page's own rotation, with annotations and form fields as each renderer draws them by default. The drawings on this page are reduced. Select one to open it at up to ${shown.images.maxWidth} pixels wide, ${share} the size the check compared for a US Letter page, and less for a larger page.`
 }
 
 /** One of the check's constants, as the run recorded it. */
@@ -431,14 +482,16 @@ export function checkLines(results: Results, shown: ShownFile): string[] {
 export function blindSpots(
   results: Results,
   shown: ShownFile
-): { misses: string; overcalls: string; caveat: string } {
+): { misses: string; overcalls: string; samples: string; caveat: string } {
   const c = (name: string) => constant(results, name)
   const run = c('MAX_UNMATCHED_RUN') / shown.images.pixelsPerPoint
   const window = 2 * c('BLUR_RADIUS') + 1
   return {
-    misses: `A drawing that leaves out one of these can still agree: a rule shorter than ${run} points, a diagonal rule or a dashed one; a pale hairline; a thin rule drawn paler, such as grey in place of black; a pale shape narrower than ${window} pixels; a flat tint within ${c('FLAT_TOLERANCE')} of 255 of the other drawing's; a small mark such as the dot on an i.`,
+    misses: `A drawing that leaves out one of these can still agree: a rule shorter than ${run} points, a diagonal rule or a dashed one; a line touching other dark content, such as an underline touching letters; a line where a paler stripe of the same colour touches it; a pale hairline; a thin rule drawn paler, such as grey in place of black; a pale shape narrower than ${window} pixels; a flat tint within ${c('FLAT_TOLERANCE')} of 255 of the other drawing's; a small mark such as the dot on an i.`,
     overcalls:
-      'The check calls some pairs different that a person would call the same: a thick line drawn at another weight, the edge of a large letter a pixel over, a pale seam where two fills meet, or an image resampled with softer edges. We checked samples of pairs by eye, and the notes with the tool say what we found.',
+      'The check calls some pairs different that a person would call the same: a thick line drawn at another weight, the edge of a large letter a pixel over, a pale seam where two fills meet, or an image resampled with softer edges.',
+    samples:
+      'A person checked two samples of pairs by eye, taken before files left the outside set. Of 30 pairs the check marked the same, the person called 1 different: Ghostscript leaves out two small pale marks on one page. Of 20 pairs still marked different after the check learned to treat thin lines at another weight as the same line, the person called all 20 different.',
     caveat:
       'Agreeing with most is evidence that renderers draw a page alike. Four renderers can share a mistake, and a renderer that stands alone can be the only one that follows the file.',
   }
@@ -463,7 +516,10 @@ function countTable(results: Results, set: SetName): string {
 
 function blockMarkdown(block: PageBlock): string {
   const { entry } = block
-  return `- **${entry.title}**, ${fileLine(entry)}. ${[...blockNotes(block).map((note) => `${note}.`), entry.cause ?? '', agreementLine(block)].join(' ')}`
+  const parts = [...blockNotes(block).map((note) => `${note}.`), entry.cause ?? '']
+  const agreement = agreementLine(block)
+  if (agreement) parts.push(agreement)
+  return `- **${entry.title}**, ${fileLine(entry)}. ${parts.join(' ')}`
 }
 
 function groupTable(results: Results): string {
@@ -497,7 +553,7 @@ export function markdown(
   for (const set of SETS) {
     parts.push(
       `### ${SET_NAMES[set]}`,
-      setIntro(results, set),
+      setIntro(results, set, shown.selection),
       countTable(results, set),
       ...afterTable(results, set)
     )
@@ -505,6 +561,7 @@ export function markdown(
   parts.push(
     '## Where Inkbar differs',
     ...differsIntro(results, shown),
+    CMYK_NOTE,
     'The page shows the five drawings of each, and a picture of where Inkbar and one other differ.'
   )
   for (const { set, blocks } of differingSets(results, shown)) {
@@ -516,7 +573,7 @@ export function markdown(
   }
   parts.push(
     '## Hard cases',
-    HARD_INTRO,
+    hardIntro(results, shown),
     pickedBlocks(results, shown, shown.hard).map(blockMarkdown).join('\n'),
     '## Fonts and appearances the file leaves out',
     leftOutIntro(),
@@ -537,7 +594,8 @@ export function markdown(
       .join('\n'),
     '### What the check cannot see',
     ...Object.values(blindSpots(results, shown)),
-    `The comparison tool, with a full account of the method, is in the Inkbar repository: ${TOOL_URL}. The results file has the verdict for every pair of drawings of every page: ${site}rendering/results.json.`
+    `The tool's README gives both samples in full: ${README_URL}.`,
+    `The comparison tool, with a full account of the method, is in the Inkbar repository: ${TOOL_URL}. Its SOURCES.md lists every outside file, and every file left out with the reason: ${SOURCES_URL}. The results file has the verdict for every pair of drawings of every page: ${site}rendering/results.json.`
   )
   return `${parts.join('\n\n')}\n`
 }

@@ -14,11 +14,12 @@ import {
   checkCauses,
   checkLines,
   DEFINITIONS,
+  CMYK_NOTE,
   DIFF_KEY,
   differingSets,
   differsIntro,
   GROUP_NAMES,
-  HARD_INTRO,
+  hardIntro,
   LABELS,
   LEFT_OUT_GROUPS,
   lede,
@@ -34,6 +35,8 @@ import {
   type ShownFile,
   sizeLine,
   TITLE,
+  README_URL,
+  SOURCES_URL,
   TOOL_URL,
 } from '../lib/rendering'
 import { url } from '../lib/url'
@@ -67,7 +70,13 @@ const groups = ['comparable', ...LEFT_OUT_GROUPS] as const
       {SETS.map((set) => (
         <div class="set" data-set={set}>
           <h3>{SET_NAMES[set]}</h3>
-          <p>{setIntro(results, set)}</p>
+          <p>{setIntro(results, set, shown.selection)}</p>
+          {set === 'outside' && (
+            <p>
+              The tool's <a href={SOURCES_URL}>list of sources</a> names every file in the
+              set and every file left out, with the reason.
+            </p>
+          )}
           <CountTable
             results={results}
             set={set}
@@ -86,6 +95,7 @@ const groups = ['comparable', ...LEFT_OUT_GROUPS] as const
         {differsIntro(results, shown).map((line) => (
           <p>{line}</p>
         ))}
+        <p>{CMYK_NOTE}</p>
         <p>{DIFF_KEY}</p>
       </div>
       {differing.map(({ set, blocks }) => (
@@ -104,7 +114,7 @@ const groups = ['comparable', ...LEFT_OUT_GROUPS] as const
     <section class="container" aria-labelledby="hard" data-section="hard">
       <div class="prose">
         <h2 id="hard">Hard cases</h2>
-        <p>{HARD_INTRO}</p>
+        <p>{hardIntro(results, shown)}</p>
       </div>
       <div class="rows">
         {hard.map((block) => (
@@ -181,6 +191,10 @@ const groups = ['comparable', ...LEFT_OUT_GROUPS] as const
       <h3>What the check cannot see</h3>
       <p>{spots.misses}</p>
       <p>{spots.overcalls}</p>
+      <p>
+        {spots.samples} The tool's <a href={README_URL}>README</a> gives both samples in
+        full.
+      </p>
       <p>{spots.caveat}</p>
       <p>
         The <a href={TOOL_URL}>comparison tool</a> is in the Inkbar repository, with a

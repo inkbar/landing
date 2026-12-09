@@ -33,6 +33,7 @@ const drawings = [
 ].map((drawing) => ({ ...drawing, image: picture(drawing.name) }))
 const notes = blockNotes(block)
 const where = fileLine(entry)
+const agreement = agreementLine(block)
 ---
 
 <article class="page-row" id={block.id} aria-labelledby={`${block.id}-title`}>
@@ -59,14 +60,26 @@ const where = fileLine(entry)
             loading="lazy"
             decoding="async"
           />
+          <span class="visually-hidden">, opens the full picture</span>
         </a>
         <figcaption>{label}</figcaption>
       </figure>
     ))}
   </div>
   <p class="cause">{entry.cause}</p>
-  <p class="agree">{agreementLine(block)}</p>
+  {agreement && <p class="agree">{agreement}</p>}
 </article>
+
+<script>
+  // A browser leaves a focused link alone while any of it shows, which can leave the focused
+  // drawing half outside its row on a phone. Bring the whole drawing into view.
+  document.addEventListener('focusin', (event) => {
+    const target = event.target
+    if (target instanceof Element && target.closest('.page-row .drawings')) {
+      target.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    }
+  })
+</script>
 
 <style>
   .page-row {
@@ -128,11 +141,7 @@ const where = fileLine(entry)
       grid-auto-columns: 150px;
       overflow-x: auto;
       overscroll-behavior-x: contain;
-      scroll-snap-type: x proximity;
       padding-bottom: 8px;
-    }
-    figure {
-      scroll-snap-align: start;
     }
   }
   figure {
@@ -142,6 +151,8 @@ const where = fileLine(entry)
     margin: 0;
   }
   figure a {
+    /* Holds the hidden link text, which would otherwise widen the page from inside the row. */
+    position: relative;
     display: block;
     border: 1px solid var(--line);
     border-radius: 4px;
