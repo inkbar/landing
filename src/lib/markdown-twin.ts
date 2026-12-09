@@ -20,7 +20,7 @@ export function twinPath(id: string): string {
 
 /** The note at the top of every twin, and hidden on every page, pointing agents at llms.txt. */
 export function agentNote(site: string): string {
-  return `For AI agents: the full Inkbar documentation index is at ${site}llms.txt. Every docs page is also available as Markdown: replace the trailing slash with \`.md\`, so ${site}docs/quickstart/ becomes ${site}docs/quickstart.md.`
+  return `For agents: the full Inkbar documentation index is at ${site}llms.txt. Every docs page is also available as Markdown: replace the trailing slash with \`.md\`, so ${site}docs/quickstart/ becomes ${site}docs/quickstart.md.`
 }
 
 export interface TwinEntry {

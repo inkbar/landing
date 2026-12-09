@@ -10,7 +10,7 @@ test('Copy as Markdown puts the page Markdown on the clipboard', async ({ page }
   await copy.click()
   await expect(page.locator('[data-markdown-menu] [aria-live]')).toHaveText('Copied')
   const text = await page.evaluate(() => navigator.clipboard.readText())
-  expect(text).toMatch(/^# Search\n\n> For AI agents:/)
+  expect(text).toMatch(/^# Search\n\n> For agents:/)
 })
 
 test('the Markdown menu opens from the keyboard and copies the llms.txt link', async ({
