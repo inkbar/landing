@@ -4,6 +4,11 @@
     "pixelsPerPoint": 2,
     "format": "webp"
   },
+  "selection": {
+    "picked": 121,
+    "byHand": 1,
+    "removed": 48
+  },
   "differs": [
     {
       "set": "fixtures",
@@ -608,7 +613,8 @@
       "title": "Chinese text in embedded fonts",
       "cause": "A cataloguing guide with Chinese characters in embedded CID fonts; all five renderers agree.",
       "source": "http://catdir.loc.gov/catdir/pinyin/romx111.pdf",
-      "group": "standard-fonts"
+      "group": "standard-fonts",
+      "byHand": true
     },
     {
       "set": "fixtures",
