@@ -70,6 +70,7 @@ const hasChangelog = (await getCollection('changelog')).length > 0
           <h2>Project</h2>
           <a href="https://github.com/inkbar/inkbar">GitHub</a>
           {hasChangelog && <a href={url('/changelog/')}>Changelog</a>}
+          <a href={url('/rendering/')}>Rendering comparison</a>
           <a href="https://github.com/inkbar/inkbar/releases">Releases</a>
           <a href="https://github.com/inkbar/inkbar/issues">Issues</a>
           <a href="https://github.com/inkbar/inkbar/blob/main/LICENSE">MIT licence</a>
