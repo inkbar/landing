@@ -227,7 +227,7 @@
       "file": "001957",
       "page": 1,
       "title": "Statistics report with a small seal",
-      "cause": "Inkbar, Poppler and Ghostscript draw the small black-and-white seal in the top corner as solid black dots, and PDF.js and Quartz smooth it into grey.",
+      "cause": "Inkbar and Poppler draw the small seal in the top corner as coarse black and white dots, Ghostscript smooths it and keeps it dark, and PDF.js and Quartz smooth it into a paler grey.",
       "source": "http://www.ojp.usdoj.gov/bjs/pub/pdf/fuo.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -520,7 +520,7 @@
       "file": "001957",
       "page": 1,
       "title": "Statistics report with a small seal",
-      "cause": "Inkbar, Poppler and Ghostscript draw the small black-and-white seal in the top corner as solid black dots, and PDF.js and Quartz smooth it into grey.",
+      "cause": "Inkbar and Poppler draw the small seal in the top corner as coarse black and white dots, Ghostscript smooths it and keeps it dark, and PDF.js and Quartz smooth it into a paler grey.",
       "source": "http://www.ojp.usdoj.gov/bjs/pub/pdf/fuo.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
