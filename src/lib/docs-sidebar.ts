@@ -45,6 +45,7 @@ export const sidebar: SidebarGroup[] = [
       { label: 'Vue', slug: 'docs/frameworks/vue' },
       { label: 'React', slug: 'docs/frameworks/react' },
       { label: 'Svelte', slug: 'docs/frameworks/svelte' },
+      { label: 'Astro', slug: 'docs/frameworks/astro' },
       { label: 'Plain DOM', slug: 'docs/frameworks/plain-dom' },
     ],
   },

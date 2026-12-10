@@ -17,6 +17,7 @@ const docsPaths = [
   '/docs/guides/theming/',
   '/docs/frameworks/vue/',
   '/docs/frameworks/react/',
+  '/docs/frameworks/astro/',
   '/docs/frameworks/plain-dom/',
   '/docs/reference/theme-tokens/',
 ]
