@@ -341,7 +341,7 @@
       "file": "002867",
       "page": 2,
       "title": "Fact sheet with a dotted column rule",
-      "cause": "The dotted rule between the columns is a row of circular dots, drawn as dashes of no length along a straight line given as a curve: Inkbar spaces the dots a little wider, so further down the page they fall out of line with the other four's, which agree with each other.",
+      "cause": "The dotted rule between the columns is a row of round dots, drawn as dashes of no length. Inkbar's PDFium draws each one as a dash 0.1 units long and keeps the gap after it, so its dots sit 1.7% further apart and fall out of line with the other four's further down the page. The other four agree with each other.",
       "source": "http://ndep.nih.gov/diabetes/pubs/KidsTips_What_Spanish.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
