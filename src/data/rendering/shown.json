@@ -14,21 +14,45 @@
         "picked": 121,
         "leftOut": 69,
         "readBeforeDrawing": false,
-        "leftOutShowedDifferences": true
+        "leftOutShowedDifferences": true,
+        "counted": {
+          "pages": 32,
+          "inkbarAgreesWithMost": 28
+        }
       },
       {
         "picked": 120,
         "leftOut": 79,
         "readBeforeDrawing": true,
-        "leftOutShowedDifferences": false
+        "leftOutShowedDifferences": false,
+        "counted": {
+          "pages": 32,
+          "inkbarAgreesWithMost": 26
+        }
       },
       {
         "picked": 121,
         "leftOut": 80,
         "readBeforeDrawing": true,
-        "leftOutShowedDifferences": false
+        "leftOutShowedDifferences": false,
+        "counted": {
+          "pages": 21,
+          "inkbarAgreesWithMost": 17
+        }
       }
-    ]
+    ],
+    "byHandCounted": {
+      "pages": 0,
+      "inkbarAgreesWithMost": 0
+    }
+  },
+  "fixtures": {
+    "pages": 45,
+    "files": 36,
+    "fromPdfium": {
+      "pages": 44,
+      "files": 35
+    }
   },
   "differs": [
     {
@@ -617,12 +641,12 @@
     },
     {
       "set": "fixtures",
-      "file": "corpus-embedpdf-tiling-patterns",
+      "file": "redact-drawing-pattern",
       "page": 1,
-      "title": "Tiling pattern",
-      "cause": "A shape filled with a coloured tiling pattern; all five renderers agree.",
-      "source": "PDFium's test corpus (BSD 3-Clause licence)",
-      "group": "comparable"
+      "title": "Tiling pattern of triangles",
+      "cause": "A square filled with a coloured tiling pattern of small triangles, beside a plain square and a line of text; all five renderers agree.",
+      "source": "generated for Inkbar's tests",
+      "group": "standard-fonts"
     },
     {
       "set": "fixtures",
@@ -713,7 +737,7 @@
       "file": "unembedded-arial",
       "page": 1,
       "title": "Arial named but not embedded",
-      "cause": "The file names Arial without including it, so each renderer sets the line in its own copy and the letter spacing differs between them.",
+      "cause": "The file names Arial without including it, so each renderer sets the line in a copy of its own: the check finds Inkbar's, PDF.js's and Ghostscript's drawings the same, Ghostscript's the same as Quartz's, and Poppler's different from all four.",
       "source": "generated for Inkbar's tests",
       "group": "standard-fonts"
     },
@@ -722,7 +746,7 @@
       "file": "003836",
       "page": 3,
       "title": "Chart in a labour statistics journal",
-      "cause": "The chart title's font is not in the file, so each renderer sets the title in a substitute of its own choosing, and the substitutes differ in style, weight and width.",
+      "cause": "The chart title's font is not in the file, so each renderer sets the title in a substitute of its own choosing; the check finds only PDF.js's and Ghostscript's drawings the same.",
       "source": "http://www.bls.gov/opub/mlr/2001/04/art1full.pdf",
       "group": "other-fonts"
     },
