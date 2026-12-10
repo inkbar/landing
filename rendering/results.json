@@ -1315,7 +1315,7 @@
     },
     {
       "set": "fixtures",
-      "file": "corpus-dashed-lines",
+      "file": "corpus-chrome-type3-text",
       "page": 1,
       "group": "comparable",
       "drawn": [
@@ -1341,7 +1341,7 @@
     },
     {
       "set": "fixtures",
-      "file": "corpus-embedpdf-chrome-type3-text",
+      "file": "corpus-coloured-tiling-patterns",
       "page": 1,
       "group": "comparable",
       "drawn": [
@@ -1367,33 +1367,7 @@
     },
     {
       "set": "fixtures",
-      "file": "corpus-embedpdf-tiling-patterns",
-      "page": 1,
-      "group": "comparable",
-      "drawn": [
-        "inkbar",
-        "pdfjs",
-        "poppler",
-        "ghostscript",
-        "quartz"
-      ],
-      "blank": false,
-      "agree": {
-        "inkbar|pdfjs": true,
-        "inkbar|poppler": true,
-        "inkbar|ghostscript": true,
-        "inkbar|quartz": true,
-        "pdfjs|poppler": true,
-        "pdfjs|ghostscript": true,
-        "pdfjs|quartz": true,
-        "poppler|ghostscript": true,
-        "poppler|quartz": true,
-        "ghostscript|quartz": true
-      }
-    },
-    {
-      "set": "fixtures",
-      "file": "corpus-embedpdf-tiling-patterns",
+      "file": "corpus-coloured-tiling-patterns",
       "page": 2,
       "group": "comparable",
       "drawn": [
@@ -1419,7 +1393,7 @@
     },
     {
       "set": "fixtures",
-      "file": "corpus-embedpdf-tiling-patterns",
+      "file": "corpus-coloured-tiling-patterns",
       "page": 3,
       "group": "comparable",
       "drawn": [
@@ -1436,6 +1410,32 @@
         "inkbar|ghostscript": true,
         "inkbar|quartz": true,
         "pdfjs|poppler": false,
+        "pdfjs|ghostscript": true,
+        "pdfjs|quartz": true,
+        "poppler|ghostscript": true,
+        "poppler|quartz": true,
+        "ghostscript|quartz": true
+      }
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-dashed-lines",
+      "page": 1,
+      "group": "comparable",
+      "drawn": [
+        "inkbar",
+        "pdfjs",
+        "poppler",
+        "ghostscript",
+        "quartz"
+      ],
+      "blank": false,
+      "agree": {
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
+        "pdfjs|poppler": true,
         "pdfjs|ghostscript": true,
         "pdfjs|quartz": true,
         "poppler|ghostscript": true,
