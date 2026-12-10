@@ -322,7 +322,7 @@ Then import the URLs from the virtual module:
 import { assets } from 'virtual:inkbar-assets'
 ```
 
-In development the plugin serves the files from `node_modules`. In a build it copies them into `<outDir>/inkbar/<version>/`, where `<version>` is the installed `@inkbar/core` version, so a file a browser has cached is never served for a later release. The URLs respect your `base`. With a relative `base` such as `./`, the plugin resolves the URLs at runtime from the location of your bundle, so the build works from any path. Pass `inkbar({ assetsDir: 'pdf' })` to use a different directory name in place of `inkbar`.
+In development the plugin serves the files from `node_modules`. In a build it copies them into `<outDir>/inkbar/<version>/`, where `<version>` is the installed `@inkbar/core` version, so a file a browser has cached is never served for a later release. The URLs respect your `base`. With a relative `base` such as `./`, the plugin resolves the URLs at runtime from the location of your bundle, so the build works from any path. Pass `inkbar({ assetsDir: 'pdf' })` to use a different directory name in place of `inkbar`. On an Astro site, add the plugin under `vite` in your Astro config, as [Astro](/docs/frameworks/astro/) shows.
 
 For TypeScript, reference the module declaration once, for example in `env.d.ts`:
 
@@ -6216,6 +6216,110 @@ Components carry state on data attributes, for example `[data-annotation][data-s
 `useReadable(() => readable, fallback)` follows any core readable. It returns an object whose `current` holds the value, or `fallback` while there is none.
 
 Each hook returns an object whose reactive members are getters. Read `useZoom().zoom` in your template or an effect and it tracks. Destructure it (`const { zoom } = useZoom()`) and you copy the value once, so keep the object and read through it.
+
+# Astro
+
+> Add Inkbar's PDF viewer and editor to an Astro site as a Svelte, Vue or React island, with the Vite plugin serving its files.
+
+Astro renders Svelte, Vue and React components as islands, so you use Inkbar in Astro through one of those packages. Pick the framework your site already has. If it has none, Svelte adds the least JavaScript.
+
+## Setup
+
+Install Astro’s integration for your framework, then Inkbar’s packages as the [Quickstart](/docs/quickstart/) shows:
+
+```sh
+pnpm astro add svelte
+pnpm add @inkbar/svelte @inkbar/core @inkbar/theme
+```
+
+Astro builds with Vite, so the Vite plugin from `@inkbar/core/vite` serves Inkbar’s engine, fonts and form script sandbox. Add it under `vite` in your Astro config:
+
+astro.config.mjs
+
+```js
+import svelte from '@astrojs/svelte'
+import { inkbar } from '@inkbar/core/vite'
+import { defineConfig } from 'astro/config'
+
+
+export default defineConfig({
+  integrations: [svelte()],
+  vite: { plugins: [inkbar()] },
+})
+```
+
+For TypeScript, add the virtual module’s types to `src/env.d.ts`:
+
+```ts
+/// <reference types="@inkbar/core/vite/client" />
+```
+
+## The viewer component
+
+Build the viewer in your framework, as its page shows ([Svelte](/docs/frameworks/svelte/), [Vue](/docs/frameworks/vue/), [React](/docs/frameworks/react/)), and import `assets` from `virtual:inkbar-assets` inside the component:
+
+src/components/Editor.svelte
+
+```svelte
+<script lang="ts">
+  import {
+    InkRoot,
+    InkThreadPopover,
+    InkToolbar,
+    InkToolButton,
+    InkViewport,
+  } from '@inkbar/svelte'
+  import { highlightTool, noteTool } from '@inkbar/core/dom'
+  import type { Annotation } from '@inkbar/core'
+  import { assets } from 'virtual:inkbar-assets'
+  import '@inkbar/theme/theme.css'
+
+
+  let { src }: { src: string } = $props()
+
+
+  let annotations = $state.raw<Annotation[]>([])
+  const tools = [highlightTool(), noteTool()]
+</script>
+
+
+<InkRoot src={{ url: src, key: src }} {assets} {tools} bind:annotations>
+  <InkToolbar>
+    <InkToolButton tool="select-text" />
+    <InkToolButton tool="highlight" />
+    <InkToolButton tool="note" />
+  </InkToolbar>
+  <InkViewport />
+  <InkThreadPopover />
+</InkRoot>
+```
+
+## Rendering it on a page
+
+Render the component as an island with a client directive:
+
+src/pages/review\.astro
+
+```astro
+---
+import Editor from '../components/Editor.svelte'
+---
+
+
+<Editor client:only="svelte" src="/contract.pdf" />
+```
+
+`client:only` skips rendering on the server, where the viewer has nothing to show. `client:load` also works, and renders the component’s markup on the server first.
+
+Keep `onChange`, saving and your other handlers inside the component. Astro passes only serializable props to an island, so a function you write in a `.astro` file never reaches it. Pass the island data instead, such as the file’s URL or your document’s ID.
+
+## Builds and deploys
+
+In `astro dev` the plugin serves the files from `node_modules`. In a build it copies them into the client output under `inkbar/<version>/`: that is `dist/` for a static site and `dist/client/` with a server adapter, which serves them with the rest of your client files. The asset URLs follow Astro’s `base`, so a site under `/docs/` loads them from `/docs/inkbar/<version>/`. [Loading assets](/docs/loading-assets/) has the details, and how to serve the files without the plugin.
+
+## Why there is no Astro package
+
+You don’t need one. Astro runs the Vite plugin unchanged and renders the framework packages as they are. A `.astro` wrapper component would run only on the server, so it couldn’t take your handlers, and you would end up writing a framework component anyway.
 
 # Plain DOM
 

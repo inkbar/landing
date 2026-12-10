@@ -40,6 +40,7 @@ Start with the [Introduction](https://inkbar.dev/docs.md) and the [Quickstart](h
 - [Vue](https://inkbar.dev/docs/frameworks/vue.md): Add a PDF viewer and editor to a Vue 3 app with Inkbar's components and composables: toolbars, annotations, forms and redaction.
 - [React](https://inkbar.dev/docs/frameworks/react.md): Add a PDF viewer and editor to a React 19 app with Inkbar's components and hooks: toolbars, annotations, forms and redaction.
 - [Svelte](https://inkbar.dev/docs/frameworks/svelte.md): Add a PDF viewer and editor to a Svelte 5 app with Inkbar's components and hooks: toolbars, annotations, forms and redaction.
+- [Astro](https://inkbar.dev/docs/frameworks/astro.md): Add Inkbar's PDF viewer and editor to an Astro site as a Svelte, Vue or React island, with the Vite plugin serving its files.
 - [Plain DOM](https://inkbar.dev/docs/frameworks/plain-dom.md): Use Inkbar without a framework package, with createViewer and its toolbar controls, or mountViewer for your own chrome.
 
 ## Reference
