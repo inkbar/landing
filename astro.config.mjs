@@ -63,7 +63,7 @@ export default defineConfig({
       plugins: [
         // The rendering comparison is a page of its own, outside the docs, so the validator
         // cannot see it.
-        starlightLinksValidator({ exclude: ['/rendering/'] }),
+        starlightLinksValidator({ exclude: [`${base}rendering/`] }),
         // Writes /llms.txt, /llms-full.txt and /llms-small.txt from the docs, for AI assistants.
         starlightLlmsTxt({
           projectName: 'Inkbar',
