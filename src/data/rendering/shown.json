@@ -186,7 +186,7 @@
       "file": "000162",
       "page": 1,
       "title": "Worksheet with a blue gradient header",
-      "cause": "The blue header bar and the waves along the foot are colour gradients, and each renderer draws their blues a little differently; Poppler and Ghostscript are the only two that agree.",
+      "cause": "The blue header bar and the waves along the foot are colour gradients, and each renderer draws its own shade of blue; Poppler and Ghostscript are the only two that agree.",
       "source": "http://oceanservice.noaa.gov/education/kits/estuaries/lessons/estuary_subrev.pdf",
       "group": "comparable",
       "diffWith": "poppler"
@@ -207,7 +207,7 @@
       "file": "001039",
       "page": 1,
       "title": "Fact sheet with a purple side panel",
-      "cause": "Inkbar and Ghostscript draw the purple of the side panel and the header the same, and PDF.js, Poppler and Quartz each draw a slightly different purple.",
+      "cause": "Inkbar and Ghostscript draw the purple of the side panel and the header the same, and PDF.js, Poppler and Quartz each draw a different shade of purple.",
       "source": "http://www.pueblo.gsa.gov/cic_text/health/genericdrugs/generics.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -217,7 +217,7 @@
       "file": "001039",
       "page": 2,
       "title": "Fact sheet with a purple side panel, page 2",
-      "cause": "Inkbar and Ghostscript draw the purple of the header the same, and PDF.js, Poppler and Quartz each draw a slightly different purple.",
+      "cause": "Inkbar and Ghostscript draw the purple of the header the same, and PDF.js, Poppler and Quartz each draw a different shade of purple.",
       "source": "http://www.pueblo.gsa.gov/cic_text/health/genericdrugs/generics.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -267,7 +267,7 @@
       "file": "002857",
       "page": 1,
       "title": "Booklet cover with an illustration",
-      "cause": "Inkbar and Ghostscript draw the illustration and the yellow-to-purple background in the same colours, and PDF.js, Poppler and Quartz each in slightly different ones.",
+      "cause": "Inkbar and Ghostscript draw the illustration and the yellow-to-purple background in the same colours, and PDF.js, Poppler and Quartz each in different shades.",
       "source": "http://www.fda.gov/opacom/lowlit/sdiabetes_brochure.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -277,7 +277,7 @@
       "file": "002857",
       "page": 2,
       "title": "Booklet page with an illustration",
-      "cause": "Inkbar and Ghostscript draw the illustration's blue shirt the same light blue, and PDF.js, Poppler and Quartz each a slightly different blue.",
+      "cause": "Inkbar and Ghostscript draw the illustration's blue shirt the same light blue, and PDF.js, Poppler and Quartz each a different shade of blue.",
       "source": "http://www.fda.gov/opacom/lowlit/sdiabetes_brochure.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -287,7 +287,7 @@
       "file": "002865",
       "page": 1,
       "title": "Fact sheet with a black header bar",
-      "cause": "The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a slightly bluer black, and Quartz to a darker black.",
+      "cause": "The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a bluer black, and Quartz to a darker black.",
       "source": "http://www.nida.nih.gov/PDF/InfoFacts/Driving-Sp.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -297,7 +297,7 @@
       "file": "002865",
       "page": 2,
       "title": "Fact sheet with a black header bar, page 2",
-      "cause": "The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a slightly bluer black, and Quartz to a darker black.",
+      "cause": "The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a bluer black, and Quartz to a darker black.",
       "source": "http://www.nida.nih.gov/PDF/InfoFacts/Driving-Sp.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -307,7 +307,7 @@
       "file": "002865",
       "page": 3,
       "title": "Fact sheet with a black header bar, page 3",
-      "cause": "The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a slightly bluer black, and Quartz to a darker black.",
+      "cause": "The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a bluer black, and Quartz to a darker black.",
       "source": "http://www.nida.nih.gov/PDF/InfoFacts/Driving-Sp.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -479,7 +479,7 @@
       "file": "000162",
       "page": 1,
       "title": "Worksheet with a blue gradient header",
-      "cause": "The blue header bar and the waves along the foot are colour gradients, and each renderer draws their blues a little differently; Poppler and Ghostscript are the only two that agree.",
+      "cause": "The blue header bar and the waves along the foot are colour gradients, and each renderer draws its own shade of blue; Poppler and Ghostscript are the only two that agree.",
       "source": "http://oceanservice.noaa.gov/education/kits/estuaries/lessons/estuary_subrev.pdf",
       "group": "comparable",
       "diffWith": "poppler"
@@ -500,7 +500,7 @@
       "file": "001039",
       "page": 1,
       "title": "Fact sheet with a purple side panel",
-      "cause": "Inkbar and Ghostscript draw the purple of the side panel and the header the same, and PDF.js, Poppler and Quartz each draw a slightly different purple.",
+      "cause": "Inkbar and Ghostscript draw the purple of the side panel and the header the same, and PDF.js, Poppler and Quartz each draw a different shade of purple.",
       "source": "http://www.pueblo.gsa.gov/cic_text/health/genericdrugs/generics.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -510,7 +510,7 @@
       "file": "001039",
       "page": 2,
       "title": "Fact sheet with a purple side panel, page 2",
-      "cause": "Inkbar and Ghostscript draw the purple of the header the same, and PDF.js, Poppler and Quartz each draw a slightly different purple.",
+      "cause": "Inkbar and Ghostscript draw the purple of the header the same, and PDF.js, Poppler and Quartz each draw a different shade of purple.",
       "source": "http://www.pueblo.gsa.gov/cic_text/health/genericdrugs/generics.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -550,7 +550,7 @@
       "file": "002857",
       "page": 1,
       "title": "Booklet cover with an illustration",
-      "cause": "Inkbar and Ghostscript draw the illustration and the yellow-to-purple background in the same colours, and PDF.js, Poppler and Quartz each in slightly different ones.",
+      "cause": "Inkbar and Ghostscript draw the illustration and the yellow-to-purple background in the same colours, and PDF.js, Poppler and Quartz each in different shades.",
       "source": "http://www.fda.gov/opacom/lowlit/sdiabetes_brochure.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -560,7 +560,7 @@
       "file": "002857",
       "page": 2,
       "title": "Booklet page with an illustration",
-      "cause": "Inkbar and Ghostscript draw the illustration's blue shirt the same light blue, and PDF.js, Poppler and Quartz each a slightly different blue.",
+      "cause": "Inkbar and Ghostscript draw the illustration's blue shirt the same light blue, and PDF.js, Poppler and Quartz each a different shade of blue.",
       "source": "http://www.fda.gov/opacom/lowlit/sdiabetes_brochure.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -570,7 +570,7 @@
       "file": "002865",
       "page": 1,
       "title": "Fact sheet with a black header bar",
-      "cause": "The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a slightly bluer black, and Quartz to a darker black.",
+      "cause": "The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a bluer black, and Quartz to a darker black.",
       "source": "http://www.nida.nih.gov/PDF/InfoFacts/Driving-Sp.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -580,7 +580,7 @@
       "file": "002865",
       "page": 2,
       "title": "Fact sheet with a black header bar, page 2",
-      "cause": "The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a slightly bluer black, and Quartz to a darker black.",
+      "cause": "The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a bluer black, and Quartz to a darker black.",
       "source": "http://www.nida.nih.gov/PDF/InfoFacts/Driving-Sp.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"
@@ -590,7 +590,7 @@
       "file": "002865",
       "page": 3,
       "title": "Fact sheet with a black header bar, page 3",
-      "cause": "The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a slightly bluer black, and Quartz to a darker black.",
+      "cause": "The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a bluer black, and Quartz to a darker black.",
       "source": "http://www.nida.nih.gov/PDF/InfoFacts/Driving-Sp.pdf",
       "group": "comparable",
       "diffWith": "pdfjs"

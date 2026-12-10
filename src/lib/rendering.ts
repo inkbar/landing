@@ -332,7 +332,7 @@ export function checkCauses(shown: ShownFile): void {
 // The copy shared by the page and its twin. Every number in it comes from the data.
 
 export function lede(results: Results): string {
-  return `Inkbar draws PDF pages with its own build of PDFium, compiled to WebAssembly. To compare its drawings with those of other renderers, the first ${countInWords(pagesPerFile(results), 'page')} of every file in two sets were drawn by five renderers: ${list(RENDERERS.map((r) => LABELS[r]))}. A pixel check then compared each pair of drawings of a page. It allows for anti-aliasing and for thin lines drawn at another weight, and two drawings agree when it finds no difference. The counts treat no renderer as the reference: they show which renderers draw a page alike, and say nothing about which drawing is right.`
+  return `Inkbar draws PDF pages with its own build of PDFium, compiled to WebAssembly. Five renderers drew the first ${countInWords(pagesPerFile(results), 'page')} of every file in two sets: ${list(RENDERERS.map((r) => LABELS[r]))}. A pixel check then compared each pair of drawings of a page. It allows for anti-aliasing and for thin lines drawn at another weight, and two drawings agree when it finds no difference. The counts treat no renderer as the reference: they show which renderers draw a page alike, and say nothing about which drawing is right.`
 }
 
 export const DEFINITIONS =
@@ -579,7 +579,7 @@ export function blindSpots(
     overcalls:
       "The check calls some pairs different that a person would call the same: a thick line drawn at another weight, the edge of a large letter a pixel over, a pale seam where two fills meet, an image resampled with softer edges, or a one-pixel line along the page's edge.",
     samples:
-      'A person checked two samples of pairs by eye. Of 30 pairs the check marked the same, the person called 1 different: Ghostscript leaves out two small pale marks on one page. Of 20 pairs still marked different after the check learned to treat thin lines at another weight as the same line, the person called all 20 different. Both samples were taken before the outside set changed, and 21 of the 30 and 19 of the 20 are on files still in the two sets.',
+      'A person checked two samples of pairs by eye. Of 30 pairs the check marked the same, the person called 1 different: Ghostscript leaves out two small pale marks on one page. Of 20 pairs still marked different after the check began treating thin lines at another weight as the same line, the person called all 20 different. Both samples were taken before the outside set changed, and 21 of the 30 and 19 of the 20 are on files still in the two sets.',
     caveat:
       'Agreeing with most is evidence that renderers draw a page alike. Four renderers can share a mistake, and a renderer that stands alone can be the only one that follows the file.',
   }
