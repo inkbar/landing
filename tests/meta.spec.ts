@@ -88,6 +88,7 @@ test('every page has a description that fits a search result', async ({ page }) 
     '/docs/',
     ...sidebar.flatMap(({ items }) => items.map(({ slug }) => `/${slug}/`)),
     ...(hasChangelog ? ['/changelog/'] : []),
+    '/rendering/',
     ...useCasePaths,
   ]
   for (const path of [...new Set(paths)]) {

@@ -1,0 +1,355 @@
+---
+// How Inkbar's drawing compares with four other renderers, at /rendering/. Every number and
+// every sentence about the data comes from src/lib/rendering.ts, which the Markdown twin reads
+// too, over the results and the list of shown pages the comparison tool exports.
+import CountTable from '../components/rendering/CountTable.astro'
+import PageRow from '../components/rendering/PageRow.astro'
+import resultsFile from '../data/rendering/results.json'
+import shownFile from '../data/rendering/shown.json'
+import Landing from '../layouts/Landing.astro'
+import { agentNote, siteUrl } from '../lib/markdown-twin'
+import {
+  afterTable,
+  blindSpots,
+  checkCauses,
+  checkLines,
+  CHOSEN_HEADING,
+  DEFINITIONS,
+  CMYK_NOTE,
+  DIFF_KEY,
+  differingSets,
+  differsIntro,
+  GROUP_NAMES,
+  hardIntro,
+  LABELS,
+  LEFT_OUT_GROUPS,
+  lede,
+  leftOutIntro,
+  machinesLine,
+  pickedBlocks,
+  selectionDetails,
+  RENDERERS,
+  type Results,
+  SET_NAMES,
+  SETS,
+  setIntro,
+  setSummary,
+  type ShownFile,
+  sizeLine,
+  TITLE,
+  README_URL,
+  SOURCES_URL,
+  TOOL_URL,
+} from '../lib/rendering'
+import { url } from '../lib/url'
+
+const results = resultsFile as Results
+const shown = shownFile as ShownFile
+checkCauses(shown)
+const differing = differingSets(results, shown)
+const hard = pickedBlocks(results, shown, shown.hard)
+const leftOut = pickedBlocks(results, shown, shown.leftOut)
+const spots = blindSpots(results, shown)
+const groups = ['comparable', ...LEFT_OUT_GROUPS] as const
+---
+
+<Landing
+  title={`${TITLE} | Inkbar`}
+  description="Five PDF renderers draw the same pages: how often Inkbar's drawing agrees with the others, and every counted page where it differs."
+>
+  <p class="visually-hidden" aria-hidden="true" data-agent-note>
+    {agentNote(siteUrl(import.meta.env.BASE_URL))}
+  </p>
+  <article class="rendering">
+    <header class="container intro">
+      <h1>{TITLE}</h1>
+      <p class="lede">{lede(results)}</p>
+    </header>
+
+    <section class="container prose" aria-labelledby="count">
+      <h2 id="count">The count</h2>
+      <p>{DEFINITIONS}</p>
+      {SETS.map((set) => (
+        <div class="set" data-set={set}>
+          <h3>{SET_NAMES[set]}</h3>
+          {setIntro(results, set, shown.selection, shown.fixtures).map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+          {set === 'outside' && (
+            <p>
+              The rule, every reason a file was left out, the figures for each
+              read-through and the list of sources are under{' '}
+              <a href="#chosen">{CHOSEN_HEADING.toLowerCase()}</a>.
+            </p>
+          )}
+          <CountTable
+            results={results}
+            set={set}
+            size={set === 'outside' ? 'full' : 'small'}
+          />
+          {afterTable(results, set).map((line) => (
+            <p class="after">{line}</p>
+          ))}
+        </div>
+      ))}
+    </section>
+
+    <section class="container" aria-labelledby="differs" data-section="differs">
+      <div class="prose">
+        <h2 id="differs">Where Inkbar differs</h2>
+        {differsIntro(results, shown).map((line) => (
+          <p>{line}</p>
+        ))}
+        <p>{CMYK_NOTE}</p>
+        <p>{DIFF_KEY}</p>
+      </div>
+      {differing.map(({ set, blocks }) => (
+        <div class="rows" data-set={set}>
+          <div class="prose">
+            <h3>{SET_NAMES[set]}</h3>
+            <p>{setSummary(blocks)}</p>
+          </div>
+          {blocks.map((block) => (
+            <PageRow block={block} level={4} />
+          ))}
+        </div>
+      ))}
+    </section>
+
+    <section class="container" aria-labelledby="hard" data-section="hard">
+      <div class="prose">
+        <h2 id="hard">Hard cases</h2>
+        <p>{hardIntro(results, shown)}</p>
+      </div>
+      <div class="rows">
+        {hard.map((block) => (
+          <PageRow block={block} level={3} />
+        ))}
+      </div>
+    </section>
+
+    <section class="container" aria-labelledby="left-out" data-section="left-out">
+      <div class="prose">
+        <h2 id="left-out">Fonts and appearances the file leaves out</h2>
+        <p>{leftOutIntro()}</p>
+        <div class="card">
+          <table class="plain">
+            <caption>Pages drawn, by what the file carries</caption>
+            <thead>
+              <tr>
+                <th scope="col">Group</th>
+                {SETS.map((set) => (
+                  <th scope="col">{SET_NAMES[set]}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {groups.map((group) => (
+                <tr>
+                  <th scope="row">{GROUP_NAMES[group]}</th>
+                  {SETS.map((set) => (
+                    <td>{results.counts[set].groups[group]}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>Examples:</p>
+      </div>
+      <div class="rows">
+        {leftOut.map((block) => (
+          <PageRow block={block} level={3} />
+        ))}
+      </div>
+    </section>
+
+    <section class="container prose measured" aria-labelledby="measured">
+      <h2 id="measured">How this was measured</h2>
+      <div class="card">
+        <table class="plain">
+          <caption>Versions used</caption>
+          <thead>
+            <tr>
+              <th scope="col">Renderer</th>
+              <th scope="col">Version</th>
+            </tr>
+          </thead>
+          <tbody>
+            {RENDERERS.map((renderer) => (
+              <tr>
+                <th scope="row">{LABELS[renderer]}</th>
+                <td>{results.versions[renderer]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>{machinesLine(results)}</p>
+      <p>{sizeLine(shown)}</p>
+      {shown.selection && (
+        <>
+          <h3 id="chosen">{CHOSEN_HEADING}</h3>
+          {selectionDetails(shown.selection).map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+          <p>
+            The tool's <a href={SOURCES_URL}>list of sources</a> names every file in the
+            set and every file left out, with the reason.
+          </p>
+        </>
+      )}
+      <h3>The check</h3>
+      <ul>
+        {checkLines(results, shown).map((line) => (
+          <li>{line}</li>
+        ))}
+      </ul>
+      <h3>What the check cannot see</h3>
+      <p>{spots.misses}</p>
+      <p>{spots.overcalls}</p>
+      <p>
+        {spots.samples} The tool's <a href={README_URL}>README</a> gives both samples in
+        full.
+      </p>
+      <p>{spots.caveat}</p>
+      <p>
+        The <a href={TOOL_URL}>comparison tool</a> is in the Inkbar repository, with a
+        full account of the method. The{' '}
+        <a href={url('/rendering/results.json')}>results file</a> has the verdict for
+        every pair of drawings of every page.
+      </p>
+    </section>
+  </article>
+</Landing>
+
+<style>
+  .rendering {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(56px, 7vw, 88px);
+    padding-block: clamp(48px, 8vw, 112px);
+  }
+  /* Auto margins in a flex column would shrink each container to its content. */
+  .rendering > .container {
+    width: 100%;
+  }
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  h1 {
+    max-width: 16ch;
+    font-size: clamp(40px, 6vw, 76px);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  .lede {
+    max-width: 720px;
+    font-size: clamp(18px, 1.9vw, 20px);
+    line-height: 1.6;
+    color: var(--body);
+  }
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .prose {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .prose > p,
+  .prose > ul,
+  .set > p {
+    max-width: 720px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--body);
+  }
+  h2 {
+    font-size: clamp(28px, 3.4vw, 40px);
+    letter-spacing: -0.02em;
+  }
+  .prose h3 {
+    margin-top: 8px;
+    font-size: 24px;
+    letter-spacing: -0.01em;
+  }
+  .set {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .set > .after {
+    font-size: 16px;
+  }
+  .rows {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .rows + .rows {
+    margin-top: 24px;
+  }
+  .measured ul {
+    margin: 0;
+    padding-left: 1.25em;
+  }
+  .measured li + li {
+    margin-top: 8px;
+  }
+  .prose a {
+    color: var(--ink);
+    text-decoration-color: var(--ballpoint);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 720px;
+    background: var(--sheet);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+  .plain {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+  .plain caption {
+    padding: 14px 16px 10px;
+    text-align: left;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .plain th,
+  .plain td {
+    padding: 10px 16px;
+    text-align: left;
+    vertical-align: top;
+    border-top: 1px solid var(--line);
+  }
+  .plain thead th {
+    border-top: 0;
+    background: var(--paper);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--caption);
+  }
+  .plain tbody th {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .plain td {
+    color: var(--body);
+  }
+</style>

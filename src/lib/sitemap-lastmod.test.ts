@@ -10,6 +10,14 @@ test('a use-case page is dated by its copy and its screenshot', () => {
   ])
 })
 
+test('the rendering comparison is dated by its page, its copy and its data', () => {
+  assert.deepEqual(pageSources('/rendering/'), [
+    'src/pages/rendering.astro',
+    'src/lib/rendering.ts',
+    'src/data/rendering',
+  ])
+})
+
 test('the use-case overview is dated by every page and its own source', () => {
   assert.deepEqual(pageSources('/use-cases/'), [
     'src/content/use-cases',

@@ -1,0 +1,103 @@
+---
+// One set's count: for each renderer, the pages where it agrees with most of the others and
+// the pages where it stands alone, out of the set's counted pages.
+import { caption, countRows, type Results, type SetName } from '../../lib/rendering'
+
+interface Props {
+  results: Results
+  set: SetName
+  /** The fixtures' table sits under the headline one, smaller. */
+  size?: 'full' | 'small'
+}
+
+const { results, set, size = 'full' } = Astro.props
+const rows = countRows(results, set)
+---
+
+<div class:list={['card', size]}>
+  <table class="count" data-set={set}>
+    <caption>{caption(results, set)}</caption>
+    <thead>
+      <tr>
+        <th scope="col">Renderer</th>
+        <th scope="col">Agrees with most</th>
+        <th scope="col">Stands alone</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr data-renderer={row.renderer}>
+          <th scope="row">{row.label}</th>
+          <td>
+            <span data-agrees>{row.agreesWithMost}</span> of <span data-of>{row.of}</span>
+          </td>
+          <td data-alone>{row.standsAlone}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .card {
+    width: 100%;
+    max-width: 560px;
+    background: var(--sheet);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    /* Rounds the corners the cells would otherwise square off. */
+    overflow: hidden;
+  }
+  .count {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  caption {
+    padding: 16px 20px 12px;
+    text-align: left;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  th,
+  td {
+    padding: 12px 20px;
+    text-align: left;
+    border-top: 1px solid var(--line);
+  }
+  thead th {
+    border-top: 0;
+    background: var(--paper);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--caption);
+  }
+  tbody th {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  td {
+    color: var(--body);
+  }
+  td:not(:first-child),
+  thead th:not(:first-child) {
+    text-align: right;
+  }
+  .full {
+    font-size: 18px;
+  }
+  .small {
+    max-width: 480px;
+    font-size: 16px;
+  }
+  .small th,
+  .small td {
+    padding: 8px 16px;
+  }
+  .small caption {
+    padding: 12px 16px 8px;
+    font-size: 18px;
+  }
+</style>

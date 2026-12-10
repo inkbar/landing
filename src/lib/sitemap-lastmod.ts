@@ -17,6 +17,9 @@ const landingSources = [
 export function pageSources(path: string, root = '.'): string[] {
   if (path === '/') return landingSources
   if (path === '/changelog/') return ['src/content/changelog']
+  if (path === '/rendering/') {
+    return ['src/pages/rendering.astro', 'src/lib/rendering.ts', 'src/data/rendering']
+  }
   if (path === '/use-cases/')
     return ['src/content/use-cases', 'src/pages/use-cases/index.astro']
   const useCase = /^\/use-cases\/([a-z-]+)\/$/.exec(path)?.[1]

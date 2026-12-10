@@ -61,7 +61,9 @@ export default defineConfig({
       ],
       editLink: { baseUrl: 'https://github.com/inkbar/landing/edit/main/' },
       plugins: [
-        starlightLinksValidator(),
+        // The rendering comparison is a page of its own, outside the docs, so the validator
+        // cannot see it.
+        starlightLinksValidator({ exclude: [`${base}rendering/`] }),
         // Writes /llms.txt, /llms-full.txt and /llms-small.txt from the docs, for AI assistants.
         starlightLlmsTxt({
           projectName: 'Inkbar',
@@ -94,6 +96,12 @@ export default defineConfig({
               label: 'Sandbox',
               url: 'https://sandbox.inkbar.dev',
               description: 'the viewers running on a sample document',
+            },
+            {
+              label: 'Rendering comparison',
+              url: `${site}rendering.md`,
+              description:
+                'how often Inkbar draws a page as four other PDF renderers do, and every page where it differs',
             },
             ...(hasChangelog
               ? [

@@ -1,0 +1,763 @@
+{
+  "images": {
+    "maxWidth": 612,
+    "pixelsPerPoint": 2,
+    "format": "webp"
+  },
+  "selection": {
+    "picked": 362,
+    "byHand": 1,
+    "byHandLeftOut": 0,
+    "removed": 228,
+    "passes": [
+      {
+        "picked": 121,
+        "leftOut": 69,
+        "readBeforeDrawing": false,
+        "leftOutShowedDifferences": true,
+        "counted": {
+          "pages": 32,
+          "inkbarAgreesWithMost": 28
+        }
+      },
+      {
+        "picked": 120,
+        "leftOut": 79,
+        "readBeforeDrawing": true,
+        "leftOutShowedDifferences": false,
+        "counted": {
+          "pages": 32,
+          "inkbarAgreesWithMost": 26
+        }
+      },
+      {
+        "picked": 121,
+        "leftOut": 80,
+        "readBeforeDrawing": true,
+        "leftOutShowedDifferences": false,
+        "counted": {
+          "pages": 21,
+          "inkbarAgreesWithMost": 17
+        }
+      }
+    ],
+    "byHandCounted": {
+      "pages": 0,
+      "inkbarAgreesWithMost": 0
+    }
+  },
+  "fixtures": {
+    "pages": 45,
+    "files": 36,
+    "fromPdfium": {
+      "pages": 44,
+      "files": 35
+    }
+  },
+  "differs": [
+    {
+      "set": "fixtures",
+      "file": "corpus-bug-1258968",
+      "page": 1,
+      "title": "Pattern fill under a soft mask",
+      "cause": "A path filled with a pattern and stroked: Inkbar and PDF.js stroke the outline and leave the inside pale, and Poppler, Ghostscript and Quartz fill the shape solid black.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable",
+      "diffWith": "poppler"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-bug-1399",
+      "page": 1,
+      "title": "Dashed hairlines and a red square",
+      "cause": "Inkbar, PDF.js and Ghostscript draw the dashed lines and the red square alike, Poppler draws the lines heavier, and Quartz draws the square's outline black.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable",
+      "diffWith": "poppler"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-bug-1469",
+      "page": 1,
+      "title": "One image drawn with three filters",
+      "cause": "Inkbar, PDF.js and Ghostscript draw the three images alike, Poppler draws the third as noise, and Quartz leaves out the red blocks.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable",
+      "diffWith": "poppler"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-bug-1883",
+      "page": 1,
+      "title": "Arrows on a damaged page",
+      "cause": "A file that needs repair before it opens: Inkbar, PDF.js and Poppler draw two red arrows, Quartz draws them black, and Ghostscript draws nothing.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable",
+      "diffWith": "ghostscript"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-bug-1883",
+      "page": 2,
+      "title": "Arrows on a damaged page turned 90 degrees",
+      "cause": "Inkbar and Poppler draw a right and a down arrow in red, PDF.js two down arrows in red, Quartz two down arrows in black, and Ghostscript nothing.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-bug-1883",
+      "page": 3,
+      "title": "Arrows on a damaged page turned 180 degrees",
+      "cause": "Inkbar and Poppler draw a left and a right arrow in red, PDF.js two left arrows in red, Quartz two left arrows in black, and Ghostscript nothing.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-bug-42270471",
+      "page": 1,
+      "title": "Fill in an ICC colour space",
+      "cause": "Inkbar and Ghostscript draw the square the same dark red, PDF.js draws it darker, and Poppler and Quartz leave it out.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable",
+      "diffWith": "poppler"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-bug-557320961",
+      "page": 1,
+      "title": "CMYK image with the Multiply blend mode",
+      "cause": "Inkbar, Poppler and Ghostscript convert the four CMYK squares to the same colours, PDF.js draws them lighter, and Quartz smooths the small image into gradients.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-jpxdecode",
+      "page": 1,
+      "title": "JPEG 2000 test chart",
+      "cause": "No two renderers agree on the right-hand images: Inkbar draws a pale square over each, Ghostscript a darker one, PDF.js leaves one out and draws another black, Poppler scrambles their colours, and Quartz blurs them.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-matte",
+      "page": 1,
+      "title": "Images with a soft mask and a matte colour",
+      "cause": "Inkbar and Poppler draw the upper images in brownish greys, PDF.js and Ghostscript draw them pink, and Quartz leaves them out.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-pattern-fill",
+      "page": 1,
+      "title": "Squares filled with a CMYK pattern",
+      "cause": "Inkbar, Poppler and Ghostscript draw the four squares the same red, PDF.js draws an orange red, and Quartz draws them black.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-shade",
+      "page": 1,
+      "title": "Every kind of shading",
+      "cause": "No two renderers agree: Inkbar is closest to PDF.js and shades some mesh patches in other colours, Poppler and Ghostscript turn some patches orange, white or black, and Quartz leaves part of the mesh out and draws noise in another part.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-shade-tensor",
+      "page": 1,
+      "title": "Patch mesh shadings",
+      "cause": "No two renderers agree: Inkbar and Poppler draw the same shapes with different edge pixels, PDF.js and Ghostscript draw two small shapes as diamonds, and Quartz draws them another way again.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-smask-blend",
+      "page": 1,
+      "title": "Soft mask with the Screen blend mode",
+      "cause": "Inkbar and Poppler draw a grey bar, PDF.js draws a grey and a black square, and Ghostscript and Quartz draw nothing.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable",
+      "diffWith": "ghostscript"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-transfer-function",
+      "page": 2,
+      "title": "Images under a transfer function",
+      "cause": "Inkbar, PDF.js and Ghostscript draw the same panels, Poppler lightens one panel and shows a letter the others hide, and Quartz draws other colours throughout.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable",
+      "diffWith": "poppler"
+    },
+    {
+      "set": "outside",
+      "file": "000162",
+      "page": 1,
+      "title": "Worksheet with a blue gradient header",
+      "cause": "The blue header bar and the waves along the foot are colour gradients, and each renderer draws its own shade of blue; Poppler and Ghostscript are the only two that agree.",
+      "source": "http://oceanservice.noaa.gov/education/kits/estuaries/lessons/estuary_subrev.pdf",
+      "group": "comparable",
+      "diffWith": "poppler"
+    },
+    {
+      "set": "outside",
+      "file": "000355",
+      "page": 1,
+      "title": "Leaflet printed over a full-page photograph",
+      "cause": "The photograph fills the page: PDF.js, Ghostscript and Quartz draw the last column of pixels along its right-hand edge darker than Inkbar and Poppler do, a line one pixel wide at the size the check compared and too thin to show in these reduced pictures.",
+      "source": "http://www.ssa.gov/medicareoutreach2/Pursepill-RU.pdf",
+      "group": "comparable",
+      "diffWith": "pdfjs",
+      "diffTooFine": true
+    },
+    {
+      "set": "outside",
+      "file": "001039",
+      "page": 1,
+      "title": "Fact sheet with a purple side panel",
+      "cause": "Inkbar and Ghostscript draw the purple of the side panel and the header the same, and PDF.js, Poppler and Quartz each draw a different shade of purple.",
+      "source": "http://www.pueblo.gsa.gov/cic_text/health/genericdrugs/generics.pdf",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "outside",
+      "file": "001039",
+      "page": 2,
+      "title": "Fact sheet with a purple side panel, page 2",
+      "cause": "Inkbar and Ghostscript draw the purple of the header the same, and PDF.js, Poppler and Quartz each draw a different shade of purple.",
+      "source": "http://www.pueblo.gsa.gov/cic_text/health/genericdrugs/generics.pdf",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "outside",
+      "file": "001957",
+      "page": 1,
+      "title": "Statistics report with a small seal",
+      "cause": "Inkbar and Poppler draw the small seal in the top corner as coarse black and white dots, Ghostscript smooths it and keeps it dark, and PDF.js and Quartz smooth it into a paler grey.",
+      "source": "http://www.ojp.usdoj.gov/bjs/pub/pdf/fuo.pdf",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "outside",
+      "file": "001989",
+      "page": 1,
+      "title": "Leaflet with a green panel",
+      "cause": "Inkbar, PDF.js and Ghostscript draw the page alike, and Ghostscript's drawing also agrees with Poppler's, which draws the green panel a little yellower; Quartz draws the panel a little darker.",
+      "source": "http://www.state.gov/documents/organization/105827.pdf",
+      "group": "comparable",
+      "diffWith": "poppler"
+    },
+    {
+      "set": "outside",
+      "file": "001989",
+      "page": 2,
+      "title": "Leaflet with green icons",
+      "cause": "Inkbar, PDF.js and Ghostscript draw the small green icons alike, Poppler draws them a yellower green, and Quartz a little darker.",
+      "source": "http://www.state.gov/documents/organization/105827.pdf",
+      "group": "comparable",
+      "diffWith": "poppler"
+    },
+    {
+      "set": "outside",
+      "file": "002853",
+      "page": 1,
+      "title": "Question and answer sheet with a yellow column",
+      "cause": "The yellow column is a CMYK colour: Inkbar, Poppler and Ghostscript convert it to the same strong yellow, and PDF.js and Quartz to paler ones.",
+      "source": "http://www.cdc.gov/vaccines/events/niiw/2008/downloads/f_provider-qa-color-sp.pdf",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "outside",
+      "file": "002857",
+      "page": 1,
+      "title": "Booklet cover with an illustration",
+      "cause": "Inkbar and Ghostscript draw the illustration and the yellow-to-purple background in the same colours, and PDF.js, Poppler and Quartz each in different shades.",
+      "source": "http://www.fda.gov/opacom/lowlit/sdiabetes_brochure.pdf",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "outside",
+      "file": "002857",
+      "page": 2,
+      "title": "Booklet page with an illustration",
+      "cause": "Inkbar and Ghostscript draw the illustration's blue shirt the same light blue, and PDF.js, Poppler and Quartz each a different shade of blue.",
+      "source": "http://www.fda.gov/opacom/lowlit/sdiabetes_brochure.pdf",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "outside",
+      "file": "002865",
+      "page": 1,
+      "title": "Fact sheet with a black header bar",
+      "cause": "The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a bluer black, and Quartz to a darker black.",
+      "source": "http://www.nida.nih.gov/PDF/InfoFacts/Driving-Sp.pdf",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "outside",
+      "file": "002865",
+      "page": 2,
+      "title": "Fact sheet with a black header bar, page 2",
+      "cause": "The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a bluer black, and Quartz to a darker black.",
+      "source": "http://www.nida.nih.gov/PDF/InfoFacts/Driving-Sp.pdf",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "outside",
+      "file": "002865",
+      "page": 3,
+      "title": "Fact sheet with a black header bar, page 3",
+      "cause": "The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a bluer black, and Quartz to a darker black.",
+      "source": "http://www.nida.nih.gov/PDF/InfoFacts/Driving-Sp.pdf",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "outside",
+      "file": "002867",
+      "page": 2,
+      "title": "Fact sheet with a dotted column rule",
+      "cause": "The dotted rule between the columns is a row of circular dots, drawn as dashes of no length along a straight line given as a curve: Inkbar spaces the dots a little wider, so further down the page they fall out of line with the other four's, which agree with each other.",
+      "source": "http://ndep.nih.gov/diabetes/pubs/KidsTips_What_Spanish.pdf",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    }
+  ],
+  "split": [
+    {
+      "set": "fixtures",
+      "file": "corpus-bug-1258968",
+      "page": 1,
+      "title": "Pattern fill under a soft mask",
+      "cause": "A path filled with a pattern and stroked: Inkbar and PDF.js stroke the outline and leave the inside pale, and Poppler, Ghostscript and Quartz fill the shape solid black.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable",
+      "diffWith": "poppler"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-bug-1399",
+      "page": 1,
+      "title": "Dashed hairlines and a red square",
+      "cause": "Inkbar, PDF.js and Ghostscript draw the dashed lines and the red square alike, Poppler draws the lines heavier, and Quartz draws the square's outline black.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable",
+      "diffWith": "poppler"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-bug-1469",
+      "page": 1,
+      "title": "One image drawn with three filters",
+      "cause": "Inkbar, PDF.js and Ghostscript draw the three images alike, Poppler draws the third as noise, and Quartz leaves out the red blocks.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable",
+      "diffWith": "poppler"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-bug-1883",
+      "page": 1,
+      "title": "Arrows on a damaged page",
+      "cause": "A file that needs repair before it opens: Inkbar, PDF.js and Poppler draw two red arrows, Quartz draws them black, and Ghostscript draws nothing.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable",
+      "diffWith": "ghostscript"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-bug-1883",
+      "page": 2,
+      "title": "Arrows on a damaged page turned 90 degrees",
+      "cause": "Inkbar and Poppler draw a right and a down arrow in red, PDF.js two down arrows in red, Quartz two down arrows in black, and Ghostscript nothing.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-bug-1883",
+      "page": 3,
+      "title": "Arrows on a damaged page turned 180 degrees",
+      "cause": "Inkbar and Poppler draw a left and a right arrow in red, PDF.js two left arrows in red, Quartz two left arrows in black, and Ghostscript nothing.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-bug-42270471",
+      "page": 1,
+      "title": "Fill in an ICC colour space",
+      "cause": "Inkbar and Ghostscript draw the square the same dark red, PDF.js draws it darker, and Poppler and Quartz leave it out.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable",
+      "diffWith": "poppler"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-bug-557320961",
+      "page": 1,
+      "title": "CMYK image with the Multiply blend mode",
+      "cause": "Inkbar, Poppler and Ghostscript convert the four CMYK squares to the same colours, PDF.js draws them lighter, and Quartz smooths the small image into gradients.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-jpxdecode",
+      "page": 1,
+      "title": "JPEG 2000 test chart",
+      "cause": "No two renderers agree on the right-hand images: Inkbar draws a pale square over each, Ghostscript a darker one, PDF.js leaves one out and draws another black, Poppler scrambles their colours, and Quartz blurs them.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-matte",
+      "page": 1,
+      "title": "Images with a soft mask and a matte colour",
+      "cause": "Inkbar and Poppler draw the upper images in brownish greys, PDF.js and Ghostscript draw them pink, and Quartz leaves them out.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-pattern-fill",
+      "page": 1,
+      "title": "Squares filled with a CMYK pattern",
+      "cause": "Inkbar, Poppler and Ghostscript draw the four squares the same red, PDF.js draws an orange red, and Quartz draws them black.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-shade",
+      "page": 1,
+      "title": "Every kind of shading",
+      "cause": "No two renderers agree: Inkbar is closest to PDF.js and shades some mesh patches in other colours, Poppler and Ghostscript turn some patches orange, white or black, and Quartz leaves part of the mesh out and draws noise in another part.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-shade-tensor",
+      "page": 1,
+      "title": "Patch mesh shadings",
+      "cause": "No two renderers agree: Inkbar and Poppler draw the same shapes with different edge pixels, PDF.js and Ghostscript draw two small shapes as diamonds, and Quartz draws them another way again.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-smask-blend",
+      "page": 1,
+      "title": "Soft mask with the Screen blend mode",
+      "cause": "Inkbar and Poppler draw a grey bar, PDF.js draws a grey and a black square, and Ghostscript and Quartz draw nothing.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable",
+      "diffWith": "ghostscript"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-transfer-function",
+      "page": 2,
+      "title": "Images under a transfer function",
+      "cause": "Inkbar, PDF.js and Ghostscript draw the same panels, Poppler lightens one panel and shows a letter the others hide, and Quartz draws other colours throughout.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable",
+      "diffWith": "poppler"
+    },
+    {
+      "set": "outside",
+      "file": "000162",
+      "page": 1,
+      "title": "Worksheet with a blue gradient header",
+      "cause": "The blue header bar and the waves along the foot are colour gradients, and each renderer draws its own shade of blue; Poppler and Ghostscript are the only two that agree.",
+      "source": "http://oceanservice.noaa.gov/education/kits/estuaries/lessons/estuary_subrev.pdf",
+      "group": "comparable",
+      "diffWith": "poppler"
+    },
+    {
+      "set": "outside",
+      "file": "000355",
+      "page": 1,
+      "title": "Leaflet printed over a full-page photograph",
+      "cause": "The photograph fills the page: PDF.js, Ghostscript and Quartz draw the last column of pixels along its right-hand edge darker than Inkbar and Poppler do, a line one pixel wide at the size the check compared and too thin to show in these reduced pictures.",
+      "source": "http://www.ssa.gov/medicareoutreach2/Pursepill-RU.pdf",
+      "group": "comparable",
+      "diffWith": "pdfjs",
+      "diffTooFine": true
+    },
+    {
+      "set": "outside",
+      "file": "001039",
+      "page": 1,
+      "title": "Fact sheet with a purple side panel",
+      "cause": "Inkbar and Ghostscript draw the purple of the side panel and the header the same, and PDF.js, Poppler and Quartz each draw a different shade of purple.",
+      "source": "http://www.pueblo.gsa.gov/cic_text/health/genericdrugs/generics.pdf",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "outside",
+      "file": "001039",
+      "page": 2,
+      "title": "Fact sheet with a purple side panel, page 2",
+      "cause": "Inkbar and Ghostscript draw the purple of the header the same, and PDF.js, Poppler and Quartz each draw a different shade of purple.",
+      "source": "http://www.pueblo.gsa.gov/cic_text/health/genericdrugs/generics.pdf",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "outside",
+      "file": "001957",
+      "page": 1,
+      "title": "Statistics report with a small seal",
+      "cause": "Inkbar and Poppler draw the small seal in the top corner as coarse black and white dots, Ghostscript smooths it and keeps it dark, and PDF.js and Quartz smooth it into a paler grey.",
+      "source": "http://www.ojp.usdoj.gov/bjs/pub/pdf/fuo.pdf",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "outside",
+      "file": "001989",
+      "page": 2,
+      "title": "Leaflet with green icons",
+      "cause": "Inkbar, PDF.js and Ghostscript draw the small green icons alike, Poppler draws them a yellower green, and Quartz a little darker.",
+      "source": "http://www.state.gov/documents/organization/105827.pdf",
+      "group": "comparable",
+      "diffWith": "poppler"
+    },
+    {
+      "set": "outside",
+      "file": "002853",
+      "page": 1,
+      "title": "Question and answer sheet with a yellow column",
+      "cause": "The yellow column is a CMYK colour: Inkbar, Poppler and Ghostscript convert it to the same strong yellow, and PDF.js and Quartz to paler ones.",
+      "source": "http://www.cdc.gov/vaccines/events/niiw/2008/downloads/f_provider-qa-color-sp.pdf",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "outside",
+      "file": "002857",
+      "page": 1,
+      "title": "Booklet cover with an illustration",
+      "cause": "Inkbar and Ghostscript draw the illustration and the yellow-to-purple background in the same colours, and PDF.js, Poppler and Quartz each in different shades.",
+      "source": "http://www.fda.gov/opacom/lowlit/sdiabetes_brochure.pdf",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "outside",
+      "file": "002857",
+      "page": 2,
+      "title": "Booklet page with an illustration",
+      "cause": "Inkbar and Ghostscript draw the illustration's blue shirt the same light blue, and PDF.js, Poppler and Quartz each a different shade of blue.",
+      "source": "http://www.fda.gov/opacom/lowlit/sdiabetes_brochure.pdf",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "outside",
+      "file": "002865",
+      "page": 1,
+      "title": "Fact sheet with a black header bar",
+      "cause": "The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a bluer black, and Quartz to a darker black.",
+      "source": "http://www.nida.nih.gov/PDF/InfoFacts/Driving-Sp.pdf",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "outside",
+      "file": "002865",
+      "page": 2,
+      "title": "Fact sheet with a black header bar, page 2",
+      "cause": "The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a bluer black, and Quartz to a darker black.",
+      "source": "http://www.nida.nih.gov/PDF/InfoFacts/Driving-Sp.pdf",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    },
+    {
+      "set": "outside",
+      "file": "002865",
+      "page": 3,
+      "title": "Fact sheet with a black header bar, page 3",
+      "cause": "The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a bluer black, and Quartz to a darker black.",
+      "source": "http://www.nida.nih.gov/PDF/InfoFacts/Driving-Sp.pdf",
+      "group": "comparable",
+      "diffWith": "pdfjs"
+    }
+  ],
+  "hard": [
+    {
+      "set": "fixtures",
+      "file": "corpus-alpha-composite",
+      "page": 1,
+      "title": "Blend modes at partial opacity",
+      "cause": "Overlapping fills with the Screen and Normal blend modes at partial opacity; all five renderers agree.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-bug-1845",
+      "page": 1,
+      "title": "Image with a soft mask and an even-odd clip",
+      "cause": "Images, one with its own soft mask, under an even-odd clip; all five renderers agree.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable"
+    },
+    {
+      "set": "fixtures",
+      "file": "redact-drawing-pattern",
+      "page": 1,
+      "title": "Tiling pattern of triangles",
+      "cause": "A square filled with a coloured tiling pattern of small triangles, beside a plain square and a line of text; all five renderers agree.",
+      "source": "generated for Inkbar's tests",
+      "group": "standard-fonts"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-radial-shading-point-at-center",
+      "page": 1,
+      "title": "Radial shading",
+      "cause": "A radial shading whose inner circle is a point at the centre of the outer one; all five renderers agree.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-gradient-pattern-stroke-order",
+      "page": 1,
+      "title": "Gradient used to fill and to stroke",
+      "cause": "An axial shading pattern used to fill and to stroke the same shapes; all five renderers agree.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable"
+    },
+    {
+      "set": "fixtures",
+      "file": "redact-mask-group-past-mark",
+      "page": 1,
+      "title": "Soft mask drawn from a transparency group",
+      "cause": "A blue band painted through a soft mask whose transparency group draws a placeholder word; all five renderers agree.",
+      "source": "generated for Inkbar's tests",
+      "group": "standard-fonts"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-rectangles-multi-pages",
+      "page": 2,
+      "title": "Page turned 90 degrees",
+      "cause": "A page with /Rotate 90, drawn at its own rotation; all five renderers agree.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable"
+    },
+    {
+      "set": "outside",
+      "file": "002188",
+      "page": 1,
+      "title": "Scanned technical report cover",
+      "cause": "A scanned cover page with stamps and a library label; Inkbar agrees with each of the other four, and Poppler and Quartz differ a little from each other.",
+      "source": "http://ntrs.nasa.gov/archive/nasa/casi.ntrs.nasa.gov/19930082840_1993082840.pdf",
+      "group": "other-fonts"
+    },
+    {
+      "set": "outside",
+      "file": "001955",
+      "page": 2,
+      "title": "Chinese text in embedded fonts",
+      "cause": "A cataloguing guide with Chinese characters in embedded CID fonts; all five renderers agree.",
+      "source": "http://catdir.loc.gov/catdir/pinyin/romx111.pdf",
+      "group": "standard-fonts",
+      "byHand": true
+    },
+    {
+      "set": "fixtures",
+      "file": "text-vertical",
+      "page": 1,
+      "title": "Vertical Japanese text",
+      "cause": "A column of Japanese written top to bottom in an embedded font; Inkbar, PDF.js, Ghostscript and Quartz agree, and Poppler leaves the column out.",
+      "source": "generated for Inkbar's tests",
+      "group": "standard-fonts"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-bug-1396264",
+      "page": 1,
+      "title": "JPEG 2000 image",
+      "cause": "A JPEG 2000 image; Inkbar, Poppler, Ghostscript and Quartz agree, and PDF.js draws it as stripes.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable"
+    },
+    {
+      "set": "fixtures",
+      "file": "corpus-bug-1976",
+      "page": 1,
+      "title": "Image with a soft mask drawn from a form",
+      "cause": "An image with its own soft mask, drawn from a form; Inkbar, PDF.js, Ghostscript and Quartz agree, and Poppler draws a flat olive square.",
+      "source": "PDFium's test corpus (BSD 3-Clause licence)",
+      "group": "comparable"
+    }
+  ],
+  "leftOut": [
+    {
+      "set": "fixtures",
+      "file": "unembedded-arial",
+      "page": 1,
+      "title": "Arial named but not embedded",
+      "cause": "The file names Arial without including it, so each renderer sets the line in a copy of its own: the check finds Inkbar's, PDF.js's and Ghostscript's drawings the same, Ghostscript's the same as Quartz's, and Poppler's different from all four.",
+      "source": "generated for Inkbar's tests",
+      "group": "standard-fonts"
+    },
+    {
+      "set": "outside",
+      "file": "003836",
+      "page": 3,
+      "title": "Chart in a labour statistics journal",
+      "cause": "The chart title's font is not in the file, so each renderer sets the title in a substitute of its own choosing; the check finds only PDF.js's and Ghostscript's drawings the same.",
+      "source": "http://www.bls.gov/opub/mlr/2001/04/art1full.pdf",
+      "group": "other-fonts"
+    },
+    {
+      "set": "fixtures",
+      "file": "annotated-shapes",
+      "page": 1,
+      "title": "Annotations with no appearance",
+      "cause": "The annotations carry no drawing of their own, so each renderer draws them its own way: PDF.js leaves out the text box's border and part of the triangle, Quartz leaves out the triangle, and only Inkbar draws the ink line as a smooth curve.",
+      "source": "generated for Inkbar's tests",
+      "group": "no-appearance"
+    }
+  ]
+}
