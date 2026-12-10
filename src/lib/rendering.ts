@@ -242,8 +242,10 @@ export interface PageBlock {
   id: string
   pictures: Picture[]
   diff?: { with: Renderer; label: string; name: string; alt: string }
-  /** In place of a difference picture too fine to show. */
+  /** In place of a difference picture not copied. */
   diffNote?: string
+  /** The difference picture's marks are too small to show in a row: link it, with a note. */
+  diffTooFine?: true
   /** The renderers whose drawing agrees with Inkbar's, in RENDERERS order. */
   agreeWithInkbar: Renderer[]
   /** No renderer agrees with three of the other four. */
@@ -293,9 +295,11 @@ export function pageBlock(
       alt: `${LABELS[renderer]}: ${page}`,
     })),
     ...(entry.diffWith &&
-      entry.diffTooFine && {
-        diffNote: entry.diffHidden ? DIFF_HIDDEN : DIFF_TOO_FINE,
-      }),
+      entry.diffTooFine &&
+      entry.diffHidden && { diffNote: DIFF_HIDDEN }),
+    ...(entry.diffWith &&
+      entry.diffTooFine &&
+      !entry.diffHidden && { diffTooFine: true as const }),
     ...(entry.diffWith &&
       !entry.diffHidden && {
         diff: {
@@ -353,14 +357,57 @@ export function checkCauses(shown: ShownFile): void {
 
 /**
  * Figures from earlier runs that the current results cannot give, as the comparison tool's
- * README records them ("The counts now" and "Inkbar on the outside files, pass by pass").
+ * README records them ("The counts now" and "Inkbar on the outside files, pass by pass"). The
+ * first pass's come from the run of 2026-12-08 with Inkbar 0.20.0, after the thin-line rule, and
+ * the same drawings less the files each read-through left out (`results-before-larger.json`).
  */
 export const RECORDED = {
   /** With Inkbar 0.20.0 Inkbar stood alone on one counted fixture page; 0.21.0 fixed it. */
   fixedFault: { engine: '0.20.0', fixedIn: '0.21.0' },
-  /** The first pass's 122 files before any was left out, drawn with Inkbar 0.20.0. */
-  firstPassBefore: { engine: '0.20.0', pages: 90, inkbarAgreesWithMost: 78 },
+  firstPass: {
+    engine: '0.20.0',
+    /** The first pass's 122 files before any was left out. */
+    before: { pages: 90, inkbarAgreesWithMost: 78 },
+    /** The 48 files the read-through of the text left out. */
+    textLeftOut: { files: 48, pages: 41, inkbarAgreesWithMost: 40 },
+    /** The 21 files the look at the drawings left out. */
+    drawingsLeftOut: { files: 21, pages: 17, inkbarAgreesWithMost: 10 },
+    /** The 53 files kept, drawn with 0.20.0; the results give them with the current engine. */
+    kept: { pages: 32, inkbarAgreesWithMost: 28 },
+  },
 } as const
+
+/**
+ * The first pass's recorded figures, checked against `counted`, the results' figures for the
+ * files kept. Throws unless the files left out account for the difference and the files kept
+ * give the same figures as with the earlier engine.
+ */
+function firstPassFigures(counted: Tally) {
+  const { before, textLeftOut, drawingsLeftOut, kept, engine } = RECORDED.firstPass
+  const differs = (t: Tally) => t.pages - t.inkbarAgreesWithMost
+  if (
+    before.pages - textLeftOut.pages - drawingsLeftOut.pages !== kept.pages ||
+    before.inkbarAgreesWithMost -
+      textLeftOut.inkbarAgreesWithMost -
+      drawingsLeftOut.inkbarAgreesWithMost !==
+      kept.inkbarAgreesWithMost ||
+    counted.pages !== kept.pages ||
+    counted.inkbarAgreesWithMost !== kept.inkbarAgreesWithMost
+  ) {
+    throw new Error(
+      `the recorded first-pass figures do not lead to the ${counted.inkbarAgreesWithMost} of ${counted.pages} the results give`
+    )
+  }
+  return {
+    engine,
+    before,
+    textLeftOut,
+    drawingsLeftOut: { ...drawingsLeftOut, differs: differs(drawingsLeftOut) },
+    /** Pages where Inkbar differed before the look at the drawings. */
+    differedBeforeLook: differs(before) - differs(textLeftOut),
+    kept: counted,
+  }
+}
 
 export function lede(results: Results): string {
   return `Inkbar draws PDF pages with its own build of PDFium, compiled to WebAssembly. Five renderers drew the first ${countInWords(pagesPerFile(results), 'page')} of every file in two sets: ${list(RENDERERS.map((r) => LABELS[r]))}. A pixel check then compared each pair of drawings of a page. It allows for anti-aliasing and for thin lines drawn at another weight, and two drawings agree when it finds no difference. The counts treat no renderer as the reference: they show which renderers draw a page alike, and say nothing about which drawing is right.`
@@ -419,22 +466,27 @@ export function setIntro(
       (pass) =>
         `Of the ${pass.name} pass's ${pass.picked} files, ${pass.leftOut} ${pass.leftOut === 1 ? 'was' : 'were'} left out after all five renderers had drawn them${pass.leftOutShowedDifferences ? ', and those files included pages where a renderer other than Inkbar stood alone and pages where Inkbar differed' : ''}.`
     )
-  const [first, ...later] = passes
-  if (first?.counted && later.every((pass) => pass.counted) && !first.readBeforeDrawing) {
-    const was = RECORDED.firstPassBefore
-    const laterPages = sum(later.map((pass) => pass.counted?.pages ?? 0))
-    const laterMost = sum(later.map((pass) => pass.counted?.inkbarAgreesWithMost ?? 0))
+  const [first] = passes
+  if (first?.counted && !first.readBeforeDrawing) {
+    const { drawingsLeftOut } = firstPassFigures(first.counted)
     timing.push(
-      `Before any file was left out, Inkbar ${was.engine} agreed with most on ${was.inkbarAgreesWithMost} of the first pass's ${was.pages} counted pages. On the first pass's files kept, Inkbar agrees with most on ${first.counted.inkbarAgreesWithMost} of their ${first.counted.pages} counted pages, and on the files of the later passes on ${laterMost} of their ${laterPages}.`
+      `${drawingsLeftOut.files} of them were left out after a look at their drawings; they held ${drawingsLeftOut.pages} counted pages, and Inkbar differed on ${drawingsLeftOut.differs} of those.`
     )
   }
   if (before.length > 0) {
     timing.push(
       `The files of the ${list(before.map((pass) => pass.name))} ${before.length === 1 ? 'pass' : 'passes'} were read, with Poppler's drawings of their pages, before any other renderer drew them or any comparison was made: ${list(before.map((pass) => `${pass.leftOut} of the ${pass.name} pass's ${pass.picked}`))} ${before.length === 1 && before[0]?.leftOut === 1 ? 'was' : 'were'} left out then.`
     )
+    if (before.every((pass) => pass.counted)) {
+      const pages = sum(before.map((pass) => pass.counted?.pages ?? 0))
+      const most = sum(before.map((pass) => pass.counted?.inkbarAgreesWithMost ?? 0))
+      timing.push(
+        `On ${before.length === 1 ? 'that pass' : 'those passes'}' files kept, Inkbar agrees with most on ${most} of their ${pages} counted pages.`
+      )
+    }
   }
   return [
-    `${count(facts.files, 'file')} from GovDocs1, a public collection of documents from United States government web sites: ${size}. A fixed rule picked the files from PDF files on federal sites, in ${countInWords(passes.length, 'pass', 'passes')}${added}. ${capital(count(removed, 'file'))} ${removed === 1 ? 'was' : 'were'} left out for what the documents contain and who wrote them; how a renderer drew a file was not a reason.`,
+    `${count(facts.files, 'file')} from GovDocs1, a public collection of documents from United States government web sites: ${size}. A fixed rule picked the files from PDF files on federal sites, in ${countInWords(passes.length, 'pass', 'passes')}${added}. ${capital(count(removed, 'file'))} ${removed === 1 ? 'was' : 'were'} left out for what the documents contain and who wrote them.`,
     timing.join(' '),
   ]
 }
@@ -442,6 +494,14 @@ export function setIntro(
 /** How the outside files were chosen, in full, for the section on how this was measured. */
 export function selectionDetails(selection: Selection): string[] {
   const { byHand, byHandLeftOut, passes } = selection
+  const [first] = passes
+  const figures: string[] = []
+  if (first?.counted && !first.readBeforeDrawing) {
+    const was = firstPassFigures(first.counted)
+    figures.push(
+      `Before any file was left out, Inkbar ${was.engine} agreed with most on ${was.before.inkbarAgreesWithMost} of the first pass's ${was.before.pages} counted pages. The read-through of the text left out ${was.textLeftOut.pages} counted pages, and Inkbar agreed with most on ${was.textLeftOut.inkbarAgreesWithMost} of them. The look at the drawings left out ${was.drawingsLeftOut.pages} more, and Inkbar differed on ${was.drawingsLeftOut.differs} of them, ${was.drawingsLeftOut.differs} of the ${was.differedBeforeLook} pages where it differed before that look. On the ${was.kept.pages} that remain it agrees with most on ${was.kept.inkbarAgreesWithMost}, with Inkbar ${was.engine} and with the version measured here. The tool's list of sources, below, gives the reason for each file left out, and how a renderer drew a file was not one of them.`
+    )
+  }
   const handLeftOut =
     byHandLeftOut === 0
       ? ''
@@ -452,8 +512,9 @@ export function selectionDetails(selection: Selection): string[] {
       : ` To these, ${count(byHand, 'file')} ${byHand === 1 ? 'was' : 'were'} added by hand, for a feature the rule's picks lacked${handLeftOut}.`
   return [
     `The rule takes the PDF files on federal sites that are under a size limit, not encrypted and carry no copyright notice, and picks among them at even intervals by name. It ran ${countInWords(passes.length, 'time')}, each time from a different starting point, and picked ${list(passes.map((pass) => String(pass.picked)))} files.${added}`,
-    'Files were left out when they are not works of the federal government or their authorship was unclear, when they name private individuals, when they name members of staff, most with direct contact details, when they show photographs of people, when they carry third-party material or a restrictive marking, and when they could not be confirmed fit to publish. Those were the reasons used; how a renderer drew a file was not one of them.',
+    'Files were left out when they are not works of the federal government or their authorship was unclear, when they name private individuals, when they name members of staff, most with direct contact details, when they show photographs of people, when they carry third-party material or a restrictive marking, and when they could not be confirmed fit to publish.',
     'Federal Register notices whose only finding was the official contact block every notice carries were kept, because the agency prints that contact for the public to use.',
+    ...figures,
   ]
 }
 
@@ -529,13 +590,14 @@ export const CMYK_NOTE =
 
 export const CHOSEN_HEADING = 'How the outside files were chosen'
 /** Under the outside set's introduction in the twin; the page links to the section. */
-const CHOSEN_POINTER = `The rule, every reason a file was left out and the list of sources are under "${CHOSEN_HEADING}" below.`
+const CHOSEN_POINTER = `The rule, every reason a file was left out, the figures for each read-through and the list of sources are under "${CHOSEN_HEADING}" below.`
 
 export const DIFF_HIDDEN =
   'The difference shows at the size the check compared and not in a reduced picture, so no picture of it is shown.'
 
-export const DIFF_TOO_FINE =
-  'The reduced picture shows no mark. Open the full-size picture to see the difference.'
+/** Links a difference picture whose marks are too small to show in a row. */
+export const diffTooFineNote = (width: number) =>
+  `The difference picture, ${width} px wide; its marks are faint there and too small to show in this row.`
 
 export const DIFF_KEY =
   "The picture after the five drawings marks where Inkbar's drawing and one other differ, over a faded copy of Inkbar's: red where they differ after a blur, blue where a pixel has nothing like it within a pixel in the other drawing, and orange where flat areas differ in colour. The marks can be a few pixels wide, too small to see here, so open the picture to look for them."
@@ -676,12 +738,19 @@ function countTable(results: Results, set: SetName): string {
   ].join('\n')
 }
 
-function blockMarkdown(block: PageBlock): string {
+function blockMarkdown(block: PageBlock, site: string, picture?: PictureAddress): string {
   const { entry } = block
   const parts = [...blockNotes(block).map((note) => `${note}.`), entry.cause ?? '']
   const agreement = agreementLine(block)
   if (agreement) parts.push(agreement)
   if (block.diffNote) parts.push(block.diffNote)
+  if (block.diffTooFine && block.diff) {
+    if (!picture) throw new Error(`the twin needs the address of ${block.diff.name}`)
+    const { src, width } = picture(block.diff.name)
+    parts.push(
+      `The difference picture is ${width} px wide, and its marks are faint there: ${new URL(src, site).href}`
+    )
+  }
   return `- **${entry.title}**, ${fileLine(entry)}. ${parts.join(' ')}`
 }
 
@@ -696,7 +765,12 @@ function groupTable(results: Results): string {
   ].join('\n')
 }
 
+/** Where the built site serves a picture the export wrote, and its width. */
+export type PictureAddress = (name: string) => { src: string; width: number }
+
 export interface MarkdownOptions {
+  /** The built pictures' addresses; needed to link a difference picture too fine for a row. */
+  picture?: PictureAddress
   /** The site's absolute URL, ending in a slash. */
   site?: string
   /** The note for agents, quoted under the heading. */
@@ -707,7 +781,7 @@ export interface MarkdownOptions {
 export function markdown(
   results: Results,
   shown: ShownFile,
-  { site = 'https://inkbar.dev/', note }: MarkdownOptions = {}
+  { site = 'https://inkbar.dev/', note, picture }: MarkdownOptions = {}
 ): string {
   checkCauses(shown)
   const parts: string[] = [`# ${TITLE}`]
@@ -732,18 +806,22 @@ export function markdown(
     parts.push(
       `### ${SET_NAMES[set]}`,
       setSummary(blocks),
-      blocks.map(blockMarkdown).join('\n')
+      blocks.map((block) => blockMarkdown(block, site, picture)).join('\n')
     )
   }
   parts.push(
     '## Hard cases',
     hardIntro(results, shown),
-    pickedBlocks(results, shown, shown.hard).map(blockMarkdown).join('\n'),
+    pickedBlocks(results, shown, shown.hard)
+      .map((block) => blockMarkdown(block, site, picture))
+      .join('\n'),
     '## Fonts and appearances the file leaves out',
     leftOutIntro(),
     groupTable(results),
     'Examples:',
-    pickedBlocks(results, shown, shown.leftOut).map(blockMarkdown).join('\n'),
+    pickedBlocks(results, shown, shown.leftOut)
+      .map((block) => blockMarkdown(block, site, picture))
+      .join('\n'),
     '## How this was measured',
     [
       '| Renderer | Version |',

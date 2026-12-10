@@ -5,7 +5,13 @@
 import type { ImageMetadata } from 'astro'
 import { Image } from 'astro:assets'
 
-import { agreementLine, blockNotes, fileLine, type PageBlock } from '../../lib/rendering'
+import {
+  agreementLine,
+  blockNotes,
+  diffTooFineNote,
+  fileLine,
+  type PageBlock,
+} from '../../lib/rendering'
 
 interface Props {
   block: PageBlock
@@ -51,14 +57,14 @@ const agreement = agreementLine(block)
   <div class="drawings">
     {drawings.map(({ image, label, alt, diff }) => (
       <figure class:list={{ diff }}>
-        {diff && block.diffNote ? (
-          // The reduced picture would look blank: say so, and link the full-size picture.
+        {diff && block.diffTooFine ? (
+          // The marks would not show at a row's size: say so, and link the picture.
           <a
             href={image.src}
             class="diff-note"
             style={`aspect-ratio: ${image.width} / ${image.height}`}
           >
-            {block.diffNote}
+            {diffTooFineNote(image.width)}
           </a>
         ) : (
           <a href={image.src}>

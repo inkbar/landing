@@ -17,6 +17,7 @@ import {
   markdown,
   pageBlock,
   RECORDED,
+  diffTooFineNote,
   pictureName,
   RENDERERS,
   setFacts,
@@ -28,6 +29,9 @@ import {
   type ShownEntry,
   type ShownFile,
 } from './rendering.ts'
+
+/** Stands in for the built site's picture addresses. */
+const picture = (name: string) => ({ src: `/_astro/${name}`, width: 612 })
 
 const results = resultsFile as Results
 const shown = shownFile as ShownFile
@@ -171,7 +175,7 @@ test('differingSets refuses a split page that is not listed as differing', () =>
 })
 
 test('markdown carries the heading, both tables, every differing page and the versions', () => {
-  const text = markdown(results, shown)
+  const text = markdown(results, shown, { picture })
   assert.match(text, /^# How Inkbar draws PDFs, compared\n/)
   for (const set of ['outside', 'fixtures'] as const) {
     for (const row of countRows(results, set)) {
@@ -201,7 +205,12 @@ test('markdown refuses a differing page with no cause', () => {
   const [first, ...rest] = shown.differs
   assert.ok(first)
   assert.throws(
-    () => markdown(results, { ...shown, differs: [{ ...first, cause: '' }, ...rest] }),
+    () =>
+      markdown(
+        results,
+        { ...shown, differs: [{ ...first, cause: '' }, ...rest] },
+        { picture }
+      ),
     new RegExp(`missing cause: ${first.file} page ${first.page}`)
   )
 })
@@ -218,8 +227,8 @@ test('the outside set leads with how its files were chosen, pass by pass, from t
   for (const pass of selection.passes) {
     assert.match(text, new RegExp(`\\b${pass.leftOut}\\b`))
   }
-  assert.match(text, /how a renderer drew a file was not a reason/)
-  assert.doesNotMatch(text, /never for how/)
+  // Kept only beside the figures for each read-through, where a reader can weigh it.
+  assert.doesNotMatch(text, /how a renderer drew|never for how/)
   assert.doesNotMatch(text, /Federal Register|restrictive marking|size limit/)
 })
 
@@ -486,15 +495,36 @@ test("the first pass's figures: recorded before any file left, and from the data
     (n, pass) => n + (pass.counted?.inkbarAgreesWithMost ?? 0),
     0
   )
-  const text = setIntro(results, 'outside', selection).join(' ')
-  const before = RECORDED.firstPassBefore
+  const was = RECORDED.firstPass
+  const lead = setIntro(results, 'outside', selection).join(' ')
   for (const figure of [
-    `${before.inkbarAgreesWithMost} of the first pass's ${before.pages} counted pages`,
-    `${first.counted.inkbarAgreesWithMost} of their ${first.counted.pages}`,
-    `${laterMost} of their ${laterPages}`,
+    `${was.drawingsLeftOut.files} of them were left out after a look at their drawings; they held ${was.drawingsLeftOut.pages} counted pages, and Inkbar differed on ${was.drawingsLeftOut.pages - was.drawingsLeftOut.inkbarAgreesWithMost} of those.`,
+    `Inkbar agrees with most on ${laterMost} of their ${laterPages} counted pages.`,
   ]) {
-    assert.ok(text.includes(figure), figure)
+    assert.ok(lead.includes(figure), figure)
   }
+  assert.doesNotMatch(lead, /on \d+ of their \d+ counted pages, and on/)
+  const details = selectionDetails(selection).join(' ')
+  for (const figure of [
+    `Before any file was left out, Inkbar ${was.engine} agreed with most on ${was.before.inkbarAgreesWithMost} of the first pass's ${was.before.pages} counted pages.`,
+    `The read-through of the text left out ${was.textLeftOut.pages} counted pages, and Inkbar agreed with most on ${was.textLeftOut.inkbarAgreesWithMost} of them.`,
+    `The look at the drawings left out ${was.drawingsLeftOut.pages} more, and Inkbar differed on 7 of them, 7 of the 11 pages where it differed before that look.`,
+    `On the ${first.counted.pages} that remain it agrees with most on ${first.counted.inkbarAgreesWithMost}, with Inkbar ${was.engine} and with the version measured here.`,
+  ]) {
+    assert.ok(details.includes(figure), figure)
+  }
+  assert.match(details, /how a renderer drew a file was not one of them/)
+  // The recorded figures must lead to what the results give for the files kept.
+  assert.throws(
+    () =>
+      selectionDetails({
+        ...selection,
+        passes: selection.passes.map((pass, i) =>
+          i === 0 ? { ...pass, counted: { pages: 33, inkbarAgreesWithMost: 28 } } : pass
+        ),
+      }),
+    /recorded first-pass figures do not lead to/
+  )
 })
 
 test('the differing pages say where Inkbar agrees with none but does not stand alone', () => {
@@ -520,15 +550,29 @@ test('the samples sentence says where the still-different pairs come from', () =
   assert.match(blindSpots(results, shown).samples, /19 of the 20 are on test files/)
 })
 
-test('a difference too fine for the reduced picture links the full-size one, with a note', () => {
+test('a difference too fine for a row links the difference picture, saying how wide it is', () => {
   const blocks = differingSets(results, shown).flatMap(({ blocks }) => blocks)
   const fine = blocks.find((block) => block.entry.diffTooFine)
   assert.ok(fine)
   assert.ok(fine.diff)
+  assert.equal(fine.diffTooFine, true)
+  assert.equal(fine.diffNote, undefined)
   assert.equal(
-    fine.diffNote,
-    'The reduced picture shows no mark. Open the full-size picture to see the difference.'
+    diffTooFineNote(612),
+    'The difference picture, 612 px wide; its marks are faint there and too small to show in this row.'
   )
+  const text = markdown(results, shown, { picture, site: 'https://inkbar.dev/' })
+  assert.ok(
+    text.includes(
+      `The difference picture is 612 px wide, and its marks are faint there: https://inkbar.dev/_astro/${fine.diff.name}`
+    ),
+    'the twin links the difference picture'
+  )
+  assert.doesNotMatch(
+    text,
+    /reduced picture shows no mark|Open the full-size picture|in this row/
+  )
+  assert.throws(() => markdown(results, shown), /needs the address of/)
   const hidden = pageBlock(
     { ...results, pages: [page({ agree: agreeAll(false) })] },
     entry({ diffWith: 'pdfjs', diffTooFine: true, diffHidden: true }),
@@ -542,6 +586,6 @@ test('a difference too fine for the reduced picture links the full-size one, wit
 })
 
 test('no shown fixture name carries another product name', () => {
-  const text = markdown(results, shown)
+  const text = markdown(results, shown, { picture })
   assert.doesNotMatch(text, /embedpdf/i)
 })

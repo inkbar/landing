@@ -61,10 +61,10 @@ test('every differing page is shown once, with its five drawings', async ({ page
       RENDERERS.length + (entry.diffWith && !tooFine ? 1 : 0)
     )
     if (tooFine && !hidden) {
-      // The reduced picture would look blank, so a note links the full-size one.
+      // A reduced picture would look blank, so a note links the difference picture.
       const note = block.locator('a.diff-note')
       await expect(note).toHaveText(
-        'The reduced picture shows no mark. Open the full-size picture to see the difference.'
+        /^The difference picture, \d+ px wide; its marks are faint there and too small to show in this row\.$/
       )
       await expect(note).toHaveAttribute('href', /\.webp$/)
     }
