@@ -8,6 +8,8 @@ Inkbar is a PDF viewer and editor for the browser, with form filling, annotation
 
 To see it before you install anything, open the [sandbox](https://sandbox.inkbar.dev). It runs the Vue, React, Svelte and plain DOM viewers on a sample document, and you can drop in your own PDF. The file stays in your browser.
 
+To see how its drawing of a page compares with four other PDF renderers, read [How Inkbar draws PDFs, compared](https://inkbar.dev/rendering/).
+
 ## What it does today
 
 | Area              | Available now                                                                                                                                                                                                                                                                                |

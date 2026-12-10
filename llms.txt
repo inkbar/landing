@@ -63,4 +63,5 @@ Start with the [Introduction](https://inkbar.dev/docs.md) and the [Quickstart](h
 
 - [Source code](https://github.com/inkbar/inkbar): the TypeScript source, issues and releases
 - [Sandbox](https://sandbox.inkbar.dev): the viewers running on a sample document
+- [Rendering comparison](https://inkbar.dev/rendering.md): how often Inkbar draws a page as four other PDF renderers do, and every page where it differs
 - [Changelog](https://inkbar.dev/changelog.md): what each release added, newest first
