@@ -56,14 +56,17 @@ test('every differing page is shown once, with its five drawings', async ({ page
       ).toHaveCount(1)
     }
     const tooFine = 'diffTooFine' in entry && entry.diffTooFine === true
+    const hidden = 'diffHidden' in entry && entry.diffHidden === true
     await expect(block.locator('img')).toHaveCount(
       RENDERERS.length + (entry.diffWith && !tooFine ? 1 : 0)
     )
-    await expect(block.locator('.diff-note')).toHaveCount(tooFine ? 1 : 0)
-    if (tooFine) {
-      await expect(block.locator('.diff-note')).toHaveText(
-        'The difference is too fine to show at this size.'
+    if (tooFine && !hidden) {
+      // The reduced picture would look blank, so a note links the full-size one.
+      const note = block.locator('a.diff-note')
+      await expect(note).toHaveText(
+        'The reduced picture shows no mark. Open the full-size picture to see the difference.'
       )
+      await expect(note).toHaveAttribute('href', /\.webp$/)
     }
   }
   const noMajority = page.locator('[data-section="differs"] .notes li', {
@@ -180,4 +183,14 @@ test('the outside files link from their introduction to how they were chosen', a
   await link.click()
   await expect(page.locator('#chosen')).toBeInViewport()
   await expect(page.locator('#chosen ~ p').first()).toContainText('size limit')
+})
+
+test('no fixture name carrying another product name is on the page or its twin', async ({
+  page,
+  request,
+}) => {
+  await page.goto('/rendering/')
+  expect(await page.content()).not.toMatch(/embedpdf/i)
+  const twin = await request.get('/rendering.md')
+  expect(await twin.text()).not.toMatch(/embedpdf/i)
 })

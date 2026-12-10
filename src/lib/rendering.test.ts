@@ -16,6 +16,7 @@ import {
   LABELS,
   markdown,
   pageBlock,
+  RECORDED,
   pictureName,
   RENDERERS,
   setFacts,
@@ -217,7 +218,8 @@ test('the outside set leads with how its files were chosen, pass by pass, from t
   for (const pass of selection.passes) {
     assert.match(text, new RegExp(`\\b${pass.leftOut}\\b`))
   }
-  assert.match(text, /never for how any renderer drew them/)
+  assert.match(text, /how a renderer drew a file was not a reason/)
+  assert.doesNotMatch(text, /never for how/)
   assert.doesNotMatch(text, /Federal Register|restrictive marking|size limit/)
 })
 
@@ -241,7 +243,8 @@ test('how the outside files were chosen gives the rule, every reason and the Fed
   ]) {
     assert.match(text, reason)
   }
-  assert.match(text, /Files were left out for those reasons alone/)
+  assert.match(text, /how a renderer drew a file was not one of them/)
+  assert.doesNotMatch(text, /those reasons alone/)
   assert.match(
     text,
     /Federal Register notices whose only finding was the official contact block every notice carries were kept/
@@ -329,7 +332,7 @@ test('the outside set refuses a selection that does not add up', () => {
 })
 
 test("the fixtures' introduction does not name the renderers the limits were set with", () => {
-  const text = setIntro(results, 'fixtures', shown.selection).join(' ')
+  const text = setIntro(results, 'fixtures', shown.selection, shown.fixtures).join(' ')
   assert.match(text, /comparing two renderers/)
   assert.doesNotMatch(text, /PDF\.js|Poppler|Ghostscript|Quartz/)
 })
@@ -432,19 +435,113 @@ test('fileLocation names the file and page without the source', () => {
   )
 })
 
-test('a page whose difference is too fine to show has no difference picture, and says so', () => {
-  const block = pageBlock(
+test("the fixtures' introduction gives the share of counted pages from PDFium's tests, from the data", () => {
+  const share = shown.fixtures
+  assert.ok(share)
+  assert.equal(share.pages, setFacts(results, 'fixtures').counted)
+  const text = setIntro(results, 'fixtures', shown.selection, share).join(' ')
+  assert.ok(
+    text.includes(
+      `${share.fromPdfium.pages} of the ${share.pages} counted pages, on ${share.fromPdfium.files} of the ${share.files} files with a counted page, come from them`
+    ),
+    text
+  )
+  assert.match(
+    text,
+    /An earlier run with Inkbar 0\.20\.0 found Inkbar standing alone on one of these pages; that fault was fixed in 0\.21\.0 before this run\./
+  )
+  assert.throws(
+    () => setIntro(results, 'fixtures', shown.selection, undefined),
+    /no PDFium share/
+  )
+  assert.throws(
+    () =>
+      setIntro(results, 'fixtures', shown.selection, {
+        ...share,
+        pages: share.pages + 1,
+      }),
+    /PDFium share does not match/
+  )
+})
+
+test("the first pass's figures: recorded before any file left, and from the data after", () => {
+  const selection = shown.selection
+  assert.ok(selection)
+  // The tallies the export wrote add up to the counts in the results.
+  const tallies = [
+    ...selection.passes.map((pass) => pass.counted),
+    selection.byHandCounted,
+  ]
+  const sum = (key: 'pages' | 'inkbarAgreesWithMost') =>
+    tallies.reduce((total, tally) => total + (tally?.[key] ?? Number.NaN), 0)
+  assert.equal(sum('pages'), results.counts.outside.pages)
+  assert.equal(
+    sum('inkbarAgreesWithMost'),
+    results.counts.outside.byRenderer.inkbar.agreesWithMost
+  )
+  const [first, ...later] = selection.passes
+  assert.ok(first?.counted)
+  const laterPages = later.reduce((n, pass) => n + (pass.counted?.pages ?? 0), 0)
+  const laterMost = later.reduce(
+    (n, pass) => n + (pass.counted?.inkbarAgreesWithMost ?? 0),
+    0
+  )
+  const text = setIntro(results, 'outside', selection).join(' ')
+  const before = RECORDED.firstPassBefore
+  for (const figure of [
+    `${before.inkbarAgreesWithMost} of the first pass's ${before.pages} counted pages`,
+    `${first.counted.inkbarAgreesWithMost} of their ${first.counted.pages}`,
+    `${laterMost} of their ${laterPages}`,
+  ]) {
+    assert.ok(text.includes(figure), figure)
+  }
+})
+
+test('the differing pages say where Inkbar agrees with none but does not stand alone', () => {
+  const text = differsIntro(results, shown).join(' ')
+  let none = 0
+  for (const page of results.pages) {
+    const counts = page.group === 'comparable' && page.drawn.length === RENDERERS.length
+    const agreeing = RENDERERS.slice(1).filter((r) => page.agree[`inkbar|${r}`]).length
+    if (counts && agreeing === 0) none += 1
+  }
+  assert.ok(text.includes(`agrees with none of the others on ${none} of them`), text)
+})
+
+test('the differing pages refuse a list that does not match the counts', () => {
+  const [, ...rest] = shown.differs
+  assert.throws(
+    () => differsIntro(results, { ...shown, differs: rest, split: [] }),
+    /do not match the counts/
+  )
+})
+
+test('the samples sentence says where the still-different pairs come from', () => {
+  assert.match(blindSpots(results, shown).samples, /19 of the 20 are on test files/)
+})
+
+test('a difference too fine for the reduced picture links the full-size one, with a note', () => {
+  const blocks = differingSets(results, shown).flatMap(({ blocks }) => blocks)
+  const fine = blocks.find((block) => block.entry.diffTooFine)
+  assert.ok(fine)
+  assert.ok(fine.diff)
+  assert.equal(
+    fine.diffNote,
+    'The reduced picture shows no mark. Open the full-size picture to see the difference.'
+  )
+  const hidden = pageBlock(
     { ...results, pages: [page({ agree: agreeAll(false) })] },
-    entry({ diffWith: 'pdfjs', diffTooFine: true }),
+    entry({ diffWith: 'pdfjs', diffTooFine: true, diffHidden: true }),
     new Set()
   )
-  assert.equal(block.diff, undefined)
-  assert.equal(block.diffNote, 'The difference is too fine to show at this size.')
-  const plain = pageBlock(
-    { ...results, pages: [page({ agree: agreeAll(false) })] },
-    entry({ diffWith: 'pdfjs' }),
-    new Set()
+  assert.equal(hidden.diff, undefined)
+  assert.match(
+    hidden.diffNote ?? '',
+    /at the size the check compared and not in a reduced picture/
   )
-  assert.ok(plain.diff)
-  assert.equal(plain.diffNote, undefined)
+})
+
+test('no shown fixture name carries another product name', () => {
+  const text = markdown(results, shown)
+  assert.doesNotMatch(text, /embedpdf/i)
 })

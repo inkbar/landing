@@ -54,8 +54,10 @@ export interface ShownEntry {
   diffWith?: Renderer
   /** The file was added to its set by hand, outside the selection rule. */
   byHand?: boolean
-  /** The difference picture shows no mark at the size the page shows it, so it was not copied. */
+  /** The difference picture shows no mark at the size a row shows it. */
   diffTooFine?: boolean
+  /** Nor at the size the page copies, so the picture was not copied. */
+  diffHidden?: boolean
 }
 /** One pass of the selection rule. */
 export interface Pass {
@@ -68,6 +70,18 @@ export interface Pass {
    * alone and pages where Inkbar differed.
    */
   leftOutShowedDifferences: boolean
+  /** The pass's counted pages now, and those where Inkbar agrees with most. */
+  counted?: Tally
+}
+export interface Tally {
+  pages: number
+  inkbarAgreesWithMost: number
+}
+/** The fixtures' counted pages and files, and those from PDFium's own tests. */
+export interface PdfiumShare {
+  pages: number
+  files: number
+  fromPdfium: { pages: number; files: number }
 }
 /** How the outside set was chosen. */
 export interface Selection {
@@ -80,10 +94,12 @@ export interface Selection {
   /** Files left out after a read-through, from those picked or added. */
   removed: number
   passes: Pass[]
+  byHandCounted?: Tally
 }
 export interface ShownFile {
   images: { maxWidth: number; pixelsPerPoint: number; format: string }
   selection?: Selection
+  fixtures?: PdfiumShare
   differs: ShownEntry[]
   split: ShownEntry[]
   hard: ShownEntry[]
@@ -276,9 +292,12 @@ export function pageBlock(
       name: pictureName(entry, renderer),
       alt: `${LABELS[renderer]}: ${page}`,
     })),
-    ...(entry.diffWith && entry.diffTooFine && { diffNote: DIFF_TOO_FINE }),
     ...(entry.diffWith &&
-      !entry.diffTooFine && {
+      entry.diffTooFine && {
+        diffNote: entry.diffHidden ? DIFF_HIDDEN : DIFF_TOO_FINE,
+      }),
+    ...(entry.diffWith &&
+      !entry.diffHidden && {
         diff: {
           with: entry.diffWith,
           label: `Inkbar against ${LABELS[entry.diffWith]}`,
@@ -329,7 +348,19 @@ export function checkCauses(shown: ShownFile): void {
   }
 }
 
-// The copy shared by the page and its twin. Every number in it comes from the data.
+// The copy shared by the page and its twin. Every number in it comes from the data, except the
+// figures in RECORDED and the eye-check samples in blindSpots, which earlier runs recorded.
+
+/**
+ * Figures from earlier runs that the current results cannot give, as the comparison tool's
+ * README records them ("The counts now" and "Inkbar on the outside files, pass by pass").
+ */
+export const RECORDED = {
+  /** With Inkbar 0.20.0 Inkbar stood alone on one counted fixture page; 0.21.0 fixed it. */
+  fixedFault: { engine: '0.20.0', fixedIn: '0.21.0' },
+  /** The first pass's 122 files before any was left out, drawn with Inkbar 0.20.0. */
+  firstPassBefore: { engine: '0.20.0', pages: 90, inkbarAgreesWithMost: 78 },
+} as const
 
 export function lede(results: Results): string {
   return `Inkbar draws PDF pages with its own build of PDFium, compiled to WebAssembly. Five renderers drew the first ${countInWords(pagesPerFile(results), 'page')} of every file in two sets: ${list(RENDERERS.map((r) => LABELS[r]))}. A pixel check then compared each pair of drawings of a page. It allows for anti-aliasing and for thin lines drawn at another weight, and two drawings agree when it finds no difference. The counts treat no renderer as the reference: they show which renderers draw a page alike, and say nothing about which drawing is right.`
@@ -346,13 +377,21 @@ export const DEFINITIONS =
 export function setIntro(
   results: Results,
   set: SetName,
-  selection: Selection | undefined
+  selection: Selection | undefined,
+  fixtures?: PdfiumShare
 ): string[] {
   const facts = setFacts(results, set)
   const size = `${count(facts.pages, 'page')} drawn, ${facts.counted} of them counted`
   if (set === 'fixtures') {
+    if (!fixtures) throw new Error('no PDFium share for the fixtures')
+    if (fixtures.pages !== facts.counted) {
+      throw new Error(
+        `the PDFium share does not match the counts: ${fixtures.pages} counted pages, not ${facts.counted}`
+      )
+    }
+    const fault = RECORDED.fixedFault
     return [
-      `The ${count(facts.files, 'file')} Inkbar's own tests open: ${size}. Some are regression files from PDFium's own tests, and Inkbar is built on PDFium, so PDFium's developers made those files to test the code Inkbar runs. Inkbar's own tools generate the rest, to test Inkbar. The check's limits were first set on these files, comparing two renderers. Many are small files written to exercise one feature of the format, so they are harder than ordinary documents.`,
+      `The ${count(facts.files, 'file')} Inkbar's own tests open: ${size}. Some come from PDFium's own regression tests: Inkbar is built on PDFium, so PDFium's developers made those files to test the code Inkbar runs, and ${fixtures.fromPdfium.pages} of the ${fixtures.pages} counted pages, on ${fixtures.fromPdfium.files} of the ${fixtures.files} files with a counted page, come from them. Inkbar's own tools generate the rest, to test Inkbar. The check's limits were first set on these files, comparing two renderers. Many are small files written to exercise one feature of the format, so they are harder than ordinary documents. An earlier run with Inkbar ${fault.engine} found Inkbar standing alone on one of these pages; that fault was fixed in ${fault.fixedIn} before this run.`,
     ]
   }
   if (!selection) throw new Error('no selection for the outside set')
@@ -362,7 +401,6 @@ export function setIntro(
       `selection does not add up: ${picked} + ${byHand} - ${removed} is not ${facts.files} files`
     )
   }
-  const sum = (values: number[]) => values.reduce((a, b) => a + b, 0)
   if (
     sum(passes.map((pass) => pass.picked)) !== picked ||
     sum(passes.map((pass) => pass.leftOut)) + byHandLeftOut !== removed
@@ -381,13 +419,22 @@ export function setIntro(
       (pass) =>
         `Of the ${pass.name} pass's ${pass.picked} files, ${pass.leftOut} ${pass.leftOut === 1 ? 'was' : 'were'} left out after all five renderers had drawn them${pass.leftOutShowedDifferences ? ', and those files included pages where a renderer other than Inkbar stood alone and pages where Inkbar differed' : ''}.`
     )
+  const [first, ...later] = passes
+  if (first?.counted && later.every((pass) => pass.counted) && !first.readBeforeDrawing) {
+    const was = RECORDED.firstPassBefore
+    const laterPages = sum(later.map((pass) => pass.counted?.pages ?? 0))
+    const laterMost = sum(later.map((pass) => pass.counted?.inkbarAgreesWithMost ?? 0))
+    timing.push(
+      `Before any file was left out, Inkbar ${was.engine} agreed with most on ${was.inkbarAgreesWithMost} of the first pass's ${was.pages} counted pages. On the first pass's files kept, Inkbar agrees with most on ${first.counted.inkbarAgreesWithMost} of their ${first.counted.pages} counted pages, and on the files of the later passes on ${laterMost} of their ${laterPages}.`
+    )
+  }
   if (before.length > 0) {
     timing.push(
       `The files of the ${list(before.map((pass) => pass.name))} ${before.length === 1 ? 'pass' : 'passes'} were read, with Poppler's drawings of their pages, before any other renderer drew them or any comparison was made: ${list(before.map((pass) => `${pass.leftOut} of the ${pass.name} pass's ${pass.picked}`))} ${before.length === 1 && before[0]?.leftOut === 1 ? 'was' : 'were'} left out then.`
     )
   }
   return [
-    `${count(facts.files, 'file')} from GovDocs1, a public collection of documents from United States government web sites: ${size}. A fixed rule picked the files from PDF files on federal sites, in ${countInWords(passes.length, 'pass', 'passes')}${added}. ${capital(count(removed, 'file'))} ${removed === 1 ? 'was' : 'were'} left out for what the documents contain and who wrote them, never for how any renderer drew them.`,
+    `${count(facts.files, 'file')} from GovDocs1, a public collection of documents from United States government web sites: ${size}. A fixed rule picked the files from PDF files on federal sites, in ${countInWords(passes.length, 'pass', 'passes')}${added}. ${capital(count(removed, 'file'))} ${removed === 1 ? 'was' : 'were'} left out for what the documents contain and who wrote them; how a renderer drew a file was not a reason.`,
     timing.join(' '),
   ]
 }
@@ -405,10 +452,12 @@ export function selectionDetails(selection: Selection): string[] {
       : ` To these, ${count(byHand, 'file')} ${byHand === 1 ? 'was' : 'were'} added by hand, for a feature the rule's picks lacked${handLeftOut}.`
   return [
     `The rule takes the PDF files on federal sites that are under a size limit, not encrypted and carry no copyright notice, and picks among them at even intervals by name. It ran ${countInWords(passes.length, 'time')}, each time from a different starting point, and picked ${list(passes.map((pass) => String(pass.picked)))} files.${added}`,
-    'Files were left out when they are not works of the federal government or their authorship was unclear, when they name private individuals, when they name members of staff, most with direct contact details, when they show photographs of people, when they carry third-party material or a restrictive marking, and when they could not be confirmed fit to publish. Files were left out for those reasons alone.',
+    'Files were left out when they are not works of the federal government or their authorship was unclear, when they name private individuals, when they name members of staff, most with direct contact details, when they show photographs of people, when they carry third-party material or a restrictive marking, and when they could not be confirmed fit to publish. Those were the reasons used; how a renderer drew a file was not one of them.',
     'Federal Register notices whose only finding was the official contact block every notice carries were kept, because the agency prints that contact for the public to use.',
   ]
 }
+
+const sum = (values: number[]) => values.reduce((a, b) => a + b, 0)
 
 const ORDINALS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth']
 const ordinal = (i: number) => ORDINALS[i] ?? `pass ${i + 1}`
@@ -443,14 +492,35 @@ export function afterTable(results: Results, set: SetName): string[] {
 }
 
 export function differsIntro(results: Results, shown: ShownFile): string[] {
-  const blocks = differingSets(results, shown).flatMap(({ blocks }) => blocks)
+  const sets = differingSets(results, shown)
+  const blocks = sets.flatMap(({ blocks }) => blocks)
   const noMajority = blocks.filter((block) => block.noMajority).length
   const alone = blocks.filter((block) => block.standsAlone)
+  const inkbar = SETS.map((set) => results.counts[set])
+  const expected = inkbar.reduce(
+    (n, c) => n + c.pages - c.byRenderer.inkbar.agreesWithMost,
+    0
+  )
+  const expectedAlone = inkbar.reduce((n, c) => n + c.byRenderer.inkbar.standsAlone, 0)
+  if (blocks.length !== expected || alone.length !== expectedAlone) {
+    throw new Error(
+      `the differing pages do not match the counts: ${blocks.length} pages and ${alone.length} alone, not ${expected} and ${expectedAlone}`
+    )
+  }
+  const none = sets.map(({ set, blocks }) => ({
+    set,
+    n: blocks.filter((block) => block.agreeWithInkbar.length === 0).length,
+  }))
+  const noneTotal = sum(none.map(({ n }) => n))
+  const noneLine =
+    noneTotal > alone.length
+      ? ` Inkbar's drawing agrees with none of the others on ${noneTotal} of them (${list(none.filter(({ n }) => n > 0).map(({ set, n }) => `${n} ${set === 'outside' ? 'in the outside files' : 'in the test files'}`))}). It stands alone where the other four all agree with each other, on ${alone.length} of those ${noneTotal}.`
+      : ''
   const aloneWhere = alone.map(
     ({ entry }) => `${fileLocation(entry)}, shown as “${entry.title}”`
   )
   return [
-    `Every counted page, in either set, where Inkbar's drawing agrees with fewer than three of the other four: ${count(blocks.length, 'page')}. On ${noMajority} of the ${blocks.length} there is no majority: no renderer agrees with three of the others. ${alone.length === 0 ? 'Inkbar stands alone on none of them.' : `Inkbar stands alone on ${alone.length === 1 ? 'one of them' : `${alone.length} of them`}: ${list(aloneWhere)}.`}`,
+    `Every counted page, in either set, where Inkbar's drawing agrees with fewer than three of the other four: ${count(blocks.length, 'page')}. On ${noMajority} of the ${blocks.length} there is no majority: no renderer agrees with three of the others. ${alone.length === 0 ? 'Inkbar stands alone on none of them.' : `Inkbar stands alone on ${alone.length === 1 ? 'one of them' : `${alone.length} of them`}: ${list(aloneWhere)}.`}${noneLine}`,
   ]
 }
 
@@ -461,7 +531,11 @@ export const CHOSEN_HEADING = 'How the outside files were chosen'
 /** Under the outside set's introduction in the twin; the page links to the section. */
 const CHOSEN_POINTER = `The rule, every reason a file was left out and the list of sources are under "${CHOSEN_HEADING}" below.`
 
-export const DIFF_TOO_FINE = 'The difference is too fine to show at this size.'
+export const DIFF_HIDDEN =
+  'The difference shows at the size the check compared and not in a reduced picture, so no picture of it is shown.'
+
+export const DIFF_TOO_FINE =
+  'The reduced picture shows no mark. Open the full-size picture to see the difference.'
 
 export const DIFF_KEY =
   "The picture after the five drawings marks where Inkbar's drawing and one other differ, over a faded copy of Inkbar's: red where they differ after a blur, blue where a pixel has nothing like it within a pixel in the other drawing, and orange where flat areas differ in colour. The marks can be a few pixels wide, too small to see here, so open the picture to look for them."
@@ -579,7 +653,7 @@ export function blindSpots(
     overcalls:
       "The check calls some pairs different that a person would call the same: a thick line drawn at another weight, the edge of a large letter a pixel over, a pale seam where two fills meet, an image resampled with softer edges, or a one-pixel line along the page's edge.",
     samples:
-      'A person checked two samples of pairs by eye. Of 30 pairs the check marked the same, the person called 1 different: Ghostscript leaves out two small pale marks on one page. Of 20 pairs still marked different after the check began treating thin lines at another weight as the same line, the person called all 20 different. Both samples were taken before the outside set changed, and 21 of the 30 and 19 of the 20 are on files still in the two sets.',
+      'A person checked two samples of pairs by eye. Of 30 pairs the check marked the same, the person called 1 different: Ghostscript leaves out two small pale marks on one page. Of 20 pairs still marked different after the check began treating thin lines at another weight as the same line, the person called all 20 different; 19 of the 20 are on test files. Both samples were taken before the outside set changed, and 21 of the 30 and 19 of the 20 are on files still in the two sets.',
     caveat:
       'Agreeing with most is evidence that renderers draw a page alike. Four renderers can share a mistake, and a renderer that stands alone can be the only one that follows the file.',
   }
@@ -642,7 +716,7 @@ export function markdown(
   for (const set of SETS) {
     parts.push(
       `### ${SET_NAMES[set]}`,
-      ...setIntro(results, set, shown.selection),
+      ...setIntro(results, set, shown.selection, shown.fixtures),
       ...(set === 'outside' ? [CHOSEN_POINTER] : []),
       countTable(results, set),
       ...afterTable(results, set)

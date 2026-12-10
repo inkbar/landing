@@ -51,21 +51,32 @@ const agreement = agreementLine(block)
   <div class="drawings">
     {drawings.map(({ image, label, alt, diff }) => (
       <figure class:list={{ diff }}>
-        <a href={image.src}>
-          <Image
-            src={image}
-            alt={alt}
-            widths={[180, 360]}
-            sizes="(min-width: 900px) 180px, 150px"
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="visually-hidden">, opens the full picture</span>
-        </a>
+        {diff && block.diffNote ? (
+          // The reduced picture would look blank: say so, and link the full-size picture.
+          <a
+            href={image.src}
+            class="diff-note"
+            style={`aspect-ratio: ${image.width} / ${image.height}`}
+          >
+            {block.diffNote}
+          </a>
+        ) : (
+          <a href={image.src}>
+            <Image
+              src={image}
+              alt={alt}
+              widths={[180, 360]}
+              sizes="(min-width: 900px) 180px, 150px"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="visually-hidden">, opens the full picture</span>
+          </a>
+        )}
         <figcaption>{label}</figcaption>
       </figure>
     ))}
-    {block.diffNote && <p class="diff-note">{block.diffNote}</p>}
+    {!block.diff && block.diffNote && <p class="diff-note">{block.diffNote}</p>}
   </div>
   <p class="cause">{entry.cause}</p>
   {agreement && <p class="agree">{agreement}</p>}
@@ -173,9 +184,8 @@ const agreement = agreementLine(block)
     font-size: 14px;
     font-weight: 600;
   }
-  /* Stands in for a difference picture too fine to show, beside the five drawings. */
+  /* Stands in for a difference picture too fine to show in a row, at the drawings' size. */
   .diff-note {
-    align-self: stretch;
     display: flex;
     align-items: center;
     margin: 0;
@@ -186,10 +196,10 @@ const agreement = agreementLine(block)
     font-size: 14px;
     line-height: 1.4;
   }
-  @media (max-width: 899.98px) {
-    .diff-note {
-      align-self: start;
-    }
+  a.diff-note {
+    border-style: dashed;
+    background: #ffffff;
+    color: var(--ink);
   }
   .diff figcaption {
     color: var(--caption);

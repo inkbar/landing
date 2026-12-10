@@ -72,7 +72,7 @@ const groups = ['comparable', ...LEFT_OUT_GROUPS] as const
       {SETS.map((set) => (
         <div class="set" data-set={set}>
           <h3>{SET_NAMES[set]}</h3>
-          {setIntro(results, set, shown.selection).map((paragraph) => (
+          {setIntro(results, set, shown.selection, shown.fixtures).map((paragraph) => (
             <p>{paragraph}</p>
           ))}
           {set === 'outside' && (
