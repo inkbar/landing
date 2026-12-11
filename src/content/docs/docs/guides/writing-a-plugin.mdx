@@ -140,12 +140,15 @@ Inside a command, write through `records.in(doc)`. A command often waits, for a 
 `plugin.marks(records, options)` draws a `<button>` over each record that passes `where`, on page `record.page` (from 0) at `rect(record)` in user space, in a page layer of its own. Records drawn as marks need a `page`.
 
 - `rect(record)` and `label(record)`, the mark's accessible name, are required.
+- `rects(record)` returns one rect per line of the record, in user space, for a mark that wraps over several lines. The default button ignores it. A mark the host app draws gets these rects, or `[rect]` without it.
 - `where(record)` picks the records that get a mark. Default: all.
 - `style(record)` returns inline styles, custom properties such as `--tint` included, `className` adds classes, and `attrs(record)` adds attributes such as `data-*` and `aria-*`. Core draws nothing else.
 - `card(record)` opens a card when the mark is activated. See [Cards](#cards).
 - `onActivate(record, mark)` runs when the mark is clicked, or activated with Enter or Space, for anything a card does not cover.
 
-Each mark carries `data-record` with the record's id and `data-plugin` with the plugin's id. Marks redraw when the records change, undo and redo included, and when the page's zoom or rotation changes. A mark that stays keeps its element, so focus and an open card survive a redraw. Presses and clicks on a mark go no further, so the active tool and listeners on the viewer's root never see them. Marks are Tab stops after the page's annotations.
+Each mark carries `data-record` with the record's id and `data-plugin` with the plugin's id. Marks redraw when the records change, undo and redo included, and when the page's zoom or rotation changes. A mark that stays keeps its element, so focus and an open card survive a redraw. Presses and clicks on a mark go no further, so the active tool and listeners on the viewer's root never see them. Marks are Tab stops after the page's annotations. When the host app turns on [marks as one Tab stop](/docs/guides/annotations/#marks-as-one-tab-stop), the arrow keys move between your marks and the annotations in reading order.
+
+A host app that uses a framework package can draw your marks with its own components, as [Your own marks](/docs/guides/plugins/#your-own-marks) shows. Your `rect`, `rects`, `label`, `where`, `style`, `className` and `attrs` apply as they do to a button. Inkbar shows no card for those marks: the host gets the card's `actions` to run from its own buttons, and each run is one undo step. `onActivate` runs on a click on the host's content and on Enter or Space while the mark has focus. A click on a control inside the mark does not run it.
 
 `plugin.marks` returns a handle:
 

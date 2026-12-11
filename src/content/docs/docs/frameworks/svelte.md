@@ -95,7 +95,9 @@ A root note with no text and no replies is removed when its popover closes, or w
 
 ## Custom rendering
 
-Slots are snippets. `InkViewport` takes `loading`, `empty`, `error`, `locked`, `annotation` and `pageError`. `InkThreadPopover` takes `children` as a snippet that receives the popover's props. `InkToolButton` takes `children` as a snippet of `{ active, label }`, and `InkCommand` one of `{ label, busy }`. The props each receives are typed as `AnnotationSlotProps` and `ThreadPopoverSlotProps`, the same types the Vue and React packages export.
+Slots are snippets. `InkViewport` takes `loading`, `empty`, `error`, `locked`, `annotation`, `mark`, `draft` and `pageError`. `InkThreadPopover` takes `children` as a snippet that receives the popover's props. `InkToolButton` takes `children` as a snippet of `{ active, label }`, and `InkCommand` one of `{ label, busy }`. The props each receives are typed as `AnnotationSlotProps`, `MarkSlotProps`, `DraftSlotProps` and `ThreadPopoverSlotProps`, the same types the Vue and React packages export.
+
+Use the `draft` snippet to draw the box you drag out for an area redaction or a text box with your own component. It receives `{ tool, rect }`, where `rect` is in CSS pixels relative to the page. The box takes no pointer events, and your content inherits that. The `mark` snippet draws a plugin's marks with your own components: see [Your own marks](/docs/guides/plugins/#your-own-marks).
 
 `InkRoot` takes `decorateAnnotation`, which returns your own `data`, `classes` and `description` for an annotation's element, as `mountViewer` describes in [Your own chrome](/docs/frameworks/plain-dom/#your-own-chrome). Pass a new function when its output depends on your own state, and Inkbar applies it again.
 
@@ -150,6 +152,8 @@ On a focused annotation:
 - `Delete` or `Backspace` removes it.
 
 The full table, with the zoom and page keys, is in [Annotations](/docs/guides/annotations/#tools-and-keyboard).
+
+Set `markFocus="roving"` on `InkRoot` to make every annotation and plugin mark one Tab stop, with `ArrowUp` and `ArrowDown` moving between them across pages. The default, `"tab"`, gives each mark its own stop. You can switch while a document is open. See [Marks as one Tab stop](/docs/guides/annotations/#marks-as-one-tab-stop).
 
 ## Styling
 
