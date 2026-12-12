@@ -2,6 +2,17 @@
 
 > For agents: the full Inkbar documentation index is at https://inkbar.dev/llms.txt. Every docs page is also available as Markdown: replace the trailing slash with `.md`, so https://inkbar.dev/docs/quickstart/ becomes https://inkbar.dev/docs/quickstart.md.
 
+## 0.22.3 (12 December 2026)
+
+A drag that starts on a highlight your app draws selects the text you drag across. Before, it ran to the end of the page's text.
+
+### Fixed
+
+- A drag from a highlight drawn through the annotation slot selects the text from where you pressed to the pointer. It used to run to the page's last line. The previous release fixed the same drag for highlights Inkbar draws.
+- Inkbar stops the click that follows such a drag, so your content's click handler does not run for a text selection. A plain click on your content is still yours, and so is a press on a control inside it or a press your content prevents.
+
+[Full changelog on GitHub](https://github.com/inkbar/inkbar/releases/tag/v0.22.3)
+
 ## 0.22.2 (12 December 2026)
 
 A text selection made with the mouse ends where you let go. Before, a drag could run on to the end of the page's text.
