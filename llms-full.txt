@@ -866,6 +866,7 @@ To drive history from your own UI, `useHistory()` returns `canUndo`, `canRedo`, 
 | Annotation                   | `Ctrl` or `Cmd` + `Shift` + arrow             | Resizes an area redaction, text box or shape by 1 pt. Right and Down grow it, Left and Up shrink it |
 | Annotation                   | `Delete` or `Backspace`                       | Removes it                                                                                          |
 | Annotation                   | `Escape`                                      | Clears the selection                                                                                |
+| Anywhere, mid-drag           | `Escape`                                      | Drops an area redaction or text box being dragged out                                               |
 
 Pinching zooms the document around your fingers: two fingers on a touch screen, a trackpad pinch, or `Ctrl` + scroll wheel. Pages sharpen when the pinch ends. Two fingers also scroll the document, and under a drawing tool they are how you scroll, because one finger draws. The viewport handles pinching itself, and its `pinchZoom` option turns it off.
 
@@ -886,9 +887,35 @@ On a focused annotation, `Enter` or `Space` selects it and calls `onActivate`. I
 
 Locked annotations ignore move and resize, and delete unless they may still be deleted. Without a text selection, `Enter` in the `highlight` and `redact-area` tools does nothing.
 
-`redact-area` draws an area mark when you drag. To redact text instead, select the text with the `select-text` tool, switch to `redact-area`, then click inside the selection or press `Enter`. The tool keeps the press from starting a new text selection, so it cannot select text itself.
+`redact-area` draws an area mark when you drag. To redact text instead, select the text with the `select-text` tool, switch to `redact-area`, then click inside the selection or press `Enter`. The tool keeps the press from starting a new text selection, so it cannot select text itself. The tool makes one box and hands back to `select-text`; [Redaction](/docs/guides/redaction/#drawing-marks) shows how to keep it on for several.
 
 With either select tool, or on what a `shape` or `freetext` tool just made, a selected area redaction, text box, shape or drawing shows four corner handles (`.ink-handle[data-handle="nw|ne|sw|se"]`), and a line shows one at each end (`data-handle="start|end"`). Dragging a corner resizes it, and `Shift` keeps its aspect ratio; the store records a single update on release. Drag the annotation itself to move it. Drag a box over empty space to select several annotations, and hold `Shift` to add to the selection.
+
+### Marks as one Tab stop
+
+By default every annotation, and every plugin mark, is a Tab stop of its own, so a page with many marks takes many Tab presses to get past. Set `markFocus` to `'roving'` to make all the marks one Tab stop. It is a prop of `InkRoot` (`mark-focus` in Vue) and an option of `createViewer`:
+
+```ts
+const viewer = createViewer(host, { source, markFocus: 'roving' })
+
+
+viewer.setMarkFocus('tab') // change it later, for the open document and the ones after
+```
+
+In `'roving'` mode, Tab lands on one mark, the entry. The entry is the first of these that exists:
+
+1. The mark that has focus.
+2. The last mark that had focus, if it is still in view.
+3. The selected mark in view. When several are selected, the first in reading order.
+4. The first mark in view.
+
+A mark is in view when some of it shows in the scroll area. If no mark shows, every mark on the pages in view counts. With none of these, the scroll area is the Tab stop, as it is on a page with no marks. Reading order is by page, then top to bottom, then left to right.
+
+From a mark, `ArrowDown` and `ArrowUp` move to the next and previous mark in reading order. They cross annotations, plugin marks and pages, and stop at the first and last mark without wrapping. If the next mark is on a page that has not mounted yet, the viewer scrolls there and focuses it once it mounts. The page and zoom keys work from a focused mark. If one of them moves that mark out of sight, focus goes to the new entry, else the scroll area. `Enter`, `Space`, `Delete`, `Escape` and `Shift` + arrow do what they do in `'tab'` mode.
+
+Form fields and links stay Tab stops in their own right. Tab from a mark goes to the first field or link on the mounted pages, then through the rest, then out of the viewer. `Shift` + `Tab` from the first field or link goes back to the mark.
+
+When the focused mark goes away, focus stays in the viewer and the view does not scroll. If the mark was removed, focus goes to the next mark in view, else the previous one, else the scroll area.
 
 # Drawing
 
@@ -1521,6 +1548,107 @@ The theme declares them on `[data-ink-root]`, so set yours there:
 ```
 
 The theme draws the matches in a layer that multiplies with the page, so the text stays dark on top of the colour and the matches sit under the annotations. Pages stay white in dark mode, so one pair of colours serves both themes.
+
+# Text selection
+
+> Read the text a person selects in the pages, mark it as a highlight or a redaction, and show a menu of your own buttons next to it.
+
+You can read the text a person selects in the pages, mark it as a highlight or a redaction from your own code, and show a menu of your own buttons next to it.
+
+## The selection
+
+The selection is `null` while nothing is selected. Otherwise it holds:
+
+* `pages`: one entry per page, each with `page`, `quads` in PDF points and `text`.
+* `text`: every page’s text, joined with line breaks.
+* `rect`: the selection’s box in window pixels when it settled. It goes stale after a scroll or zoom.
+* `touch`: `true` for a selection made by touch or pen.
+
+It changes once the selection settles: when the reader releases the mouse button, after each keyboard change, and on touch once the selection handles stop moving. It is `null` too while a tool other than `select-text` is active, while Inkbar applies redactions, and while no document is ready.
+
+In Vue, React and Svelte, `useTextSelection()` returns `{ selection, markAs, clear }`. In plain DOM, `viewer.textSelection` is a readable: `viewer.textSelection.get()` returns the selection, and `viewer.textSelection.subscribe(fn)` calls `fn` each time it changes.
+
+## Marking the selection
+
+`markAs(type, overrides)` marks the selection as `'redact'` or as a markup kind: `'highlight'`, `'underline'`, `'strikeout'` or `'squiggly'`. It adds one annotation per page, styled as the tool would style it, with `overrides` such as `{ color }` on top. A redaction also takes its own fields, such as `{ interiorColor, overlayText }`. Then it clears the selection, selects the new annotations and returns their ids. With nothing selected it returns an empty list.
+
+All the marks from one call are a single undo step. Plain DOM has the same call as `viewer.markSelection(type, overrides)`, and `viewer.clearTextSelection()` clears the selection. A redaction mark removes nothing until you apply it: see [Redaction](/docs/guides/redaction/).
+
+## A menu next to the selection
+
+`InkSelectionMenu` is a toolbar for your own buttons. It shows next to the selection while there is one. Its content receives `{ selection, markAs, clear }`.
+
+Vue:
+
+```vue
+<InkRoot :src="src" :assets="assets">
+  <InkViewport />
+  <InkSelectionMenu v-slot="{ markAs }">
+    <button type="button" @click="markAs('redact')">Redact</button>
+    <button type="button" @click="markAs('highlight')">Highlight</button>
+  </InkSelectionMenu>
+</InkRoot>
+```
+
+React:
+
+```tsx
+<InkRoot src={src} assets={assets}>
+  <InkViewport />
+  <InkSelectionMenu>
+    {({ markAs }) => (
+      <>
+        <button type="button" onClick={() => markAs('redact')}>
+          Redact
+        </button>
+        <button type="button" onClick={() => markAs('highlight')}>
+          Highlight
+        </button>
+      </>
+    )}
+  </InkSelectionMenu>
+</InkRoot>
+```
+
+Svelte:
+
+```svelte
+<InkRoot {src} {assets}>
+  <InkViewport />
+  <InkSelectionMenu>
+    {#snippet children({ markAs })}
+      <button type="button" onclick={() => markAs('redact')}>Redact</button>
+      <button type="button" onclick={() => markAs('highlight')}>Highlight</button>
+    {/snippet}
+  </InkSelectionMenu>
+</InkRoot>
+```
+
+In plain DOM, `createSelectionMenu(viewer)` makes the toolbar and you fill its `panel`:
+
+```ts
+import { createSelectionMenu } from '@inkbar/core/dom'
+
+
+const menu = createSelectionMenu(viewer)
+const highlight = document.createElement('button')
+highlight.textContent = 'Highlight'
+highlight.onclick = () => viewer.markSelection('highlight')
+const copy = document.createElement('button')
+copy.textContent = 'Copy'
+copy.onclick = () => navigator.clipboard.writeText(viewer.textSelection.get()?.text ?? '')
+menu.panel.append(highlight, copy)
+```
+
+## How the menu behaves
+
+The menu shows only under the `select-text` tool. The highlight and redaction tools mark a selection as soon as the reader makes it, so a menu has nothing to offer there.
+
+It sits above the selection with a mouse. With touch it sits below the selection, clear of the system’s own menu, and waits until the handles stop moving. It follows the selection as the pages scroll and zoom.
+
+It does not take focus when it shows, and pressing it keeps the selection, so a button’s click still marks what the reader selected. Tab from the pages moves to its first button, Shift+Tab goes back, the arrow keys move between its buttons, and Escape clears the selection. A press anywhere else clears the selection too, which closes the menu.
+
+Fill it with buttons and other controls that act on click. A text field won’t work there: focusing it clears the selection. Its accessible name is “Text selection actions” (`selection.menu` in `messages`). In the components, attributes such as `class` and `aria-label` go to the panel. Inkbar positions the panel, so leave `top` and `left` out of its `style`. In plain DOM, pass `attrs` to `createSelectionMenu` for your own label, a class or `data-*` attributes.
 
 # Sidebars
 
@@ -3321,6 +3449,10 @@ Pass `redactAreaTool()` from `@inkbar/core/dom` in `tools` to offer the `redact-
 * **Area marks.** Drag a box over any part of the page, including images. With the `select` tool you can then move it and resize it by its corner handles, or from the keyboard.
 * **Text marks.** Select text with the `select-text` tool, switch to `redact-area`, then click inside the selection or press `Enter`. The mark follows the lines of the selection.
 
+The tool makes one mark, selects it and hands back to `select-text`. To draw several area marks in a row, pass `redactAreaTool({ sticky: true })`. The tool then stays on after each box, and `Escape` or picking another tool switches to `select-text`. Each box is its own undo step. A press on an existing redaction selects it: drag it to move it, or drag a handle to resize it, and the tool stays on. A locked redaction is selected and stays where it is. A press on any other annotation starts a new box over it. Clicking inside a text selection still makes text marks.
+
+The box you drag out is Inkbar’s own until you draw it yourself: the `draft` slot of `InkViewport` in the [Vue](/docs/frameworks/vue/#custom-rendering), [React](/docs/frameworks/react/#custom-rendering) and [Svelte](/docs/frameworks/svelte/#custom-rendering) packages, and `customDrafts` in [plain DOM](/docs/frameworks/plain-dom/#your-own-chrome). `Escape` mid-drag drops the box.
+
 Both are `redact` annotations. `interiorColor` is the colour of the box that replaces the content once the marks are applied. It defaults to `--ink-redact-fill`.
 
 A mark from your own detector is a `redact` annotation too, added through the same API as any other annotation. Anything your review needs, such as a reason or a score, goes in the annotation’s `custom` data.
@@ -4121,6 +4253,121 @@ Call `useCommand` inside `InkRoot`. Announce `status` yourself if your control s
 
 A plugin tool’s id is `<plugin>.<id>`, so tool `stamp` of plugin `review` is `review.stamp`. Pass that id to `InkToolButton` (`createToolButton` in plain DOM). The tool needs no entry in `tools`. The button takes the tool’s own label and icon; pass `label` to change the name.
 
+## Your own marks
+
+A plugin’s marks are buttons by default, and a click opens the plugin’s card. A framework package can draw them with your own components instead. List the plugin’s records keys in `customMarks` on `InkViewport` and give it a `mark` slot (Vue), `renderMark` (React) or a `mark` snippet (Svelte). A records key is `<plugin>.<records>`, so the `suggestions` records of plugin `review` are `review.suggestions`.
+
+* Vue
+
+  ```vue
+  <InkRoot :src="file" :assets="assets" :plugins="plugins">
+    <InkViewport :custom-marks="['review.suggestions']">
+      <template #mark="{ rects, actions, tabbable }">
+        <span
+          v-for="(r, i) in rects"
+          :key="i"
+          class="suggestion-line"
+          :style="{
+            position: 'absolute',
+            left: `${r.left}px`,
+            top: `${r.top}px`,
+            width: `${r.width}px`,
+            height: `${r.height}px`,
+          }"
+        />
+        <button
+          v-for="a in actions"
+          :key="a.key"
+          type="button"
+          :tabindex="tabbable ? 0 : -1"
+          @click="a.run()"
+        >
+          {{ a.label }}
+        </button>
+      </template>
+    </InkViewport>
+  </InkRoot>
+  ```
+
+* React
+
+  ```tsx
+  <InkRoot src={file} assets={assets} plugins={plugins}>
+    <InkViewport
+      customMarks={['review.suggestions']}
+      renderMark={({ rects, actions, tabbable }) => (
+        <>
+          {rects.map((r, i) => (
+            <span
+              key={i}
+              className="suggestion-line"
+              style={{
+                position: 'absolute',
+                left: r.left,
+                top: r.top,
+                width: r.width,
+                height: r.height,
+              }}
+            />
+          ))}
+          {actions.map((a) => (
+            <button key={a.key} type="button" tabIndex={tabbable ? 0 : -1} onClick={a.run}>
+              {a.label}
+            </button>
+          ))}
+        </>
+      )}
+    />
+  </InkRoot>
+  ```
+
+* Svelte
+
+  ```svelte
+  <InkRoot src={file} {assets} {plugins}>
+    <InkViewport customMarks={['review.suggestions']}>
+      {#snippet mark({ rects, actions, tabbable })}
+        {#each rects as r, i (i)}
+          <span
+            class="suggestion-line"
+            style:position="absolute"
+            style:left="{r.left}px"
+            style:top="{r.top}px"
+            style:width="{r.width}px"
+            style:height="{r.height}px"
+          ></span>
+        {/each}
+        {#each actions as a (a.key)}
+          <button type="button" tabindex={tabbable ? 0 : -1} onclick={a.run}
+            >{a.label}</button
+          >
+        {/each}
+      {/snippet}
+    </InkViewport>
+  </InkRoot>
+  ```
+
+A key needs both: a key listed without the slot keeps the default look, and so does a slot with no keys. One slot serves every listed key, so branch on `key` when you list more than one. Other plugins’ marks keep their buttons. Your content renders inside your app, so your providers, contexts and components work in it. Changing `customMarks` redraws those marks without reloading the viewer.
+
+Inkbar still places each mark and makes it focusable: it creates an empty element at the mark’s position, and your content goes inside. That element ignores presses, and only your top-level elements take them. Give each box `position: absolute`, one per line, and a press between lines reaches the page, where it can start a text selection. The active tool ignores presses on your content, so a click on one of your buttons draws nothing on the page. A click or focus inside the mark selects its record and opens no card.
+
+The slot receives `MarkSlotProps`:
+
+| Prop                       | What it holds                                                                                                                                                                              |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `key`, `plugin`, `records` | The records key, `<plugin>.<records>`, and its two parts                                                                                                                                   |
+| `record`                   | The record, typed as `RecordBase`. Cast it to the plugin’s record type                                                                                                                     |
+| `rects`                    | One box per line, in CSS pixels relative to the mark, whose top-left is 0,0                                                                                                                |
+| `box`                      | The mark’s own box, in CSS pixels relative to the page                                                                                                                                     |
+| `state`                    | `'selected'` while the record is selected, else `'idle'`                                                                                                                                   |
+| `focused`                  | True while focus is on the mark or inside it                                                                                                                                               |
+| `tabbable`                 | Whether your controls belong in the Tab order. Give them a `tabindex` of `-1` while it is false                                                                                            |
+| `paused`                   | True while the document takes no edits. Actions do nothing then                                                                                                                            |
+| `select()`                 | Selects the record                                                                                                                                                                         |
+| `actions`                  | The card’s actions, in order: `{ key, label, run }`. `key` is the action’s name, or its index (`"0"`, `"1"`…) when the plugin lists its actions as an array. Each `run()` is one undo step |
+
+With [marks as one Tab stop](/docs/guides/annotations/#marks-as-one-tab-stop), one of your marks is among the marks the arrow keys move between. Tab on a focused mark steps through the controls inside it, then leaves the viewer, and `Shift` + `Tab` steps back. `tabbable` is false until focus enters the mark, which keeps your controls out of the Tab order until then. Arrow keys in a native field or an ARIA widget inside a mark stay with that control. If your `keydown` handler calls `preventDefault()` on an arrow key, focus stays on your control.
+
 ## Loading and saving records
 
 A plugin can keep records of its own, such as suggestions, in a store that each open document gets. Inkbar keeps no plugin data. To load and save its records, give it two functions:
@@ -4370,12 +4617,15 @@ Inside a command, write through `records.in(doc)`. A command often waits, for a 
 `plugin.marks(records, options)` draws a `<button>` over each record that passes `where`, on page `record.page` (from 0) at `rect(record)` in user space, in a page layer of its own. Records drawn as marks need a `page`.
 
 * `rect(record)` and `label(record)`, the mark’s accessible name, are required.
+* `rects(record)` returns one rect per line of the record, in user space, for a mark that wraps over several lines. The default button ignores it. A mark the host app draws gets these rects, or `[rect]` without it.
 * `where(record)` picks the records that get a mark. Default: all.
 * `style(record)` returns inline styles, custom properties such as `--tint` included, `className` adds classes, and `attrs(record)` adds attributes such as `data-*` and `aria-*`. Core draws nothing else.
 * `card(record)` opens a card when the mark is activated. See [Cards](#cards).
 * `onActivate(record, mark)` runs when the mark is clicked, or activated with Enter or Space, for anything a card does not cover.
 
-Each mark carries `data-record` with the record’s id and `data-plugin` with the plugin’s id. Marks redraw when the records change, undo and redo included, and when the page’s zoom or rotation changes. A mark that stays keeps its element, so focus and an open card survive a redraw. Presses and clicks on a mark go no further, so the active tool and listeners on the viewer’s root never see them. Marks are Tab stops after the page’s annotations.
+Each mark carries `data-record` with the record’s id and `data-plugin` with the plugin’s id. Marks redraw when the records change, undo and redo included, and when the page’s zoom or rotation changes. A mark that stays keeps its element, so focus and an open card survive a redraw. Presses and clicks on a mark go no further, so the active tool and listeners on the viewer’s root never see them. Marks are Tab stops after the page’s annotations. When the host app turns on [marks as one Tab stop](/docs/guides/annotations/#marks-as-one-tab-stop), the arrow keys move between your marks and the annotations in reading order.
+
+A host app that uses a framework package can draw your marks with its own components, as [Your own marks](/docs/guides/plugins/#your-own-marks) shows. Your `rect`, `rects`, `label`, `where`, `style`, `className` and `attrs` apply as they do to a button. Inkbar shows no card for those marks: the host gets the card’s `actions` to run from its own buttons, and each run is one undo step. `onActivate` runs on a click on the host’s content and on Enter or Space while the mark has focus. A click on a control inside the mark does not run it.
 
 `plugin.marks` returns a handle:
 
@@ -5870,7 +6120,9 @@ A root note with no text and no replies is removed when its popover closes, or w
 
 ## Custom rendering
 
-Slots let you render parts yourself. `InkViewport` has `loading`, `empty`, `error`, `locked`, `annotation` and `page-error` slots. `InkThreadPopover` has a scoped default slot that receives the popover’s props, the default slot of `InkToolButton` receives `{ active, label }`, and that of `InkCommand` receives `{ label, busy }`. The props are typed as `AnnotationSlotProps` and `ThreadPopoverSlotProps`, the same types the React and Svelte packages export.
+Slots let you render parts yourself. `InkViewport` has `loading`, `empty`, `error`, `locked`, `annotation`, `mark`, `draft` and `page-error` slots. `InkThreadPopover` has a scoped default slot that receives the popover’s props, the default slot of `InkToolButton` receives `{ active, label }`, and that of `InkCommand` receives `{ label, busy }`. The props are typed as `AnnotationSlotProps`, `MarkSlotProps`, `DraftSlotProps` and `ThreadPopoverSlotProps`, the same types the React and Svelte packages export.
+
+Use the `draft` slot to draw the box you drag out for an area redaction or a text box with your own component. It receives `{ tool, rect }`, where `rect` is in CSS pixels relative to the page. The box takes no pointer events, and your content inherits that. The `mark` slot draws a plugin’s marks with your own components: see [Your own marks](/docs/guides/plugins/#your-own-marks).
 
 `InkRoot` takes `decorate-annotation`, a function that returns your own `data`, `classes` and `description` for an annotation’s element, as `mountViewer` describes in [Your own chrome](/docs/frameworks/plain-dom/#your-own-chrome). Pass a new function when its output depends on your own state, and Inkbar applies it again.
 
@@ -5922,13 +6174,15 @@ On a focused annotation:
 
 The full table, with the zoom and page keys, is in [Annotations](/docs/guides/annotations/#tools-and-keyboard).
 
+Set `mark-focus` to `"roving"` on `InkRoot` to make every annotation and plugin mark one Tab stop, with `ArrowUp` and `ArrowDown` moving between them across pages. The default, `"tab"`, gives each mark its own stop. You can switch while a document is open. See [Marks as one Tab stop](/docs/guides/annotations/#marks-as-one-tab-stop).
+
 ## Styling
 
 Components carry state on data attributes, for example `[data-annotation][data-state="selected"]` and `[data-tool="highlight"][data-state="on"]`. `@inkbar/theme` gives a default look. Your own CSS overrides it without `!important`. An annotation’s shape, colours and text come from its data, and a stylesheet cannot repaint them.
 
 ## Composables
 
-`useDocument`, `useAnnotations`, `useTool`, `useSelection`, `useZoom`, `usePage`, `useHistory`, `useEmbedded`, `useCommand`, `useSearch`, `useForm`, `useToolOptions`, `useToolStyle`, `useRecords` and `useRecordSelection` read the state of the nearest `InkRoot`. Build your own controls or side panel from them. [Lists of records](/docs/guides/sidebars/#lists-of-records) covers `useRecords` and `useRecordSelection`.
+`useDocument`, `useAnnotations`, `useTool`, `useSelection`, `useZoom`, `usePage`, `useHistory`, `useEmbedded`, `useCommand`, `useSearch`, `useForm`, `useRedaction`, `useTextSelection`, `useToolOptions`, `useToolStyle`, `useRecords` and `useRecordSelection` read the state of the nearest `InkRoot`. Build your own controls or side panel from them. [Lists of records](/docs/guides/sidebars/#lists-of-records) covers `useRecords` and `useRecordSelection`, and [Text selection](/docs/guides/text-selection/) covers `useTextSelection`.
 
 `useReadable(source, fallback)` follows any core readable, passed as is, as a ref or as a getter. It returns a read-only ref that holds `fallback` while there is none.
 
@@ -6038,7 +6292,9 @@ A root note with no text and no replies is removed when its popover closes, or w
 
 ## Custom rendering
 
-Slots are render props. `InkViewport` takes `loading`, `empty`, `error`, `locked`, `renderAnnotation` and `renderPageError`; `InkThreadPopover` takes a function as `children`; `InkToolButton` takes a node or a function of `{ active, label }`; `InkCommand` a node or a function of `{ label, busy }`. The props each receives are typed as `AnnotationSlotProps` and `ThreadPopoverSlotProps`, the same types the Vue and Svelte packages export.
+Slots are render props. `InkViewport` takes `loading`, `empty`, `error`, `locked`, `renderAnnotation`, `renderMark`, `renderDraft` and `renderPageError`; `InkThreadPopover` takes a function as `children`; `InkToolButton` takes a node or a function of `{ active, label }`; `InkCommand` a node or a function of `{ label, busy }`. The props each receives are typed as `AnnotationSlotProps`, `MarkSlotProps`, `DraftSlotProps` and `ThreadPopoverSlotProps`, the same types the Vue and Svelte packages export.
+
+Use `renderDraft` to draw the box you drag out for an area redaction or a text box with your own component. It receives `{ tool, rect }`, where `rect` is in CSS pixels relative to the page. The box takes no pointer events, and your content inherits that. `renderMark` draws a plugin’s marks with your own components: see [Your own marks](/docs/guides/plugins/#your-own-marks).
 
 `InkRoot` takes `decorateAnnotation`, which returns your own `data`, `classes` and `description` for an annotation’s element, as `mountViewer` describes in [Your own chrome](/docs/frameworks/plain-dom/#your-own-chrome). Pass a new function when its output depends on your own state, and Inkbar applies it on the next render.
 
@@ -6084,13 +6340,15 @@ On a focused annotation:
 
 The full table, with the zoom and page keys, is in [Annotations](/docs/guides/annotations/#tools-and-keyboard).
 
+Set `markFocus="roving"` on `InkRoot` to make every annotation and plugin mark one Tab stop, with `ArrowUp` and `ArrowDown` moving between them across pages. The default, `"tab"`, gives each mark its own stop. You can switch while a document is open. See [Marks as one Tab stop](/docs/guides/annotations/#marks-as-one-tab-stop).
+
 ## Styling
 
 Components carry state on data attributes, for example `[data-annotation][data-state="selected"]` and `[data-tool="highlight"][data-state="on"]`. `@inkbar/theme` gives a default look. Your own CSS overrides it without `!important`. An annotation’s shape, colours and text come from its data, and a stylesheet cannot repaint them. `InkRoot`, `InkViewport`, `InkToolbar` and the toolbar controls accept `className`.
 
 ## Hooks
 
-`useDocument`, `useAnnotations`, `useTool`, `useSelection`, `useZoom`, `usePage`, `useHistory`, `useEmbedded`, `useCommand`, `useSearch`, `useForm`, `useToolOptions`, `useToolStyle`, `useRecords` and `useRecordSelection` read the state of the nearest `InkRoot`. Build your own controls or side panel from them. [Lists of records](/docs/guides/sidebars/#lists-of-records) covers `useRecords` and `useRecordSelection`.
+`useDocument`, `useAnnotations`, `useTool`, `useSelection`, `useZoom`, `usePage`, `useHistory`, `useEmbedded`, `useCommand`, `useSearch`, `useForm`, `useRedaction`, `useTextSelection`, `useToolOptions`, `useToolStyle`, `useRecords` and `useRecordSelection` read the state of the nearest `InkRoot`. Build your own controls or side panel from them. [Lists of records](/docs/guides/sidebars/#lists-of-records) covers `useRecords` and `useRecordSelection`, and [Text selection](/docs/guides/text-selection/) covers `useTextSelection`.
 
 `useReadable(readable, fallback)` follows any core readable and returns its value, or `fallback` while there is none. Keep `fallback` a stable reference, such as a module constant.
 
@@ -6190,7 +6448,9 @@ A root note with no text and no replies is removed when its popover closes, or w
 
 ## Custom rendering
 
-Slots are snippets. `InkViewport` takes `loading`, `empty`, `error`, `locked`, `annotation` and `pageError`. `InkThreadPopover` takes `children` as a snippet that receives the popover’s props. `InkToolButton` takes `children` as a snippet of `{ active, label }`, and `InkCommand` one of `{ label, busy }`. The props each receives are typed as `AnnotationSlotProps` and `ThreadPopoverSlotProps`, the same types the Vue and React packages export.
+Slots are snippets. `InkViewport` takes `loading`, `empty`, `error`, `locked`, `annotation`, `mark`, `draft` and `pageError`. `InkThreadPopover` takes `children` as a snippet that receives the popover’s props. `InkToolButton` takes `children` as a snippet of `{ active, label }`, and `InkCommand` one of `{ label, busy }`. The props each receives are typed as `AnnotationSlotProps`, `MarkSlotProps`, `DraftSlotProps` and `ThreadPopoverSlotProps`, the same types the Vue and React packages export.
+
+Use the `draft` snippet to draw the box you drag out for an area redaction or a text box with your own component. It receives `{ tool, rect }`, where `rect` is in CSS pixels relative to the page. The box takes no pointer events, and your content inherits that. The `mark` snippet draws a plugin’s marks with your own components: see [Your own marks](/docs/guides/plugins/#your-own-marks).
 
 `InkRoot` takes `decorateAnnotation`, which returns your own `data`, `classes` and `description` for an annotation’s element, as `mountViewer` describes in [Your own chrome](/docs/frameworks/plain-dom/#your-own-chrome). Pass a new function when its output depends on your own state, and Inkbar applies it again.
 
@@ -6248,13 +6508,15 @@ On a focused annotation:
 
 The full table, with the zoom and page keys, is in [Annotations](/docs/guides/annotations/#tools-and-keyboard).
 
+Set `markFocus="roving"` on `InkRoot` to make every annotation and plugin mark one Tab stop, with `ArrowUp` and `ArrowDown` moving between them across pages. The default, `"tab"`, gives each mark its own stop. You can switch while a document is open. See [Marks as one Tab stop](/docs/guides/annotations/#marks-as-one-tab-stop).
+
 ## Styling
 
 Components carry state on data attributes, for example `[data-annotation][data-state="selected"]` and `[data-tool="highlight"][data-state="on"]`. `@inkbar/theme` gives a default look. Your own CSS overrides it without `!important`. An annotation’s shape, colours and text come from its data, and a stylesheet cannot repaint them. `InkRoot`, `InkViewport`, `InkToolbar` and the toolbar controls accept `class`.
 
 ## Hooks
 
-`useDocument`, `useAnnotations`, `useTool`, `useSelection`, `useZoom`, `usePage`, `useHistory`, `useEmbedded`, `useCommand`, `useSearch`, `useForm`, `useToolOptions`, `useToolStyle`, `useRecords` and `useRecordSelection` read the state of the nearest `InkRoot`. Call them during component initialisation, as you would `getContext`. Build your own controls or side panel from them. [Lists of records](/docs/guides/sidebars/#lists-of-records) covers `useRecords` and `useRecordSelection`.
+`useDocument`, `useAnnotations`, `useTool`, `useSelection`, `useZoom`, `usePage`, `useHistory`, `useEmbedded`, `useCommand`, `useSearch`, `useForm`, `useRedaction`, `useTextSelection`, `useToolOptions`, `useToolStyle`, `useRecords` and `useRecordSelection` read the state of the nearest `InkRoot`. Call them during component initialisation, as you would `getContext`. Build your own controls or side panel from them. [Lists of records](/docs/guides/sidebars/#lists-of-records) covers `useRecords` and `useRecordSelection`, and [Text selection](/docs/guides/text-selection/) covers `useTextSelection`.
 
 `useReadable(() => readable, fallback)` follows any core readable. It returns an object whose `current` holds the value, or `fallback` while there is none.
 
@@ -6450,7 +6712,7 @@ Buttons show an icon from `@inkbar/icons`; replace their children with your own 
 
 `createToolbar` gives one Tab stop to all its buttons, with arrow keys between them. A button you append joins that order, so your own buttons need no wrapper. An input, select or textarea you add keeps its arrow keys and its own `tabindex`: it is a Tab stop unless you give it `tabindex="-1"`.
 
-`createViewer` takes the [`mountViewer` options](#your-own-chrome) except `container` and `document`, plus `source` and `assets` (both required), `password`, `passwordPrompt`, `messages`, `locale`, `defaults`, `history`, `annotations`, `fields`, `fileAnnotations`, `plugins`, `redactionConfirm`, `onRedacted`, `onReady` and `onError`. `fileAnnotations: 'locked'` keeps the annotations other programs put in the file as they are; the default, `'editable'`, lets people edit and delete them ([Saving](/docs/guides/saving/#annotations-from-other-programs)). `redactionConfirm` and `onRedacted` go with [applying redactions](/docs/guides/redaction/). Set `threads` to `false` to leave threads out. `viewer.status`, `viewer.document`, `viewer.engine`, `viewer.viewport` and `viewer.tools` are readables; the last two change when the engine rebuilds. `viewer.setMessages(set)` and `viewer.setLocale(tag)` switch language without a remount, and `viewer.messages` is the set in use; see [Translations](/docs/guides/translations/). `viewer.activated` is a readable too: the id of the annotation the user last clicked or activated with Enter or Space, or `null`. `viewer.setActivated(id)` activates one from your code without calling `onActivate`. It ignores an id the document doesn’t have, and `setActivated(null)` clears it. A password you pass to `open` replaces the `createViewer` one for that load. A locked file opens a password dialog unless you pass `passwordPrompt: false`; see [Locked files](/docs/guides/locked-files/).
+`createViewer` takes the [`mountViewer` options](#your-own-chrome) except `container` and `document`, plus `source` and `assets` (both required), `password`, `passwordPrompt`, `messages`, `locale`, `defaults`, `history`, `annotations`, `fields`, `fileAnnotations`, `plugins`, `redactionConfirm`, `onRedacted`, `onReady` and `onError`. `fileAnnotations: 'locked'` keeps the annotations other programs put in the file as they are; the default, `'editable'`, lets people edit and delete them ([Saving](/docs/guides/saving/#annotations-from-other-programs)). `redactionConfirm` and `onRedacted` go with [applying redactions](/docs/guides/redaction/). Set `threads` to `false` to leave threads out. `viewer.status`, `viewer.document`, `viewer.engine`, `viewer.viewport` and `viewer.tools` are readables; the last two change when the engine rebuilds. `viewer.textSelection` is a readable of the text selected in the pages; see [Text selection](/docs/guides/text-selection/). `viewer.setMessages(set)` and `viewer.setLocale(tag)` switch language without a remount, and `viewer.messages` is the set in use; see [Translations](/docs/guides/translations/). `viewer.activated` is a readable too: the id of the annotation the user last clicked or activated with Enter or Space, or `null`. `viewer.setActivated(id)` activates one from your code without calling `onActivate`. It ignores an id the document doesn’t have, and `setActivated(null)` clears it. A password you pass to `open` replaces the `createViewer` one for that load. A locked file opens a password dialog unless you pass `passwordPrompt: false`; see [Locked files](/docs/guides/locked-files/).
 
 `plugins` takes plugins from `definePlugin`, set up once for the viewer’s life. Their tools join the viewer’s without `tools`. Place a plugin command with `createCommandButton(viewer, 'review.suggest')` and a plugin tool with `createToolButton(viewer, 'review.box')`. `viewer.commands.get(id)` returns a command for a control of your own. [Plugins](/docs/guides/plugins/) has the details.
 
@@ -6496,7 +6758,8 @@ Options:
 * `container` and `document`, both required.
 * `tools`: the creation tools to register, from `allTools()` or the factories in `@inkbar/core/dom`. `select-text` and `select` are always present.
 * `zoom` (a number, `'fit-width'` or `'fit-page'`; default `'fit-width'`), `page`, `mode` (`'continuous'` or `'single'`), `rotation` (0, 90, 180 or 270) and `tool` set the starting view. Change them later through `engine.viewport` and `engine.tools`.
-* `gap`, `buffer`, `pinchZoom` and `customAnnotations` are fixed for a build. Change them with `engine.rebuild`.
+* `gap`, `buffer`, `pinchZoom`, `customAnnotations` and `customDrafts` are fixed for a build. Change them with `engine.rebuild`.
+* `customDrafts` (default `false`) leaves the box you drag out for an area redaction or a text box empty, for you to draw. While a drag is live, `engine.draft` holds `{ page, tool, rect, element }`, and `null` otherwise: render into `element`, which sits in the page. `rect` is in CSS pixels relative to the page. The box takes no pointer events, and content you put in it inherits that.
 * `pinchZoom` (default `true`) zooms the document when two fingers pinch over the container, and on a trackpad pinch or ctrl+wheel. Set it to `false` to leave pinching to the browser, which then zooms the whole page.
 * `decorateAnnotation(annotation)` returns your own `data`, `classes` and `description` for an annotation’s element, or `undefined`. `{ data: { 'my-flag': 'on' } }` writes `data-my-flag="on"`, and `description` becomes the element’s `aria-description`. Data keys are lower-case kebab case. Inkbar applies them again whenever the annotations change. Call `engine.redecorate()` when they depend on anything else. Core’s own attributes and `ink-` classes always win.
 * `onActivate(id)` fires when the user activates an annotation.
@@ -6551,6 +6814,7 @@ Style the marks from the attributes you set, for example `[data-annotation][data
 * `card.anchor` is the anchored annotation’s element, or `null` while its page is unmounted. `card.destroy()` removes the panel and its listeners.
 * `placePanel(panel, rect)` positions a fixed panel below a `DOMRect`, or above it when only that fits, inside the window. Use it for a panel anchored to something other than an annotation.
 * `observeAnnotationElement(root, id, onChange)` calls `onChange` with the element for annotation `id` now and whenever it changes, and returns a function that stops observing. `createPopover` uses it to follow the anchor.
+* `createSelectionMenu(viewer)` shows a panel of your own buttons next to the text selection. For a panel you build yourself, `bindSelectionMenu(root, panel, { onEscape })` gives it the same press and keyboard behaviour, and `observeSelectionAnchor(root, onChange)` reports the element on the selection’s last page to place it against. [Text selection](/docs/guides/text-selection/) has the details.
 
 A plugin’s marks and cards are built on these APIs. For a complete example, see the sandbox’s [suggestions plugin](https://github.com/inkbar/inkbar/blob/main/apps/sandbox/src/plugin/suggestions.ts). It keeps its own data under `custom.sandbox`.
 

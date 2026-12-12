@@ -20,6 +20,7 @@ Start with the [Introduction](https://inkbar.dev/docs.md) and the [Quickstart](h
 - [Annotations](https://inkbar.dev/docs/guides/annotations.md): Which annotations Inkbar creates and displays, how to save them, how to follow changes and how the tools work from the keyboard.
 - [Drawing](https://inkbar.dev/docs/guides/drawing.md): Draw freehand, add shapes, lines and text boxes, and set their colour, line style and text style from the toolbar or from code.
 - [Search](https://inkbar.dev/docs/guides/search.md): Find text with the find bar or from code, read where each match sits on the page, and turn matches into a plugin's records.
+- [Text selection](https://inkbar.dev/docs/guides/text-selection.md): Read the text a person selects in the pages, mark it as a highlight or a redaction, and show a menu of your own buttons next to it.
 - [Sidebars](https://inkbar.dev/docs/guides/sidebars.md): Put panels beside the pages, fill them with thumbnails, search results or your own markup, and list a plugin's records as cards.
 - [Thumbnails](https://inkbar.dev/docs/guides/thumbnails.md): Draw pages as small images, list them as a page navigator, and use one thumbnail in a dialog or a card.
 - [Outline and links](https://inkbar.dev/docs/guides/outline-and-links.md): Show the document's bookmarks as a tree, follow links on the page, handle web addresses in your app and add Back and Forward buttons.

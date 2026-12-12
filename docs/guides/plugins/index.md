@@ -227,6 +227,121 @@ Call `useCommand` inside `InkRoot`. Announce `status` yourself if your control s
 
 A plugin tool's id is `<plugin>.<id>`, so tool `stamp` of plugin `review` is `review.stamp`. Pass that id to `InkToolButton` (`createToolButton` in plain DOM). The tool needs no entry in `tools`. The button takes the tool's own label and icon; pass `label` to change the name.
 
+## Your own marks
+
+A plugin's marks are buttons by default, and a click opens the plugin's card. A framework package can draw them with your own components instead. List the plugin's records keys in `customMarks` on `InkViewport` and give it a `mark` slot (Vue), `renderMark` (React) or a `mark` snippet (Svelte). A records key is `<plugin>.<records>`, so the `suggestions` records of plugin `review` are `review.suggestions`.
+
+**Vue**
+
+```vue
+<InkRoot :src="file" :assets="assets" :plugins="plugins">
+  <InkViewport :custom-marks="['review.suggestions']">
+    <template #mark="{ rects, actions, tabbable }">
+      <span
+        v-for="(r, i) in rects"
+        :key="i"
+        class="suggestion-line"
+        :style="{
+          position: 'absolute',
+          left: `${r.left}px`,
+          top: `${r.top}px`,
+          width: `${r.width}px`,
+          height: `${r.height}px`,
+        }"
+      />
+      <button
+        v-for="a in actions"
+        :key="a.key"
+        type="button"
+        :tabindex="tabbable ? 0 : -1"
+        @click="a.run()"
+      >
+        {{ a.label }}
+      </button>
+    </template>
+  </InkViewport>
+</InkRoot>
+```
+
+**React**
+
+```tsx
+<InkRoot src={file} assets={assets} plugins={plugins}>
+  <InkViewport
+    customMarks={['review.suggestions']}
+    renderMark={({ rects, actions, tabbable }) => (
+      <>
+        {rects.map((r, i) => (
+          <span
+            key={i}
+            className="suggestion-line"
+            style={{
+              position: 'absolute',
+              left: r.left,
+              top: r.top,
+              width: r.width,
+              height: r.height,
+            }}
+          />
+        ))}
+        {actions.map((a) => (
+          <button key={a.key} type="button" tabIndex={tabbable ? 0 : -1} onClick={a.run}>
+            {a.label}
+          </button>
+        ))}
+      </>
+    )}
+  />
+</InkRoot>
+```
+
+**Svelte**
+
+```svelte
+<InkRoot src={file} {assets} {plugins}>
+  <InkViewport customMarks={['review.suggestions']}>
+    {#snippet mark({ rects, actions, tabbable })}
+      {#each rects as r, i (i)}
+        <span
+          class="suggestion-line"
+          style:position="absolute"
+          style:left="{r.left}px"
+          style:top="{r.top}px"
+          style:width="{r.width}px"
+          style:height="{r.height}px"
+        ></span>
+      {/each}
+      {#each actions as a (a.key)}
+        <button type="button" tabindex={tabbable ? 0 : -1} onclick={a.run}
+          >{a.label}</button
+        >
+      {/each}
+    {/snippet}
+  </InkViewport>
+</InkRoot>
+```
+
+A key needs both: a key listed without the slot keeps the default look, and so does a slot with no keys. One slot serves every listed key, so branch on `key` when you list more than one. Other plugins' marks keep their buttons. Your content renders inside your app, so your providers, contexts and components work in it. Changing `customMarks` redraws those marks without reloading the viewer.
+
+Inkbar still places each mark and makes it focusable: it creates an empty element at the mark's position, and your content goes inside. That element ignores presses, and only your top-level elements take them. Give each box `position: absolute`, one per line, and a press between lines reaches the page, where it can start a text selection. The active tool ignores presses on your content, so a click on one of your buttons draws nothing on the page. A click or focus inside the mark selects its record and opens no card.
+
+The slot receives `MarkSlotProps`:
+
+| Prop                       | What it holds                                                                                                                                                                              |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `key`, `plugin`, `records` | The records key, `<plugin>.<records>`, and its two parts                                                                                                                                   |
+| `record`                   | The record, typed as `RecordBase`. Cast it to the plugin's record type                                                                                                                     |
+| `rects`                    | One box per line, in CSS pixels relative to the mark, whose top-left is 0,0                                                                                                                |
+| `box`                      | The mark's own box, in CSS pixels relative to the page                                                                                                                                     |
+| `state`                    | `'selected'` while the record is selected, else `'idle'`                                                                                                                                   |
+| `focused`                  | True while focus is on the mark or inside it                                                                                                                                               |
+| `tabbable`                 | Whether your controls belong in the Tab order. Give them a `tabindex` of `-1` while it is false                                                                                            |
+| `paused`                   | True while the document takes no edits. Actions do nothing then                                                                                                                            |
+| `select()`                 | Selects the record                                                                                                                                                                         |
+| `actions`                  | The card's actions, in order: `{ key, label, run }`. `key` is the action's name, or its index (`"0"`, `"1"`…) when the plugin lists its actions as an array. Each `run()` is one undo step |
+
+With [marks as one Tab stop](https://inkbar.dev/docs/guides/annotations.md#marks-as-one-tab-stop), one of your marks is among the marks the arrow keys move between. Tab on a focused mark steps through the controls inside it, then leaves the viewer, and `Shift` + `Tab` steps back. `tabbable` is false until focus enters the mark, which keeps your controls out of the Tab order until then. Arrow keys in a native field or an ARIA widget inside a mark stay with that control. If your `keydown` handler calls `preventDefault()` on an arrow key, focus stays on your control.
+
 ## Loading and saving records
 
 A plugin can keep records of its own, such as suggestions, in a store that each open document gets. Inkbar keeps no plugin data. To load and save its records, give it two functions:

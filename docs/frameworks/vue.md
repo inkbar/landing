@@ -99,7 +99,9 @@ A root note with no text and no replies is removed when its popover closes, or w
 
 ## Custom rendering
 
-Slots let you render parts yourself. `InkViewport` has `loading`, `empty`, `error`, `locked`, `annotation` and `page-error` slots. `InkThreadPopover` has a scoped default slot that receives the popover's props, the default slot of `InkToolButton` receives `{ active, label }`, and that of `InkCommand` receives `{ label, busy }`. The props are typed as `AnnotationSlotProps` and `ThreadPopoverSlotProps`, the same types the React and Svelte packages export.
+Slots let you render parts yourself. `InkViewport` has `loading`, `empty`, `error`, `locked`, `annotation`, `mark`, `draft` and `page-error` slots. `InkThreadPopover` has a scoped default slot that receives the popover's props, the default slot of `InkToolButton` receives `{ active, label }`, and that of `InkCommand` receives `{ label, busy }`. The props are typed as `AnnotationSlotProps`, `MarkSlotProps`, `DraftSlotProps` and `ThreadPopoverSlotProps`, the same types the React and Svelte packages export.
+
+Use the `draft` slot to draw the box you drag out for an area redaction or a text box with your own component. It receives `{ tool, rect }`, where `rect` is in CSS pixels relative to the page. The box takes no pointer events, and your content inherits that. The `mark` slot draws a plugin's marks with your own components: see [Your own marks](https://inkbar.dev/docs/guides/plugins.md#your-own-marks).
 
 `InkRoot` takes `decorate-annotation`, a function that returns your own `data`, `classes` and `description` for an annotation's element, as `mountViewer` describes in [Your own chrome](https://inkbar.dev/docs/frameworks/plain-dom.md#your-own-chrome). Pass a new function when its output depends on your own state, and Inkbar applies it again.
 
@@ -149,12 +151,14 @@ On a focused annotation:
 
 The full table, with the zoom and page keys, is in [Annotations](https://inkbar.dev/docs/guides/annotations.md#tools-and-keyboard).
 
+Set `mark-focus` to `"roving"` on `InkRoot` to make every annotation and plugin mark one Tab stop, with `ArrowUp` and `ArrowDown` moving between them across pages. The default, `"tab"`, gives each mark its own stop. You can switch while a document is open. See [Marks as one Tab stop](https://inkbar.dev/docs/guides/annotations.md#marks-as-one-tab-stop).
+
 ## Styling
 
 Components carry state on data attributes, for example `[data-annotation][data-state="selected"]` and `[data-tool="highlight"][data-state="on"]`. `@inkbar/theme` gives a default look. Your own CSS overrides it without `!important`. An annotation's shape, colours and text come from its data, and a stylesheet cannot repaint them.
 
 ## Composables
 
-`useDocument`, `useAnnotations`, `useTool`, `useSelection`, `useZoom`, `usePage`, `useHistory`, `useEmbedded`, `useCommand`, `useSearch`, `useForm`, `useToolOptions`, `useToolStyle`, `useRecords` and `useRecordSelection` read the state of the nearest `InkRoot`. Build your own controls or side panel from them. [Lists of records](https://inkbar.dev/docs/guides/sidebars.md#lists-of-records) covers `useRecords` and `useRecordSelection`.
+`useDocument`, `useAnnotations`, `useTool`, `useSelection`, `useZoom`, `usePage`, `useHistory`, `useEmbedded`, `useCommand`, `useSearch`, `useForm`, `useRedaction`, `useTextSelection`, `useToolOptions`, `useToolStyle`, `useRecords` and `useRecordSelection` read the state of the nearest `InkRoot`. Build your own controls or side panel from them. [Lists of records](https://inkbar.dev/docs/guides/sidebars.md#lists-of-records) covers `useRecords` and `useRecordSelection`, and [Text selection](https://inkbar.dev/docs/guides/text-selection.md) covers `useTextSelection`.
 
 `useReadable(source, fallback)` follows any core readable, passed as is, as a ref or as a getter. It returns a read-only ref that holds `fallback` while there is none.
