@@ -2,6 +2,18 @@
 
 > For agents: the full Inkbar documentation index is at https://inkbar.dev/llms.txt. Every docs page is also available as Markdown: replace the trailing slash with `.md`, so https://inkbar.dev/docs/quickstart/ becomes https://inkbar.dev/docs/quickstart.md.
 
+## 0.22.1 (12 December 2026)
+
+This release fixes redactions that failed when a mark reached into the space around a neighbouring line of text.
+
+### Fixed
+
+- Applying redactions no longer fails with `RedactionFailed` when a mark reaches into the gap above or below a nearby line without touching its letters. Drawing a box with some room around one line of close-set text now works as expected. The neighbouring line stays intact.
+- A letter the mark does touch is still removed. For example, a mark that catches a descender from the line above takes that letter.
+- This fix covers upright and sideways text. Text at other angles and vertical writing keep the previous, stricter behaviour.
+
+[Full changelog on GitHub](https://github.com/inkbar/inkbar/releases/tag/v0.22.1)
+
 ## 0.22.0 (12 December 2026)
 
 This release lets you draw plugin marks and drag boxes with your own components, adds a menu for selected text, and lets every mark share one Tab stop. It also fixes Inkbar in Astro builds and behind a backend in development.
