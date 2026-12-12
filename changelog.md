@@ -2,6 +2,18 @@
 
 > For agents: the full Inkbar documentation index is at https://inkbar.dev/llms.txt. Every docs page is also available as Markdown: replace the trailing slash with `.md`, so https://inkbar.dev/docs/quickstart/ becomes https://inkbar.dev/docs/quickstart.md.
 
+## 0.22.2 (12 December 2026)
+
+A text selection made with the mouse ends where you let go. Before, a drag could run on to the end of the page's text.
+
+### Fixed
+
+- A mouse drag that selects text stops at the pointer when it ends over a redaction, over a highlight or in the blank space between lines. It used to run to the end of the page's text.
+- The selection menu offers to mark the text you selected. It used to offer the rest of the page too.
+- A drag from a highlight or other text markup keeps its last end as you move through the space between lines.
+
+[Full changelog on GitHub](https://github.com/inkbar/inkbar/releases/tag/v0.22.2)
+
 ## 0.22.1 (12 December 2026)
 
 This release fixes redactions that failed when a mark reached into the space around a neighbouring line of text.
