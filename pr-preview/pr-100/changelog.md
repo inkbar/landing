@@ -4,14 +4,13 @@
 
 ## 0.22.2 (12 December 2026)
 
-Text selection with the mouse now ends where you let go. Before, a drag could run on to the end of the page's text.
+A text selection made with the mouse ends where you let go. Before, a drag could run on to the end of the page's text.
 
 ### Fixed
 
-- A mouse drag that selected text no longer runs to the end of the page when it ends over a redaction, over a highlight or in the blank space between lines. The selection now stops at the pointer.
-- The selection menu now offers to mark only the text you selected, not the rest of the page.
-- Dragging from a highlight or other text markup keeps its last end as you move through the space between lines, so the selection no longer jumps.
-- Touch and pen selection, and presses on form fields, links and your own content, work as before.
+- A mouse drag that selects text stops at the pointer when it ends over a redaction, over a highlight or in the blank space between lines. It used to run to the end of the page's text.
+- The selection menu offers to mark the text you selected. It used to offer the rest of the page too.
+- A drag from a highlight or other text markup keeps its last end as you move through the space between lines.
 
 [Full changelog on GitHub](https://github.com/inkbar/inkbar/releases/tag/v0.22.2)
 
