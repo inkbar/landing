@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-09",
-  "inkbar": "0.21.0 (PDFium v8165.15)",
+  "date": "2026-12-12",
+  "inkbar": "0.22.0 (PDFium v8165.17)",
   "versions": {
-    "inkbar": "0.21.0 (PDFium v8165.15)",
+    "inkbar": "0.22.0 (PDFium v8165.17)",
     "pdfjs": "6.4.299",
     "poppler": "26.08.0",
     "ghostscript": "10.07.1",
@@ -78,33 +78,33 @@
       "split": 12,
       "byRenderer": {
         "inkbar": {
-          "agreesWithMost": 71,
-          "standsAlone": 1,
+          "agreesWithMost": 72,
+          "standsAlone": 0,
           "agreesWithInkbar": 85,
           "notDrawn": 0
         },
         "pdfjs": {
           "agreesWithMost": 71,
           "standsAlone": 0,
-          "agreesWithInkbar": 73,
+          "agreesWithInkbar": 74,
           "notDrawn": 0
         },
         "poppler": {
           "agreesWithMost": 71,
           "standsAlone": 0,
-          "agreesWithInkbar": 76,
+          "agreesWithInkbar": 77,
           "notDrawn": 0
         },
         "ghostscript": {
           "agreesWithMost": 73,
           "standsAlone": 0,
-          "agreesWithInkbar": 82,
+          "agreesWithInkbar": 83,
           "notDrawn": 0
         },
         "quartz": {
           "agreesWithMost": 71,
           "standsAlone": 0,
-          "agreesWithInkbar": 71,
+          "agreesWithInkbar": 72,
           "notDrawn": 0
         }
       },
@@ -10145,10 +10145,10 @@
       "drawn": ["inkbar", "pdfjs", "poppler", "ghostscript", "quartz"],
       "blank": false,
       "agree": {
-        "inkbar|pdfjs": false,
-        "inkbar|poppler": false,
-        "inkbar|ghostscript": false,
-        "inkbar|quartz": false,
+        "inkbar|pdfjs": true,
+        "inkbar|poppler": true,
+        "inkbar|ghostscript": true,
+        "inkbar|quartz": true,
         "pdfjs|poppler": true,
         "pdfjs|ghostscript": true,
         "pdfjs|quartz": true,
