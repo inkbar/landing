@@ -2,6 +2,35 @@
 
 > For agents: the full Inkbar documentation index is at https://inkbar.dev/llms.txt. Every docs page is also available as Markdown: replace the trailing slash with `.md`, so https://inkbar.dev/docs/quickstart/ becomes https://inkbar.dev/docs/quickstart.md.
 
+## 0.22.0 (12 December 2026)
+
+This release lets you draw plugin marks and drag boxes with your own components, adds a menu for selected text, and lets every mark share one Tab stop. It also fixes Inkbar in Astro builds and behind a backend in development.
+
+### New
+
+- **Your own plugin marks.** `InkViewport` takes `customMarks` with a `#mark` slot in Vue, `renderMark` in React or a `mark` snippet in Svelte. Your content stays in your app's tree, so context works as usual. It gets the mark's record, one rect per line, its actions and its focus state. Each action is one undo step. `MarksOptions.rects` returns one rect per line, so a multi-line mark can draw a box per line.
+- **One Tab stop for marks.** Set `markFocus: 'roving'` on the viewer or on `InkRoot`. Tab then lands on one mark, and ArrowUp and ArrowDown move between marks across pages. A document full of suggestions no longer means dozens of Tab stops. Focus stays in the viewer when the focused mark is deleted or scrolls away. Tab also steps through the controls inside a custom mark. Fields and widgets keep their own arrow keys.
+- **Text selection menu.** `useTextSelection()` and `InkSelectionMenu` in Vue, React and Svelte, and `createSelectionMenu` for plain viewers, show your own buttons next to selected text. You can add actions such as Highlight or Redact. On touch screens the menu sits below the selection. The viewer also exposes `viewer.textSelection`, `viewer.markSelection()` and `viewer.clearTextSelection()`.
+- **Your own drag box.** A `draft` slot in Vue, `renderDraft` in React or a `draft` snippet in Svelte draws the box you drag out for an area redaction or a text box.
+- **Sticky area redaction.** `redactAreaTool({ sticky: true })` keeps the tool on, so you can draw several boxes in a row. Each box is its own undo step. A drag on an existing redaction moves or resizes it, and `Delete` removes it.
+
+### Improved
+
+- `Escape` mid-drag now drops the box for area redaction, text boxes and freehand. It also works after you pick a tool from a toolbar button.
+
+### Fixed
+
+- Inkbar now loads in Astro builds.
+- In development behind Laravel, Rails or Django, Inkbar now loads its files from Vite's `server.origin`. This means the viewer starts there.
+- A highlight or redaction across two pages is now one undo step.
+- Drawing, moving, resizing and marquee drags now stay in place through a zoom, rotation, pinch or scroll mid-drag. The preview also follows the view while the pointer is still.
+- A drag that starts on a highlight now selects text from where you pressed, even after a zoom or scroll.
+- Clicking a button inside a custom mark no longer turns a text selection into a highlight.
+- If a card throws for one mark, the rest of the page still draws.
+- Dotted lines keep their spacing. Image masks and coloured Type 3 glyphs now take the right fill opacity.
+
+[Full changelog on GitHub](https://github.com/inkbar/inkbar/releases/tag/v0.22.0)
+
 ## 0.21.0 (9 December 2026)
 
 Inkbar now stays responsive on PDFs built to be expensive to read. Reading links, the outline and forms takes bounded time on any file, and saving no longer hangs on a huge form.
