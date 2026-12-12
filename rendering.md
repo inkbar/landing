@@ -12,7 +12,7 @@ A page counts when the file carries every font it uses and an appearance for eve
 
 135 files from GovDocs1, a public collection of documents from United States government web sites: 356 pages drawn, 85 of them counted. A fixed rule picked the files from PDF files on federal sites, in three passes, and 1 file was added by hand and is marked where shown. 228 files were left out for what the documents contain and who wrote them.
 
-Of the first pass's 121 files, 69 were left out after all five renderers had drawn them, and those files included pages where a renderer other than Inkbar stood alone and pages where Inkbar differed. 21 of them were left out after a look at their drawings; they held 17 counted pages, and Inkbar differed on 7 of those. The files of the second and third passes were read, with Poppler's drawings of their pages, before any other renderer drew them or any comparison was made: 79 of the second pass's 120 and 80 of the third pass's 121 were left out then. On those passes' files kept, Inkbar agrees with most on 43 of their 53 counted pages.
+Of the first pass's 121 files, 69 were left out after all five renderers had drawn them, and those files included pages where a renderer other than Inkbar stood alone and pages where Inkbar differed. 21 of them were left out after a look at their drawings; they held 17 counted pages, and Inkbar differed on 7 of those. The files of the second and third passes were read, with Poppler's drawings of their pages, before any other renderer drew them or any comparison was made: 79 of the second pass's 120 and 80 of the third pass's 121 were left out then. On those passes' files kept, Inkbar agrees with most on 44 of their 53 counted pages. An earlier run with Inkbar 0.21.0 found Inkbar standing alone on one of these pages, where the dots of a dotted rule sat too far apart; that fault was fixed in 0.22.0 before this run.
 
 The rule, every reason a file was left out, the figures for each read-through and the list of sources are under "How the outside files were chosen" below.
 
@@ -20,7 +20,7 @@ The rule, every reason a file was left out, the figures for each read-through an
 
 | Renderer | Agrees with most | Stands alone |
 | -------- | ---------------- | ------------ |
-| Inkbar | 71 of 85 | 1 |
+| Inkbar | 72 of 85 | 0 |
 | PDF.js | 71 of 85 | 0 |
 | Poppler | 71 of 85 | 0 |
 | Ghostscript | 73 of 85 | 0 |
@@ -54,7 +54,7 @@ Left out of the counts: 151 pages where the file names a standard font without c
 
 ## Where Inkbar differs
 
-Every counted page, in either set, where Inkbar's drawing agrees with fewer than three of the other four: 29 pages. On 27 of the 29 there is no majority: no renderer agrees with three of the others. Inkbar stands alone on one of them: GovDocs1 file 002867, page 2, shown as “Fact sheet with a dotted column rule”. Inkbar's drawing agrees with none of the others on 5 of them (2 in the outside files and 3 in the test files). It stands alone where the other four all agree with each other, on 1 of those 5.
+Every counted page, in either set, where Inkbar's drawing agrees with fewer than three of the other four: 28 pages. On 27 of the 28 there is no majority: no renderer agrees with three of the others. Inkbar stands alone on none of them. Inkbar's drawing agrees with none of the others on 4 of them (1 in the outside files and 3 in the test files). It stands alone where the other four all agree with each other, on 0 of those 4.
 
 A file can give colours in CMYK, the four inks of a printing press. There is no single conversion from CMYK to screen colours, and each renderer uses its own, so a CMYK page can differ between renderers that all follow the file.
 
@@ -62,7 +62,7 @@ The page shows the five drawings of each, and a picture of where Inkbar and one 
 
 ### Outside files
 
-14 pages. No renderer agrees with three of the others on 12 of them. Inkbar stands alone on 1 of them.
+13 pages. No renderer agrees with three of the others on 12 of them.
 
 - **Worksheet with a blue gradient header**, GovDocs1 file 000162, page 1. Source: http://oceanservice.noaa.gov/education/kits/estuaries/lessons/estuary_subrev.pdf. No majority. The blue header bar and the waves along the foot are colour gradients, and each renderer draws its own shade of blue; Poppler and Ghostscript are the only two that agree. Drawings that agree with Inkbar's: none.
 - **Leaflet printed over a full-page photograph**, GovDocs1 file 000355, page 1. Source: http://www.ssa.gov/medicareoutreach2/Pursepill-RU.pdf. No majority. The photograph fills the page: PDF.js, Ghostscript and Quartz draw the last column of pixels along its right-hand edge darker than Inkbar and Poppler do, a line one pixel wide at the size the check compared and too thin to show in these reduced pictures. Drawings that agree with Inkbar's: Poppler. The difference picture is 612 px wide, and its marks are faint there: https://inkbar.dev/_astro/000355-1-inkbar-diff.19lNdprV.webp
@@ -77,7 +77,6 @@ The page shows the five drawings of each, and a picture of where Inkbar and one 
 - **Fact sheet with a black header bar**, GovDocs1 file 002865, page 1. Source: http://www.nida.nih.gov/PDF/InfoFacts/Driving-Sp.pdf. No majority. The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a bluer black, and Quartz to a darker black. Drawings that agree with Inkbar's: Poppler and Ghostscript.
 - **Fact sheet with a black header bar, page 2**, GovDocs1 file 002865, page 2. Source: http://www.nida.nih.gov/PDF/InfoFacts/Driving-Sp.pdf. No majority. The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a bluer black, and Quartz to a darker black. Drawings that agree with Inkbar's: Poppler and Ghostscript.
 - **Fact sheet with a black header bar, page 3**, GovDocs1 file 002865, page 3. Source: http://www.nida.nih.gov/PDF/InfoFacts/Driving-Sp.pdf. No majority. The header bar is a CMYK rich black: Inkbar, Poppler and Ghostscript convert it to the same near black, PDF.js to a bluer black, and Quartz to a darker black. Drawings that agree with Inkbar's: Poppler and Ghostscript.
-- **Fact sheet with a dotted column rule**, GovDocs1 file 002867, page 2. Source: http://ndep.nih.gov/diabetes/pubs/KidsTips_What_Spanish.pdf. Inkbar stands alone. The dotted rule between the columns is a row of round dots, drawn as dashes of no length. Inkbar's PDFium draws each one as a dash 0.1 units long and keeps the gap after it, so its dots sit 1.7% further apart and fall out of line with the other four's further down the page. The other four agree with each other. Drawings that agree with Inkbar's: none.
 
 ### Inkbar's test files
 
@@ -137,13 +136,13 @@ Examples:
 
 | Renderer | Version |
 | -------- | ------- |
-| Inkbar | 0.21.0 (PDFium v8165.15) |
+| Inkbar | 0.22.0 (PDFium v8165.17) |
 | PDF.js | 6.4.299 |
 | Poppler | 26.08.0 |
 | Ghostscript | 10.07.1 |
 | Quartz | PDFKit on macOS 27.2.1 |
 
-Inkbar, PDF.js, Poppler and Ghostscript ran on Fedora 45, x86_64, Inkbar and PDF.js in headless Chromium, and Quartz ran on macOS 27.2.1, Apple Silicon. Quartz is how macOS draws PDFs in Preview, through PDFKit, which draws some annotations with its own look in place of the one the file stores. Results dated 9 December 2026.
+Inkbar, PDF.js, Poppler and Ghostscript ran on Fedora 45, x86_64, Inkbar and PDF.js in headless Chromium, and Quartz ran on macOS 27.2.1, Apple Silicon. Quartz is how macOS draws PDFs in Preview, through PDFKit, which draws some annotations with its own look in place of the one the file stores. Results dated 12 December 2026.
 
 Every page was drawn at 2 pixels per point, on white, at the page's own rotation, with annotations and form fields as each renderer draws them by default. The drawings on this page are reduced. Select one to open it at up to 612 pixels wide, half the size the check compared for a US Letter page, and less for a larger page.
 
