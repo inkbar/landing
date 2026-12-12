@@ -23,6 +23,7 @@ export const sidebar: SidebarGroup[] = [
       { label: 'Annotations', slug: 'docs/guides/annotations' },
       { label: 'Drawing', slug: 'docs/guides/drawing' },
       { label: 'Search', slug: 'docs/guides/search' },
+      { label: 'Text selection', slug: 'docs/guides/text-selection' },
       { label: 'Sidebars', slug: 'docs/guides/sidebars' },
       { label: 'Thumbnails', slug: 'docs/guides/thumbnails' },
       { label: 'Outline and links', slug: 'docs/guides/outline-and-links' },
