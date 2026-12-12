@@ -73,7 +73,7 @@ Each control is a separate component, so put them in any order or leave some out
 
 `tool`, `page` and `zoom` are bindable too, and each has a callback prop such as `onToolChange` if you would rather not bind.
 
-`InkViewport` zooms the document on a two-finger pinch, a trackpad pinch or ctrl+wheel. With `pinchZoom={false}`, the browser handles pinches and zooms the whole page.
+`InkViewport` zooms the document on a two-finger pinch, a trackpad pinch or ctrl+wheel. With `pinchZoom={false}`, the browser handles pinches and zooms the whole page. `fitPadding` sets the space the fit zooms keep between a page and the edges of the scroll area: a number of CSS pixels, or `{ x, y }`. It defaults to `gap`. `links={false}` leaves the file's links out, with no link elements and no Tab stops. `forms="readonly"` shows the form fields with their values and gives them no input, and `forms="off"` mounts no field controls, so the page shows the fields as the file draws them.
 
 ## Forms
 
@@ -99,7 +99,7 @@ Slots are snippets. `InkViewport` takes `loading`, `empty`, `error`, `locked`, `
 
 Use the `draft` snippet to draw the box you drag out for an area redaction or a text box with your own component. It receives `{ tool, rect }`, where `rect` is in CSS pixels relative to the page. The box takes no pointer events, and your content inherits that. The `mark` snippet draws a plugin's marks with your own components: see [Your own marks](/docs/guides/plugins/#your-own-marks).
 
-`InkRoot` takes `decorateAnnotation`, which returns your own `data`, `classes` and `description` for an annotation's element, as `mountViewer` describes in [Your own chrome](/docs/frameworks/plain-dom/#your-own-chrome). Pass a new function when its output depends on your own state, and Inkbar applies it again.
+`InkRoot` takes `decorateAnnotation`, which returns your own `data`, `classes`, `description` and hover `title` for an annotation's element, as `mountViewer` describes in [Your own chrome](/docs/frameworks/plain-dom/#your-own-chrome). Pass a new function when its output depends on your own state, and Inkbar applies it again.
 
 ```svelte
 <script lang="ts">
@@ -153,7 +153,7 @@ On a focused annotation:
 
 The full table, with the zoom and page keys, is in [Annotations](/docs/guides/annotations/#tools-and-keyboard).
 
-Set `markFocus="roving"` on `InkRoot` to make every annotation and plugin mark one Tab stop, with `ArrowUp` and `ArrowDown` moving between them across pages. The default, `"tab"`, gives each mark its own stop. You can switch while a document is open. See [Marks as one Tab stop](/docs/guides/annotations/#marks-as-one-tab-stop).
+Set `markFocus="roving"` on `InkRoot` to make every annotation and plugin mark one Tab stop, with `ArrowUp` and `ArrowDown` moving between them across pages. The default, `"tab"`, gives each mark its own stop, and `"none"` gives the marks no Tab stop at all. You can switch while a document is open. See [Marks as one Tab stop](/docs/guides/annotations/#marks-as-one-tab-stop).
 
 ## Styling
 
@@ -161,7 +161,7 @@ Components carry state on data attributes, for example `[data-annotation][data-s
 
 ## Hooks
 
-`useDocument`, `useAnnotations`, `useTool`, `useSelection`, `useZoom`, `usePage`, `useHistory`, `useEmbedded`, `useCommand`, `useSearch`, `useForm`, `useRedaction`, `useTextSelection`, `useToolOptions`, `useToolStyle`, `useRecords` and `useRecordSelection` read the state of the nearest `InkRoot`. Call them during component initialisation, as you would `getContext`. Build your own controls or side panel from them. [Lists of records](/docs/guides/sidebars/#lists-of-records) covers `useRecords` and `useRecordSelection`, and [Text selection](/docs/guides/text-selection/) covers `useTextSelection`.
+`useDocument`, `useAnnotations`, `useTool`, `useSelection`, `useZoom`, `usePage`, `useHistory`, `useEmbedded`, `useCommand`, `useSearch`, `useForm`, `useRedaction`, `useTextSelection`, `useToolOptions`, `useToolStyle`, `useRecords` and `useRecordSelection` read the state of the nearest `InkRoot`. `useZoom` also returns `canZoomIn` and `canZoomOut`, which are false at the largest and smallest scale so a button can disable itself, and the limits as `min` and `max`. Call them during component initialisation, as you would `getContext`. Build your own controls or side panel from them. [Lists of records](/docs/guides/sidebars/#lists-of-records) covers `useRecords` and `useRecordSelection`, and [Text selection](/docs/guides/text-selection/) covers `useTextSelection`.
 
 `useReadable(() => readable, fallback)` follows any core readable. It returns an object whose `current` holds the value, or `fallback` while there is none.
 
