@@ -364,6 +364,8 @@ export function checkCauses(shown: ShownFile): void {
 export const RECORDED = {
   /** With Inkbar 0.20.0 Inkbar stood alone on one counted fixture page; 0.21.0 fixed it. */
   fixedFault: { engine: '0.20.0', fixedIn: '0.21.0' },
+  /** With Inkbar 0.21.0 Inkbar stood alone on one counted outside page; 0.22.0 fixed it. */
+  fixedOutsideFault: { engine: '0.21.0', fixedIn: '0.22.0' },
   firstPass: {
     engine: '0.20.0',
     /** The first pass's 122 files before any was left out. */
@@ -485,6 +487,10 @@ export function setIntro(
       )
     }
   }
+  const fault = RECORDED.fixedOutsideFault
+  timing.push(
+    `An earlier run with Inkbar ${fault.engine} found Inkbar standing alone on one of these pages, where the dots of a dotted rule sat too far apart; that fault was fixed in ${fault.fixedIn} before this run.`
+  )
   return [
     `${count(facts.files, 'file')} from GovDocs1, a public collection of documents from United States government web sites: ${size}. A fixed rule picked the files from PDF files on federal sites, in ${countInWords(passes.length, 'pass', 'passes')}${added}. ${capital(count(removed, 'file'))} ${removed === 1 ? 'was' : 'were'} left out for what the documents contain and who wrote them.`,
     timing.join(' '),

@@ -350,12 +350,29 @@ test('the differing pages say where Inkbar stands alone', () => {
   const alone = differingSets(results, shown)
     .flatMap(({ blocks }) => blocks)
     .filter((block) => block.standsAlone)
-  assert.ok(alone.length > 0)
   const text = differsIntro(results, shown).join(' ')
+  if (alone.length === 0) assert.match(text, /Inkbar stands alone on none of them\./)
   for (const { entry } of alone) {
     assert.ok(text.includes(entry.title), entry.title)
     assert.match(text, new RegExp(`${entry.file}, page ${entry.page}`))
   }
+})
+
+test('each set says which fault an earlier run found and which version fixed it', () => {
+  const fixtures = setIntro(results, 'fixtures', shown.selection, shown.fixtures).join(
+    ' '
+  )
+  assert.match(
+    fixtures,
+    /Inkbar 0\.20\.0 found Inkbar standing alone on one of these pages/
+  )
+  assert.match(fixtures, /fixed in 0\.21\.0 before this run/)
+  const outside = setIntro(results, 'outside', shown.selection, shown.fixtures).join(' ')
+  assert.match(
+    outside,
+    /Inkbar 0\.21\.0 found Inkbar standing alone on one of these pages/
+  )
+  assert.match(outside, /fixed in 0\.22\.0 before this run/)
 })
 
 test('the eye-check paragraph says the samples predate the change to the set', () => {
