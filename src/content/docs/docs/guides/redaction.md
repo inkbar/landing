@@ -18,7 +18,7 @@ Inkbar's engine, which reads and draws every file, applies the marks. There is n
 
 Pass `redactAreaTool()` from `@inkbar/core/dom` in `tools` to offer the `redact-area` tool. Its tool button is labelled "Mark for redaction", and it makes two kinds of mark:
 
-- **Area marks.** Drag a box over any part of the page, including images. With the `select` tool you can then move it and resize it by its corner handles, or from the keyboard.
+- **Area marks.** Drag a box over any part of the page, including images. With the `select` tool you can then move it and resize it by its handles, or from the keyboard. A corner handle changes the width and the height, and the handle in the middle of each side moves that side alone.
 - **Text marks.** Select text with the `select-text` tool, switch to `redact-area`, then click inside the selection or press `Enter`. The mark follows the lines of the selection.
 
 The tool makes one mark, selects it and hands back to `select-text`. To draw several area marks in a row, pass `redactAreaTool({ sticky: true })`. The tool then stays on after each box, and `Escape` or picking another tool switches to `select-text`. Each box is its own undo step. A press on an existing redaction selects it: drag it to move it, or drag a handle to resize it, and the tool stays on. A locked redaction is selected and stays where it is. A press on any other annotation starts a new box over it. Clicking inside a text selection still makes text marks.
