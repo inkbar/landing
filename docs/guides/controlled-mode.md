@@ -190,7 +190,24 @@ const viewer = createViewer(el, {
 })
 ```
 
-To refuse a change, leave it out of the list you push back. Undo and redo do nothing in controlled mode: your app owns the list, so it owns undo too.
+To refuse a change, call `doc.annotations.refuse()` in place of the push, as [Turning a change down](#turning-a-change-down) describes. With `createViewer`, undo and redo do nothing in controlled mode: your app owns the list, so it owns undo too.
+
+## Turning a change down
+
+Each change reaches you as a proposal, with the change that made it: the second argument of `update:annotations` in Vue, of `onAnnotationsChange` in React and Svelte, and of `onChange` without a framework. To turn one down, leave your list as it is and call `refuse()` on the document's annotations:
+
+```ts
+function onProposal(next: Annotation[], change: AnnotationChange) {
+  if (allowed(change)) annotations = next
+  else doc.annotations.refuse()
+}
+```
+
+`doc` is the document the `ready` event (`onReady`) gives you. A refused move, edit or deletion leaves the annotation as your list holds it. A refused add goes away, and the next change starts from your list. Your undo history gets no step, since your list did not change.
+
+Call `refuse()` in the handler or later, when a server says no. It drops every proposal you have not answered. A proposal you neither apply nor refuse logs `ControlledMutationIgnored` in a development build.
+
+In Vue, handle `update:annotations` yourself in place of `v-model`. In Svelte, give `bind:annotations` a setter that does nothing, as in `bind:annotations={() => annotations, () => undefined}`, and decide in `onAnnotationsChange`.
 
 ## Files Inkbar saved
 

@@ -133,7 +133,7 @@ Locked annotations ignore move and resize, and delete unless they may still be d
 
 `redact-area` draws an area mark when you drag. To redact text instead, select the text with the `select-text` tool, switch to `redact-area`, then click inside the selection or press `Enter`. The tool keeps the press from starting a new text selection, so it cannot select text itself. The tool makes one box and hands back to `select-text`; [Redaction](https://inkbar.dev/docs/guides/redaction.md#drawing-marks) shows how to keep it on for several.
 
-With either select tool, or on what a `shape` or `freetext` tool just made, a selected area redaction, text box, shape or drawing shows four corner handles (`.ink-handle[data-handle="nw|ne|sw|se"]`), and a line shows one at each end (`data-handle="start|end"`). Dragging a corner resizes it, and `Shift` keeps its aspect ratio; the store records a single update on release. Drag the annotation itself to move it. Drag a box over empty space to select several annotations, and hold `Shift` to add to the selection.
+With either select tool, or on what a `shape` or `freetext` tool just made, a selected area redaction, text box, shape or drawing shows four corner handles (`.ink-handle[data-handle="nw|ne|sw|se"]`), and a line shows one at each end (`data-handle="start|end"`). An area redaction, a square and a circle have four more, one in the middle of each side (`data-handle="n|e|s|w"`): dragging one moves that side and leaves the other three where they are. Dragging a corner resizes it, and `Shift` keeps its aspect ratio; the store records a single update on release. Drag the annotation itself to move it. Drag a box over empty space to select several annotations, and hold `Shift` to add to the selection.
 
 ### Marks as one Tab stop
 
@@ -144,6 +144,8 @@ const viewer = createViewer(host, { source, markFocus: 'roving' })
 
 viewer.setMarkFocus('tab') // change it later, for the open document and the ones after
 ```
+
+`'none'` gives the marks no Tab stop at all, for an app that lists them beside the document. Tab passes through the scroll area, the fields and the links, as on a page with no marks. A press on a mark, or your own code, puts focus on one, and from there the keys work as in `'roving'` mode.
 
 In `'roving'` mode, Tab lands on one mark, the entry. The entry is the first of these that exists:
 

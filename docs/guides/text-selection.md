@@ -94,7 +94,7 @@ menu.panel.append(highlight, copy)
 
 The menu shows only under the `select-text` tool. The highlight and redaction tools mark a selection as soon as the reader makes it, so a menu has nothing to offer there.
 
-It sits above the selection with a mouse. With touch it sits below the selection, clear of the system's own menu, and waits until the handles stop moving. It follows the selection as the pages scroll and zoom.
+It sits above the selection with a mouse. With touch it sits below the selection, clear of the system's own menu, and waits until the handles stop moving. It follows the selection as the pages scroll and zoom. Set `placement` to `"bottom"` on `InkSelectionMenu`, or in the options of `createSelectionMenu`, to put it below a mouse or keyboard selection too, for an app that shows something of its own above the text.
 
 It does not take focus when it shows, and pressing it keeps the selection, so a button's click still marks what the reader selected. Tab from the pages moves to its first button, Shift+Tab goes back, the arrow keys move between its buttons, and Escape clears the selection. A press anywhere else clears the selection too, which closes the menu.
 

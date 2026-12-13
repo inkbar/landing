@@ -77,7 +77,7 @@ Each control is a separate component, so put them in any order or leave some out
 
 `v-model:annotations` makes your list the source of truth. Leave it off and Inkbar keeps the state itself, with undo and redo.
 
-`InkViewport` zooms the document on a two-finger pinch, a trackpad pinch or ctrl+wheel. With `:pinch-zoom="false"`, the browser handles pinches and zooms the whole page.
+`InkViewport` zooms the document on a two-finger pinch, a trackpad pinch or ctrl+wheel. With `:pinch-zoom="false"`, the browser handles pinches and zooms the whole page. `fit-padding` sets the space the fit zooms keep between a page and the edges of the scroll area: a number of CSS pixels, or `{ x, y }`. It defaults to `gap`. `:links="false"` leaves the file's links out, with no link elements and no Tab stops. `forms="readonly"` shows the form fields with their values and gives them no input, focus or Tab stop, and `forms="off"` mounts no field controls, so the page shows the fields as the file draws them.
 
 ## Forms
 
@@ -103,7 +103,7 @@ Slots let you render parts yourself. `InkViewport` has `loading`, `empty`, `erro
 
 Use the `draft` slot to draw the box you drag out for an area redaction or a text box with your own component. It receives `{ tool, rect }`, where `rect` is in CSS pixels relative to the page. The box takes no pointer events, and your content inherits that. The `mark` slot draws a plugin's marks with your own components: see [Your own marks](https://inkbar.dev/docs/guides/plugins.md#your-own-marks).
 
-`InkRoot` takes `decorate-annotation`, a function that returns your own `data`, `classes` and `description` for an annotation's element, as `mountViewer` describes in [Your own chrome](https://inkbar.dev/docs/frameworks/plain-dom.md#your-own-chrome). Pass a new function when its output depends on your own state, and Inkbar applies it again.
+`InkRoot` takes `decorate-annotation`, a function that returns your own `data`, `classes`, `description` and hover `title` for an annotation's element, as `mountViewer` describes in [Your own chrome](https://inkbar.dev/docs/frameworks/plain-dom.md#your-own-chrome). Pass a new function when its output depends on your own state, and Inkbar applies it again.
 
 ```vue
 <script setup lang="ts">
@@ -151,7 +151,9 @@ On a focused annotation:
 
 The full table, with the zoom and page keys, is in [Annotations](https://inkbar.dev/docs/guides/annotations.md#tools-and-keyboard).
 
-Set `mark-focus` to `"roving"` on `InkRoot` to make every annotation and plugin mark one Tab stop, with `ArrowUp` and `ArrowDown` moving between them across pages. The default, `"tab"`, gives each mark its own stop. You can switch while a document is open. See [Marks as one Tab stop](https://inkbar.dev/docs/guides/annotations.md#marks-as-one-tab-stop).
+`Ctrl` or `Cmd` + `S` downloads the PDF, and `Ctrl` or `Cmd` + `P` prints it. `:file-keys="false"` on `InkRoot` leaves both keys to the page, and `{ save: false }` or `{ print: false }` leaves one. [Toolbars](https://inkbar.dev/docs/guides/toolbars.md) has the details.
+
+Set `mark-focus` to `"roving"` on `InkRoot` to make every annotation and plugin mark one Tab stop, with `ArrowUp` and `ArrowDown` moving between them across pages. The default, `"tab"`, gives each mark its own stop, and `"none"` gives the marks no Tab stop at all. You can switch while a document is open. See [Marks as one Tab stop](https://inkbar.dev/docs/guides/annotations.md#marks-as-one-tab-stop).
 
 ## Styling
 
@@ -159,6 +161,6 @@ Components carry state on data attributes, for example `[data-annotation][data-s
 
 ## Composables
 
-`useDocument`, `useAnnotations`, `useTool`, `useSelection`, `useZoom`, `usePage`, `useHistory`, `useEmbedded`, `useCommand`, `useSearch`, `useForm`, `useRedaction`, `useTextSelection`, `useToolOptions`, `useToolStyle`, `useRecords` and `useRecordSelection` read the state of the nearest `InkRoot`. Build your own controls or side panel from them. [Lists of records](https://inkbar.dev/docs/guides/sidebars.md#lists-of-records) covers `useRecords` and `useRecordSelection`, and [Text selection](https://inkbar.dev/docs/guides/text-selection.md) covers `useTextSelection`.
+`useDocument`, `useAnnotations`, `useTool`, `useSelection`, `useZoom`, `usePage`, `useHistory`, `useEmbedded`, `useCommand`, `useSearch`, `useForm`, `useRedaction`, `useTextSelection`, `useToolOptions`, `useToolStyle`, `useRecords` and `useRecordSelection` read the state of the nearest `InkRoot`. `useZoom` also returns `canZoomIn` and `canZoomOut`, which are false at the largest and smallest scale so a button can disable itself, and the limits as `min` and `max`. Build your own controls or side panel from them. [Lists of records](https://inkbar.dev/docs/guides/sidebars.md#lists-of-records) covers `useRecords` and `useRecordSelection`, and [Text selection](https://inkbar.dev/docs/guides/text-selection.md) covers `useTextSelection`.
 
 `useReadable(source, fallback)` follows any core readable, passed as is, as a ref or as a getter. It returns a read-only ref that holds `fallback` while there is none.
