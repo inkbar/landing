@@ -190,7 +190,7 @@ const viewer = createViewer(el, {
 })
 ```
 
-To refuse a change, call `doc.annotations.refuse()` in place of the push, as [Turning a change down](#turning-a-change-down) describes. Undo and redo do nothing in controlled mode: your app owns the list, so it owns undo too.
+To refuse a change, call `doc.annotations.refuse()` in place of the push, as [Turning a change down](#turning-a-change-down) describes. With `createViewer`, undo and redo do nothing in controlled mode: your app owns the list, so it owns undo too.
 
 ## Turning a change down
 

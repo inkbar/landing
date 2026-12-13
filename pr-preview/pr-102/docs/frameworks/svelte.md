@@ -69,9 +69,9 @@ Each control is a separate component, so put them in any order or leave some out
 
 `bind:annotations` makes your list the source of truth. Declare it with `$state.raw`, since Inkbar replaces the list whole. Leave the binding off and Inkbar keeps the state itself, with undo and redo. [Controlled mode](https://inkbar.dev/pr-preview/pr-102/docs/guides/controlled-mode.md) covers the details.
 
-`tool`, `page` and `zoom` are bindable too, and each has a callback prop such as `onToolChange` if you would rather not bind.
+`tool`, `page` and `zoom` are bindable too, and each has a callback prop such as `onToolChange` if you would rather not bind. `onAnnotationsChange` hears each proposed list, with the change that made it.
 
-`InkViewport` zooms the document on a two-finger pinch, a trackpad pinch or ctrl+wheel. With `pinchZoom={false}`, the browser handles pinches and zooms the whole page. `fitPadding` sets the space the fit zooms keep between a page and the edges of the scroll area: a number of CSS pixels, or `{ x, y }`. It defaults to `gap`. `links={false}` leaves the file's links out, with no link elements and no Tab stops. `forms="readonly"` shows the form fields with their values and gives them no input, and `forms="off"` mounts no field controls, so the page shows the fields as the file draws them.
+`InkViewport` zooms the document on a two-finger pinch, a trackpad pinch or ctrl+wheel. With `pinchZoom={false}`, the browser handles pinches and zooms the whole page. `fitPadding` sets the space the fit zooms keep between a page and the edges of the scroll area: a number of CSS pixels, or `{ x, y }`. It defaults to `gap`. `links={false}` leaves the file's links out, with no link elements and no Tab stops. `forms="readonly"` shows the form fields with their values and gives them no input, focus or Tab stop, and `forms="off"` mounts no field controls, so the page shows the fields as the file draws them.
 
 ## Forms
 
@@ -150,6 +150,8 @@ On a focused annotation:
 - `Delete` or `Backspace` removes it.
 
 The full table, with the zoom and page keys, is in [Annotations](https://inkbar.dev/pr-preview/pr-102/docs/guides/annotations.md#tools-and-keyboard).
+
+`Ctrl` or `Cmd` + `S` downloads the PDF, and `Ctrl` or `Cmd` + `P` prints it. `fileKeys={false}` on `InkRoot` leaves both keys to the page, and `{ save: false }` or `{ print: false }` leaves one. [Toolbars](https://inkbar.dev/pr-preview/pr-102/docs/guides/toolbars.md) has the details.
 
 Set `markFocus="roving"` on `InkRoot` to make every annotation and plugin mark one Tab stop, with `ArrowUp` and `ArrowDown` moving between them across pages. The default, `"tab"`, gives each mark its own stop, and `"none"` gives the marks no Tab stop at all. You can switch while a document is open. See [Marks as one Tab stop](https://inkbar.dev/pr-preview/pr-102/docs/guides/annotations.md#marks-as-one-tab-stop).
 
