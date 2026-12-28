@@ -16,8 +16,6 @@ on:
 permissions:
   contents: write
   pull-requests: write
-  # Lets the DomainDash step prove which repo it runs in.
-  id-token: write
 
 # Every run pushes to gh-pages, so runs queue rather than race.
 concurrency:
@@ -33,6 +31,8 @@ jobs:
        github.event.pull_request.head.repo.full_name == github.repository) ||
       (github.event_name != 'pull_request' && vars.DOCS_DEPLOY == 'true')
     runs-on: ubuntu-latest
+    outputs:
+      outcome: ${{ steps.deploy.outcome }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -65,14 +65,6 @@ jobs:
           branch: gh-pages
           clean-exclude: pr-preview/
 
-      # Logs the deploy of the live site, so an incident shows what changed before it.
-      - if: always() && github.event_name != 'pull_request'
-        uses: domaindash/deploy-action@v1
-        with:
-          team: team_8IRaJHkVDS
-          sites: inkbar.dev
-          status: ${{ steps.deploy.outcome }}
-
       # public/CNAME lands in every build, and the deploy actions never delete a CNAME, so a
       # preview's copy would outlive the preview.
       - if: github.event_name == 'pull_request' && github.event.action != 'closed'
@@ -85,3 +77,21 @@ jobs:
           umbrella-dir: pr-preview
           pages-base-url: inkbar.dev
           qr-code: false
+
+  # Logs the deploy of the live site, so an incident shows what changed before it. A job of its
+  # own, so that previews never get id-token, which proves to DomainDash which repo this is. It
+  # reports the deploy step rather than the job: a failed build never reached the site.
+  log-deploy:
+    needs: [deploy]
+    if: >-
+      always() && github.event_name != 'pull_request' &&
+      needs.deploy.outputs.outcome != ''
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: domaindash/deploy-action@v1
+        with:
+          team: team_8IRaJHkVDS
+          sites: inkbar.dev
+          status: ${{ needs.deploy.outputs.outcome }}
