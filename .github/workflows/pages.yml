@@ -16,6 +16,8 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  # Lets the DomainDash step prove which repo it runs in.
+  id-token: write
 
 # Every run pushes to gh-pages, so runs queue rather than race.
 concurrency:
@@ -55,12 +57,21 @@ jobs:
       # directory.
       - if: github.event_name != 'pull_request'
         run: touch dist/.nojekyll
-      - if: github.event_name != 'pull_request'
+      - id: deploy
+        if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           folder: dist
           branch: gh-pages
           clean-exclude: pr-preview/
+
+      # Logs the deploy of the live site, so an incident shows what changed before it.
+      - if: always() && github.event_name != 'pull_request'
+        uses: domaindash/deploy-action@v1
+        with:
+          team: team_8IRaJHkVDS
+          sites: inkbar.dev
+          status: ${{ steps.deploy.outcome }}
 
       # public/CNAME lands in every build, and the deploy actions never delete a CNAME, so a
       # preview's copy would outlive the preview.
